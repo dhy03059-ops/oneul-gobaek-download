@@ -98,19 +98,27 @@ jobs:
 
   # 세 가지 설치 파일이 모두 만들어지면 GitHub 릴리스에 올림
   # → https://github.com/<저장소>/releases/latest/download/<파일 이름> 이 늘 최신 파일을 가리킴
+  # 맥 러너가 자리가 없어 맥만 실패해도 윈도우·안드로이드는 올림(맥 파일은 다음 성공 때 들어감)
   release:
     needs: [desktop, android]
+    if: ${{ !cancelled() && needs.android.result == 'success' }}
     runs-on: ubuntu-latest
     permissions: { contents: write }
     steps:
       - uses: actions/download-artifact@v4
         with: { path: out, pattern: OneulGobaek-*, merge-multiple: true }
+      # 맥 파일이 이번에 없으면 앞 릴리스의 맥 파일을 가져와 함께 올림(링크가 끊기지 않게)
+      - name: 앞 릴리스의 맥 파일 가져오기
+        if: ${{ needs.desktop.result != 'success' }}
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: gh release download --repo "${{ github.repository }}" -p '*.dmg' -D out || echo "앞 릴리스에 맥 파일 없음"
       - run: ls -la out
       - name: 릴리스 만들기
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
           TAG="app-${{ github.run_number }}"
-          gh release create "$TAG" out/*.dmg out/*.exe out/*.apk out/oneul-web.zip \
+          shopt -s nullglob; F=(out/*.dmg out/*.exe out/*.apk out/oneul-web.zip)
+          gh release create "$TAG" "${F[@]}" \
             --repo "${{ github.repository }}" --target "${{ github.sha }}" \
             --title "오늘의 고백 (빌드 ${{ github.run_number }})" --latest \
             --notes "맥(.dmg) · 윈도우(.exe) · 안드로이드(.apk) 설치 파일과 웹 파일(zip)입니다. 설치 방법은 download.html을 보세요."
