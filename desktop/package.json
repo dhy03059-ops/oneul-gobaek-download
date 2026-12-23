@@ -1,0 +1,58 @@
+{
+  "name": "oneul-gobaek",
+  "productName": "오늘의 고백",
+  "version": "1.0.0",
+  "description": "하이델베르크 요리문답 52주일을 따라 가족이 함께 읽는 개혁파 매일 묵상",
+  "author": "오늘의 고백",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --publish never"
+  },
+  "devDependencies": {
+    "electron": "43.9.1",
+    "electron-builder": "26.18.1"
+  },
+  "build": {
+    "appId": "app.oneulgobaek.desktop",
+    "productName": "오늘의 고백",
+    "artifactName": "OneulGobaek-${os}-${arch}.${ext}",
+    "files": [
+      "main.js",
+      "app/**/*"
+    ],
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "dir",
+          "arch": [
+            "universal"
+          ]
+        }
+      ],
+      "category": "public.app-category.lifestyle",
+      "identity": "-",
+      "hardenedRuntime": false
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "shortcutName": "오늘의 고백"
+    }
+  }
+}

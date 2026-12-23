@@ -1,0 +1,6 @@
+{
+  "appId": "app.oneulgobaek",
+  "appName": "오늘의 고백",
+  "webDir": "www",
+  "android": { "backgroundColor": "#1f4482" }
+}
