@@ -9,5 +9,5 @@ for (const f of ["index.html", "manifest.webmanifest", "sw.js", "data", "icons"]
 const REL = process.env.REL || "https://github.com/dhy03059-ops/dailyrogeo/releases/latest/download";
 writeFileSync(`${out}/download.html`, readFileSync("download.html", "utf8").replaceAll("REL/", REL + "/"));
 if (existsSync("dist/oneul-web.zip")) rmSync("dist/oneul-web.zip");
-execFileSync("zip", ["-qr", "../oneul-web.zip", "."], { cwd: out });
+try { execFileSync("zip", ["-qr", "../oneul-web.zip", "."], { cwd: out }); } catch (e) { console.log("zip 없음: dist/web 폴더만 만듦"); }
 console.log("dist/web/ · dist/oneul-web.zip 만듦");

@@ -1,0 +1,17 @@
+# Netlify가 이 저장소의 main에 새 커밋이 올라올 때마다 웹앱을 만들어 올립니다.
+[build]
+  command = "node tools/web.mjs"
+  publish = "dist/web"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# 서비스 워커와 앱 목록 파일은 늘 새로 확인하게 함(설치한 앱이 새 버전을 빨리 알아챔)
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"
+[[headers]]
+  for = "/manifest.webmanifest"
+  [headers.values]
+    Cache-Control = "no-cache"
