@@ -25,8 +25,27 @@
 :root{color-scheme:light;--bg:#ffffff;--paper:#f5f7fb;--ink:#1b1d22;--soft:#5b6170;--blue:#1f4482;--band:#1f4482;--red:#b8321e;--line:#e3e7ee;--sky:#e8eefa}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#10141c;--paper:#171d28;--ink:#e9ebef;--soft:#a3aab8;--blue:#86a8e6;--band:#132546;--red:#ef7b65;--line:#283142;--sky:#1b2740}}
 :root[data-theme=dark]{color-scheme:dark;--bg:#10141c;--paper:#171d28;--ink:#e9ebef;--soft:#a3aab8;--blue:#86a8e6;--band:#132546;--red:#ef7b65;--line:#283142;--sky:#1b2740}
+.pdot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px;border:1px solid rgba(0,0,0,.15)}
+.pri .pdot{border-color:#fff}
 html:root[data-ui=light]{color-scheme:light;--bg:#ffffff;--paper:#f5f7fb;--ink:#1b1d22;--soft:#5b6170;--blue:#1f4482;--band:#1f4482;--red:#b8321e;--line:#e3e7ee;--sky:#e8eefa}
 html:root[data-ui=dark]{color-scheme:dark;--bg:#10141c;--paper:#171d28;--ink:#e9ebef;--soft:#a3aab8;--blue:#86a8e6;--band:#132546;--red:#ef7b65;--line:#283142;--sky:#1b2740}
+/* 색 테마 data-pal(기본 파랑은 없음). 밝은 색은 아래 어두운 규칙이 더 구체적이라 다크에서 덮어씀 */
+html:root[data-pal=green]{--blue:#2f6b3a;--band:#2f6b3a;--sky:#e5f1e4;--paper:#f3f8f1;--line:#dbe7d8}
+html:root[data-pal=orange]{--blue:#a84b17;--band:#b4531c;--sky:#fbe9dc;--paper:#fcf5ef;--line:#efdfd2}
+html:root[data-pal=yellow]{--blue:#7d5c00;--band:#8a6500;--sky:#faf1cf;--paper:#fcf9ec;--line:#ebe2c3}
+html:root[data-pal=purple]{--blue:#5b3a8c;--band:#5b3a8c;--sky:#eee8f7;--paper:#f7f4fb;--line:#e3dbee}
+@media(prefers-color-scheme:dark){html:root[data-pal=green]:not([data-ui=light]):not([data-theme=light]){--bg:#0f1511;--paper:#161f19;--blue:#8fcf98;--band:#1d3a24;--sky:#1b2b1f;--line:#27352a}}
+html:root[data-pal=green][data-theme=dark]:not([data-ui=light]){--bg:#0f1511;--paper:#161f19;--blue:#8fcf98;--band:#1d3a24;--sky:#1b2b1f;--line:#27352a}
+html:root[data-pal=green][data-ui=dark]{--bg:#0f1511;--paper:#161f19;--blue:#8fcf98;--band:#1d3a24;--sky:#1b2b1f;--line:#27352a}
+@media(prefers-color-scheme:dark){html:root[data-pal=orange]:not([data-ui=light]):not([data-theme=light]){--bg:#16120f;--paper:#1f1915;--blue:#f0a272;--band:#4a2614;--sky:#33221a;--line:#3a2c24}}
+html:root[data-pal=orange][data-theme=dark]:not([data-ui=light]){--bg:#16120f;--paper:#1f1915;--blue:#f0a272;--band:#4a2614;--sky:#33221a;--line:#3a2c24}
+html:root[data-pal=orange][data-ui=dark]{--bg:#16120f;--paper:#1f1915;--blue:#f0a272;--band:#4a2614;--sky:#33221a;--line:#3a2c24}
+@media(prefers-color-scheme:dark){html:root[data-pal=yellow]:not([data-ui=light]):not([data-theme=light]){--bg:#14120b;--paper:#1d1a10;--blue:#f2cc5b;--band:#3f3208;--sky:#2e2812;--line:#383219}}
+html:root[data-pal=yellow][data-theme=dark]:not([data-ui=light]){--bg:#14120b;--paper:#1d1a10;--blue:#f2cc5b;--band:#3f3208;--sky:#2e2812;--line:#383219}
+html:root[data-pal=yellow][data-ui=dark]{--bg:#14120b;--paper:#1d1a10;--blue:#f2cc5b;--band:#3f3208;--sky:#2e2812;--line:#383219}
+@media(prefers-color-scheme:dark){html:root[data-pal=purple]:not([data-ui=light]):not([data-theme=light]){--bg:#12101a;--paper:#1a1622;--blue:#b9a0e6;--band:#2b1d45;--sky:#241c33;--line:#2f2740}}
+html:root[data-pal=purple][data-theme=dark]:not([data-ui=light]){--bg:#12101a;--paper:#1a1622;--blue:#b9a0e6;--band:#2b1d45;--sky:#241c33;--line:#2f2740}
+html:root[data-pal=purple][data-ui=dark]{--bg:#12101a;--paper:#1a1622;--blue:#b9a0e6;--band:#2b1d45;--sky:#241c33;--line:#2f2740}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16.5px/1.85 "Noto Sans KR",system-ui,sans-serif;letter-spacing:-.01em;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere;-webkit-tap-highlight-color:transparent}
@@ -226,7 +245,7 @@ blockquote{font-size:18px;line-height:1.95;color:var(--ink)}
 .pn{margin-top:14px;background:var(--sky);border-radius:14px;padding:14px 16px;font-size:15.5px}
 .pn .cite{margin-top:8px}
 </style>
-<script>try{var m=localStorage.getItem("hcm.v1.theme");if(m==="light"||m==="dark")document.documentElement.setAttribute("data-ui",m)}catch(e){}</script>
+<script>try{var m=localStorage.getItem("hcm.v1.theme");if(m==="light"||m==="dark")document.documentElement.setAttribute("data-ui",m);var q=localStorage.getItem("hcm.v1.pal");if(q&&/^(green|orange|yellow|purple)$/.test(q))document.documentElement.setAttribute("data-pal",q)}catch(e){}</script>
 </head>
 <body>
 <nav class="site" aria-label="사이트 메뉴"><div class="wrap">
@@ -247,6 +266,8 @@ blockquote{font-size:18px;line-height:1.95;color:var(--ink)}
     <p class="small" style="margin-top:8px">시작일부터 하루씩 다음 묵상으로 넘어갑니다. 가족이 같은 시작일을 쓰면 같은 날 같은 본문을 읽게 됩니다. 메모와 완료 표시는 각자의 기기에만 저장됩니다.</p>
     <p style="font:500 14px 'Noto Sans KR',sans-serif;margin-top:18px">화면 모드</p>
     <div class="row" style="margin-top:8px"><button type="button" data-mode="light">라이트 모드</button><button type="button" data-mode="dark">다크 모드</button><button type="button" data-mode="auto">기기 설정</button></div>
+    <p style="font:500 14px 'Noto Sans KR',sans-serif;margin-top:18px">색 테마</p>
+    <div class="row" style="margin-top:8px;flex-wrap:wrap"><button type="button" data-pal="blue"><span class="pdot" style="background:#1f4482"></span>파랑</button><button type="button" data-pal="green"><span class="pdot" style="background:#2f6b3a"></span>초록</button><button type="button" data-pal="orange"><span class="pdot" style="background:#b4531c"></span>주황</button><button type="button" data-pal="yellow"><span class="pdot" style="background:#c9971a"></span>노랑</button><button type="button" data-pal="purple"><span class="pdot" style="background:#5b3a8c"></span>보라</button></div>
     <p style="font:500 14px 'Noto Sans KR',sans-serif;margin-top:18px">성경 번역본</p>
     <div id="bibList" class="blist"></div>
     <p class="small nstat" id="bibStat"></p>
@@ -936,11 +957,14 @@ function paintInst(msg){const box=$("instBox");if(!box)return;box.hidden=!canPWA
   st.textContent=msg||(standalone()?"앱으로 설치해서 쓰고 있어요 ✓ 인터넷이 없어도 열립니다.":instEvt?"‘이 기기에 설치’를 누르면 홈 화면(또는 앱 목록)에 아이콘이 생기고, 인터넷이 없어도 열립니다.":ios?"아이폰·아이패드: Safari 아래쪽 공유 버튼(네모에 위 화살표) → ‘홈 화면에 추가’ → ‘추가’를 누르세요.":/Android/.test(ua)?"안드로이드: 크롬 오른쪽 위 ⋮ 메뉴 → ‘앱 설치’ 또는 ‘홈 화면에 추가’를 누르세요.":"컴퓨터: 크롬·엣지 주소창 오른쪽의 설치 아이콘(⊕)이나 메뉴 → ‘앱 설치’를 누르세요. Mac Safari는 파일 메뉴 → ‘Dock에 추가’.")}
 $("instBtn").addEventListener("click",async()=>{if(!instEvt)return;instEvt.prompt();try{const r=await instEvt.userChoice;if(r&&r.outcome!=="accepted")paintInst("설치를 취소했어요. 나중에 다시 누를 수 있어요.")}catch(e){}instEvt=null;$("instBtn").hidden=true});
 $("setBtn").addEventListener("click",()=>paintInst());
-const themeObs=new MutationObserver(paintThemeBtn);themeObs.observe(document.documentElement,{attributes:true,attributeFilter:["data-theme","data-ui"]});
+const themeObs=new MutationObserver(()=>{paintThemeBtn();try{markPal()}catch(e){}});themeObs.observe(document.documentElement,{attributes:true,attributeFilter:["data-theme","data-ui","data-pal"]});
 paintThemeBtn();
 $("setBtn").addEventListener("click",()=>{$("startIn").value=get("start",DEF);try{$("dlg").showModal()}catch(e){$("dlg").setAttribute("open","")}});
 $("cancel").addEventListener("click",()=>$("dlg").close());
 document.querySelectorAll("[data-mode]").forEach(b=>b.addEventListener("click",()=>{const m=b.dataset.mode;if(m==="auto"){document.documentElement.removeAttribute("data-ui");try{localStorage.removeItem(K+"theme")}catch(e){}}else{document.documentElement.setAttribute("data-ui",m);set("theme",m)}paintThemeBtn();markMode()}));
+document.querySelectorAll("button[data-pal]").forEach(b=>b.addEventListener("click",()=>{const n=b.dataset.pal,r=document.documentElement;if(n==="blue"){r.removeAttribute("data-pal");try{localStorage.removeItem(K+"pal")}catch(e){}}else{r.setAttribute("data-pal",n);set("pal",n)}markPal()}));
+function markPal(){const a=document.documentElement.getAttribute("data-pal")||"blue";document.querySelectorAll("button[data-pal]").forEach(b=>b.classList.toggle("pri",b.dataset.pal===a));const m=document.querySelector('meta[name=theme-color]');if(m)m.content=getComputedStyle(document.documentElement).getPropertyValue("--band").trim()||"#1f4482"}
+markPal();$("setBtn").addEventListener("click",markPal);
 function markMode(){const a=document.documentElement.getAttribute("data-ui")||"auto";document.querySelectorAll("[data-mode]").forEach(b=>{b.classList.toggle("pri",b.dataset.mode===a)})}
 $("setBtn").addEventListener("click",markMode);
 $("setBtn").addEventListener("click",()=>{refreshNotion();paintBible()});
