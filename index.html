@@ -34,6 +34,9 @@ html:root[data-pal=green]{--blue:#2f6b3a;--band:#2f6b3a;--sky:#e5f1e4;--paper:#f
 html:root[data-pal=orange]{--blue:#a84b17;--band:#b4531c;--sky:#fbe9dc;--paper:#fcf5ef;--line:#efdfd2}
 html:root[data-pal=yellow]{--blue:#7d5c00;--band:#8a6500;--sky:#faf1cf;--paper:#fcf9ec;--line:#ebe2c3}
 html:root[data-pal=purple]{--blue:#5b3a8c;--band:#5b3a8c;--sky:#eee8f7;--paper:#f7f4fb;--line:#e3dbee}
+html:root[data-pal=brown]{--blue:#6b4423;--band:#6b4423;--sky:#f1e7dc;--paper:#f9f4ee;--line:#e6dacb}
+html:root[data-pal=gray]{--blue:#3f4651;--band:#454c57;--sky:#eceef1;--paper:#f6f7f8;--line:#e1e3e7}
+html:root[data-pal=pink]{--blue:#a8346a;--band:#b03a72;--sky:#fae6ef;--paper:#fdf4f8;--line:#f0dbe5}
 @media(prefers-color-scheme:dark){html:root[data-pal=green]:not([data-ui=light]):not([data-theme=light]){--bg:#0f1511;--paper:#161f19;--blue:#8fcf98;--band:#1d3a24;--sky:#1b2b1f;--line:#27352a}}
 html:root[data-pal=green][data-theme=dark]:not([data-ui=light]){--bg:#0f1511;--paper:#161f19;--blue:#8fcf98;--band:#1d3a24;--sky:#1b2b1f;--line:#27352a}
 html:root[data-pal=green][data-ui=dark]{--bg:#0f1511;--paper:#161f19;--blue:#8fcf98;--band:#1d3a24;--sky:#1b2b1f;--line:#27352a}
@@ -46,6 +49,15 @@ html:root[data-pal=yellow][data-ui=dark]{--bg:#14120b;--paper:#1d1a10;--blue:#f2
 @media(prefers-color-scheme:dark){html:root[data-pal=purple]:not([data-ui=light]):not([data-theme=light]){--bg:#12101a;--paper:#1a1622;--blue:#b9a0e6;--band:#2b1d45;--sky:#241c33;--line:#2f2740}}
 html:root[data-pal=purple][data-theme=dark]:not([data-ui=light]){--bg:#12101a;--paper:#1a1622;--blue:#b9a0e6;--band:#2b1d45;--sky:#241c33;--line:#2f2740}
 html:root[data-pal=purple][data-ui=dark]{--bg:#12101a;--paper:#1a1622;--blue:#b9a0e6;--band:#2b1d45;--sky:#241c33;--line:#2f2740}
+@media(prefers-color-scheme:dark){html:root[data-pal=brown]:not([data-ui=light]):not([data-theme=light]){--bg:#14100d;--paper:#1d1814;--blue:#d6a77c;--band:#3a2618;--sky:#2c2119;--line:#372b21}}
+html:root[data-pal=brown][data-theme=dark]:not([data-ui=light]){--bg:#14100d;--paper:#1d1814;--blue:#d6a77c;--band:#3a2618;--sky:#2c2119;--line:#372b21}
+html:root[data-pal=brown][data-ui=dark]{--bg:#14100d;--paper:#1d1814;--blue:#d6a77c;--band:#3a2618;--sky:#2c2119;--line:#372b21}
+@media(prefers-color-scheme:dark){html:root[data-pal=gray]:not([data-ui=light]):not([data-theme=light]){--bg:#121314;--paper:#1b1c1e;--blue:#b5bcc6;--band:#2a2d31;--sky:#25272b;--line:#303338}}
+html:root[data-pal=gray][data-theme=dark]:not([data-ui=light]){--bg:#121314;--paper:#1b1c1e;--blue:#b5bcc6;--band:#2a2d31;--sky:#25272b;--line:#303338}
+html:root[data-pal=gray][data-ui=dark]{--bg:#121314;--paper:#1b1c1e;--blue:#b5bcc6;--band:#2a2d31;--sky:#25272b;--line:#303338}
+@media(prefers-color-scheme:dark){html:root[data-pal=pink]:not([data-ui=light]):not([data-theme=light]){--bg:#160f13;--paper:#20161b;--blue:#f29bc2;--band:#4a1d33;--sky:#33202a;--line:#3b2832}}
+html:root[data-pal=pink][data-theme=dark]:not([data-ui=light]){--bg:#160f13;--paper:#20161b;--blue:#f29bc2;--band:#4a1d33;--sky:#33202a;--line:#3b2832}
+html:root[data-pal=pink][data-ui=dark]{--bg:#160f13;--paper:#20161b;--blue:#f29bc2;--band:#4a1d33;--sky:#33202a;--line:#3b2832}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16.5px/1.85 "Noto Sans KR",system-ui,sans-serif;letter-spacing:-.01em;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere;-webkit-tap-highlight-color:transparent}
@@ -245,7 +257,7 @@ blockquote{font-size:18px;line-height:1.95;color:var(--ink)}
 .pn{margin-top:14px;background:var(--sky);border-radius:14px;padding:14px 16px;font-size:15.5px}
 .pn .cite{margin-top:8px}
 </style>
-<script>try{var m=localStorage.getItem("hcm.v1.theme");if(m==="light"||m==="dark")document.documentElement.setAttribute("data-ui",m);var q=localStorage.getItem("hcm.v1.pal");if(q&&/^(green|orange|yellow|purple)$/.test(q))document.documentElement.setAttribute("data-pal",q)}catch(e){}</script>
+<script>try{var m=localStorage.getItem("hcm.v1.theme");if(m==="light"||m==="dark")document.documentElement.setAttribute("data-ui",m);var q=localStorage.getItem("hcm.v1.pal");if(q&&/^(green|orange|yellow|purple|brown|gray|pink)$/.test(q))document.documentElement.setAttribute("data-pal",q)}catch(e){}</script>
 </head>
 <body>
 <nav class="site" aria-label="사이트 메뉴"><div class="wrap">
@@ -267,7 +279,7 @@ blockquote{font-size:18px;line-height:1.95;color:var(--ink)}
     <p style="font:500 14px 'Noto Sans KR',sans-serif;margin-top:18px">화면 모드</p>
     <div class="row" style="margin-top:8px"><button type="button" data-mode="light">라이트 모드</button><button type="button" data-mode="dark">다크 모드</button><button type="button" data-mode="auto">기기 설정</button></div>
     <p style="font:500 14px 'Noto Sans KR',sans-serif;margin-top:18px">색 테마</p>
-    <div class="row" style="margin-top:8px;flex-wrap:wrap"><button type="button" data-pal="blue"><span class="pdot" style="background:#1f4482"></span>파랑</button><button type="button" data-pal="green"><span class="pdot" style="background:#2f6b3a"></span>초록</button><button type="button" data-pal="orange"><span class="pdot" style="background:#b4531c"></span>주황</button><button type="button" data-pal="yellow"><span class="pdot" style="background:#c9971a"></span>노랑</button><button type="button" data-pal="purple"><span class="pdot" style="background:#5b3a8c"></span>보라</button></div>
+    <div class="row" style="margin-top:8px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px"><button type="button" data-pal="blue"><span class="pdot" style="background:#1f4482"></span>파랑</button><button type="button" data-pal="green"><span class="pdot" style="background:#2f6b3a"></span>초록</button><button type="button" data-pal="orange"><span class="pdot" style="background:#b4531c"></span>주황</button><button type="button" data-pal="yellow"><span class="pdot" style="background:#c9971a"></span>노랑</button><button type="button" data-pal="purple"><span class="pdot" style="background:#5b3a8c"></span>보라</button><button type="button" data-pal="brown"><span class="pdot" style="background:#6b4423"></span>갈색</button><button type="button" data-pal="pink"><span class="pdot" style="background:#b03a72"></span>분홍</button><button type="button" data-pal="gray"><span class="pdot" style="background:#454c57"></span>회색</button></div>
     <p style="font:500 14px 'Noto Sans KR',sans-serif;margin-top:18px">성경 번역본</p>
     <div id="bibList" class="blist"></div>
     <p class="small nstat" id="bibStat"></p>
