@@ -37,7 +37,8 @@
       ],
       "category": "public.app-category.lifestyle",
       "identity": "-",
-      "hardenedRuntime": false
+      "hardenedRuntime": false,
+      "executableName": "OneulGobaek"
     },
     "win": {
       "target": [
