@@ -1,0 +1,26 @@
+# 웹앱(가족용 주소)을 GitHub Pages에 올립니다. 설치 파일 빌드(apps.yml)와 따로 돌아서 1–2분이면 반영됩니다.
+# 저장소 Settings → Pages → Source가 "GitHub Actions"여야 합니다. main 브랜치(공개 저장소)에서만 올립니다.
+name: pages
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [index.html, "data/**", "icons/**", manifest.webmanifest, sw.js, download.html, tools/web.mjs, .github/workflows/pages.yml]
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions: { pages: write, id-token: write, contents: read }
+    environment: { name: github-pages, url: "${{ steps.dep.outputs.page_url }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node tools/web.mjs
+        env: { REL: "https://github.com/${{ github.repository }}/releases/latest/download" }
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: dist/web }
+      - id: dep
+        uses: actions/deploy-pages@v4
