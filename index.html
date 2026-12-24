@@ -99,6 +99,7 @@ button{font:inherit;cursor:pointer;color:inherit;touch-action:manipulation}
 .big{font:700 clamp(44px,12vw,64px)/1.05 "Noto Sans KR",system-ui,sans-serif;margin:0}
 .sub{font:400 15px/1.6 "Noto Sans KR",sans-serif;color:rgba(255,255,255,.85);margin-top:8px}
 .sub b{color:#fff;font-weight:700}
+.pdot2{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px;box-shadow:0 0 0 1.5px rgba(255,255,255,.7)}
 .pill{display:inline-block;margin-top:10px;font:500 12px/1 "Noto Sans KR",sans-serif;background:rgba(255,255,255,.15);border-radius:999px;padding:7px 11px}
 .ring{width:116px;height:116px}
 .nav{display:flex;gap:8px;margin-top:18px}
@@ -255,6 +256,16 @@ blockquote{font-size:18px;line-height:1.95;color:var(--ink)}
 .ubar{height:6px;border-radius:999px;background:var(--line);margin-top:10px;overflow:hidden}.ubar i{display:block;height:100%;background:var(--blue);border-radius:999px}
 .ulink{display:block;text-decoration:none;color:inherit}.ulink+.ulink{margin-top:12px}
 .toc li a{color:var(--ink);text-decoration:none}
+.fav{float:right;margin:-4px -4px 0 8px;min-width:40px;min-height:40px;border:0;background:none;color:var(--soft);font:22px/1 sans-serif;cursor:pointer;border-radius:999px}
+.fav.on{color:#e0a100}.fav:focus-visible{outline:2px solid var(--blue)}
+.fav.fvb{float:right;min-width:auto;min-height:36px;margin:0 0 6px 8px;padding:0 12px;border:1px solid var(--line);font:500 13px "Noto Sans KR",sans-serif}
+.fav.fvb.on{border-color:#e0a100;color:#b07d00}
+.pt .fav.fvp{float:none;margin:0 4px 0 auto;min-width:36px;min-height:36px;font-size:20px}
+.favl{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:14px 0;padding:14px 16px;border:1px solid var(--line);border-radius:14px;text-decoration:none;color:inherit;background:var(--card,var(--bg))}
+.favl b{color:#b07d00;font-weight:700}.favl span{color:var(--soft);font-size:13px}
+.fvl{list-style:none;margin:0;padding:0}.fvi{display:flex;gap:6px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}.fvi:first-child{border-top:0}
+.fvi .fav{float:none;margin:0;order:2}.fvi>a,.fvo{flex:1;display:flex;flex-direction:column;gap:3px;text-decoration:none;color:inherit;text-align:left;background:none;border:0;padding:0;font:inherit;cursor:pointer}
+.fvh{font-weight:700}.fvt{color:var(--soft);font-size:14px;line-height:1.55}
 .bm{display:inline-flex;align-items:center;min-height:40px;margin-top:10px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--soft);font:500 13px "Noto Sans KR",sans-serif}
 .bm.on{color:var(--red);border-color:var(--red)}
 .unav{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;margin-top:14px;font:500 14px "Noto Sans KR",sans-serif}
@@ -469,7 +480,7 @@ DAYS.push(...DAYS6);PSALMS.push(...PSALMS6);REVIEW.push(...REVIEW6);
 // ═══ 새로 쓴 주일 끝 ═══
 const K="hcm.v1.",DEF="2026-11-29",WD=["주일","월요일","화요일","수요일","목요일","금요일","토요일"];
 const get=(k,d)=>{try{const v=localStorage.getItem(K+k);return v===null?d:v}catch(e){return d}};
-const SYNCK=/^(done|pdone|u|bm)\.|^(start|pal)$/;
+const SYNCK=/^(done|pdone|u|bm|fv)\.|^(start|pal)$/;
 let MT={};try{MT=JSON.parse(localStorage.getItem(K+"mt")||"{}")||{}}catch(e){MT={}}
 function syncTouch(k){if(!SYNCK.test(k))return;MT[k]=Date.now();try{localStorage.setItem(K+"mt",JSON.stringify(MT))}catch(e){}if(window.HCM_SYNC&&HCM_SYNC.dirty)HCM_SYNC.dirty()}
 const set=(k,v)=>{try{localStorage.setItem(K+k,v)}catch(e){}syncTouch(k)};
@@ -480,7 +491,7 @@ let start=parse(get("start",DEF));
 const idxOf=d=>Math.round((d-start)/864e5);
 let cur=Math.max(0,idxOf(today0()));
 const $=id=>document.getElementById(id);
-const ROUTES=["confession","psalm","weeks","about","review","read","topics","year"];
+const ROUTES=["confession","psalm","weeks","about","review","read","topics","year","fav"];
 const BK={"창세기": "gen", "창": "gen", "출애굽기": "exo", "출": "exo", "레위기": "lev", "레": "lev", "민수기": "num", "민": "num", "신명기": "deu", "신": "deu", "여호수아": "jos", "수": "jos", "사사기": "jdg", "삿": "jdg", "룻기": "rut", "룻": "rut", "사무엘상": "1sa", "삼상": "1sa", "사무엘하": "2sa", "삼하": "2sa", "열왕기상": "1ki", "왕상": "1ki", "열왕기하": "2ki", "왕하": "2ki", "역대상": "1ch", "대상": "1ch", "역대하": "2ch", "대하": "2ch", "에스라": "ezr", "스": "ezr", "느헤미야": "neh", "느": "neh", "에스더": "est", "에": "est", "욥기": "job", "욥": "job", "시편": "psa", "시": "psa", "잠언": "pro", "잠": "pro", "전도서": "ecc", "전": "ecc", "아가": "sng", "아": "sng", "이사야": "isa", "사": "isa", "예레미야": "jer", "렘": "jer", "예레미야애가": "lam", "애": "lam", "에스겔": "ezk", "겔": "ezk", "다니엘": "dan", "단": "dan", "호세아": "hos", "호": "hos", "요엘": "jol", "욜": "jol", "아모스": "amo", "암": "amo", "오바댜": "oba", "옵": "oba", "요나": "jon", "욘": "jon", "미가": "mic", "미": "mic", "나훔": "nam", "나": "nam", "하박국": "hab", "합": "hab", "스바냐": "zep", "습": "zep", "학개": "hag", "학": "hag", "스가랴": "zec", "슥": "zec", "말라기": "mal", "말": "mal", "마태복음": "mat", "마": "mat", "마가복음": "mrk", "막": "mrk", "누가복음": "luk", "눅": "luk", "요한복음": "jhn", "요": "jhn", "사도행전": "act", "행": "act", "로마서": "rom", "롬": "rom", "고린도전서": "1co", "고전": "1co", "고린도후서": "2co", "고후": "2co", "갈라디아서": "gal", "갈": "gal", "에베소서": "eph", "엡": "eph", "빌립보서": "php", "빌": "php", "골로새서": "col", "골": "col", "데살로니가전서": "1th", "살전": "1th", "데살로니가후서": "2th", "살후": "2th", "디모데전서": "1ti", "딤전": "1ti", "디모데후서": "2ti", "딤후": "2ti", "디도서": "tit", "딛": "tit", "빌레몬서": "phm", "몬": "phm", "히브리서": "heb", "히": "heb", "야고보서": "jas", "약": "jas", "베드로전서": "1pe", "벧전": "1pe", "베드로후서": "2pe", "벧후": "2pe", "요한일서": "1jn", "요일": "1jn", "요한이서": "2jn", "요이": "2jn", "요한삼서": "3jn", "요삼": "3jn", "유다서": "jud", "유": "jud", "요한계시록": "rev", "계": "rev"};
 const BN={"gen": "창세기", "exo": "출애굽기", "lev": "레위기", "num": "민수기", "deu": "신명기", "jos": "여호수아", "jdg": "사사기", "rut": "룻기", "1sa": "사무엘상", "2sa": "사무엘하", "1ki": "열왕기상", "2ki": "열왕기하", "1ch": "역대상", "2ch": "역대하", "ezr": "에스라", "neh": "느헤미야", "est": "에스더", "job": "욥기", "psa": "시편", "pro": "잠언", "ecc": "전도서", "sng": "아가", "isa": "이사야", "jer": "예레미야", "lam": "예레미야애가", "ezk": "에스겔", "dan": "다니엘", "hos": "호세아", "jol": "요엘", "amo": "아모스", "oba": "오바댜", "jon": "요나", "mic": "미가", "nam": "나훔", "hab": "하박국", "zep": "스바냐", "hag": "학개", "zec": "스가랴", "mal": "말라기", "mat": "마태복음", "mrk": "마가복음", "luk": "누가복음", "jhn": "요한복음", "act": "사도행전", "rom": "로마서", "1co": "고린도전서", "2co": "고린도후서", "gal": "갈라디아서", "eph": "에베소서", "php": "빌립보서", "col": "골로새서", "1th": "데살로니가전서", "2th": "데살로니가후서", "1ti": "디모데전서", "2ti": "디모데후서", "tit": "디도서", "phm": "빌레몬서", "heb": "히브리서", "jas": "야고보서", "1pe": "베드로전서", "2pe": "베드로후서", "1jn": "요한일서", "2jn": "요한이서", "3jn": "요한삼서", "jud": "유다서", "rev": "요한계시록"};
 const KNOWN={};
@@ -622,7 +633,8 @@ function showPop(el){
   const froms=[...new Set(vs.map(o=>o.from))].join("·");
   const title=v2>=999?`${BN[c]||""} ${ch}장`:`${BN[c]||""} ${ch}:${v1}${v2!==v1?"–"+v2:""}`;
   const pop=$("pop");
-  pop.innerHTML=`<div class="pt"><span>${esc(title)}</span><button class="x" type="button" aria-label="닫기">×</button></div>
+  const fk=`${c}|${ch}|${v1}|${v2}`;
+  pop.innerHTML=`<div class="pt"><span>${esc(title)}</span><button type="button" class="fav fvp${fvOn(fk)?" on":""}" data-fv="${fk}" aria-pressed="${fvOn(fk)}" aria-label="말씀 즐겨찾기">${fvOn(fk)?"★":"☆"}</button><button class="x" type="button" aria-label="닫기">×</button></div>
   ${found.length?`<div class="pv">${found.map(o=>`<p><span class="vn">${esc(o.lab)}</span><span dir="auto">${esc(o.t)}</span></p>`).join("")}</div>`:""}
   <p class="pn">${vs.length?`${esc(froms)} · ${vs.length}절`:found.length?"성경 본문을 불러오는 중이라 이 페이지에 실린 구절만 보입니다.":"성경 본문을 아직 불러오지 못했습니다. 아래 버튼으로 읽을 수 있습니다."}</p>
   <a class="open open2" href="${url(c,ch)}" target="_blank" rel="noopener">대한성서공회에서 ${esc(BN[c]||"")} ${ch}장 읽기 (개역한글) →</a>`;
@@ -641,7 +653,7 @@ document.addEventListener("mouseout",e=>{if(e.target.closest("[data-c]")||e.targ
 document.addEventListener("keydown",e=>{if(e.key==="Escape")hidePop();if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches(".scripture[data-c]")){e.preventDefault();showPop(e.target)}});
 
 
-function season(d){if(typeof CY!=="undefined")return "";// 교회력 줄(seasonLine)이 대신함
+function season(d){if(typeof CY!=="undefined"){const s=cyOf(CY.D(d.getFullYear(),d.getMonth()+1,d.getDate()));return `<i class="pdot2" style="background:${_SC[s.color]}"></i>${esc(s.season)}`}
   const y=d.getFullYear(),xm=new Date(y,11,25),adv=new Date(y,11,25-((xm.getDay()||7))-21);
   if(d>=adv&&d<xm)return"대림절";
   if(d>=xm||d<new Date(y,0,6))return"성탄절";
@@ -686,7 +698,7 @@ function viewHome(day,ps,ld,info){
   let h=head()+`<div class="cards">
   ${cur%7===6?`<button class="card wide" type="button" data-go="review"><span class="k">한 주 복습</span><span class="h">${esc((REVIEW[Math.floor(cur/7)%52]||{}).t||"이번 주 돌아보기")}</span><span class="s">이번 주 고백과 시편을 한 번에 정리합니다</span><span class="go">${cd?"✓ 마쳤습니다":"복습하기 →"}</span></button>`:`<button class="card" type="button" data-go="confession"><span class="k">고백 묵상</span><span class="h">${esc(day?day.t:"준비 중")}</span><span class="s">${esc(day?(dayDoc(day)!=="hc"&&day.ref?(docOf(dayDoc(day))||{}).short+" "+refLabel(day.ref):day.c[0].src.replace("요리문답 ","")):"하이델베르크 "+info[1]+"문")}</span><span class="go${cd?" ok":""}">${cd?"✓ 마쳤습니다":"읽기 →"}</span></button>`}
   <button class="card ps" type="button" data-go="psalm" ${cur%7===6?'style="grid-column:1/-1;min-height:0"':""}><span class="k">시편 기도</span><span class="h">${esc(ps?ps.t:"준비 중")}</span><span class="s">${esc(ps?ps.ps:"시편")}</span><span class="go${pd?" ok":""}">${pd?"✓ 마쳤습니다":"기도하기 →"}</span></button></div>`;
-  h+=seasonLine(dateOf())+progCard();
+  h+=seasonLine(dateOf())+progCard()+favLink();
   if(themeOf(cur))h+=`<p class="theme" style="justify-content:center;width:100%;margin-top:18px">고백과 시편이 함께 붙드는 오늘의 주제 <b>${esc(themeOf(cur))}</b></p>`;
   if(ps)h+=`<p class="verse" dir="auto">${esc(vt(ps.vv[0].r,ps.vv[0].t,"psa"))}<small>${esc(ps.ps.replace(/편$/,""))}:${esc(ps.vv[0].r.split(":")[1]||"")} · ${esc(vfrom(ps.vv[0].r,"psa"))}</small></p>`;
   return h;
@@ -702,7 +714,7 @@ function myNotes(){
   return `<h2 class="sec">내 기록 <span class="small">${ks.length}개 · ${SYU?"로그인한 기기와 맞춤":"이 기기에만 저장"}</span></h2><ul class="mnl">${show.map(it).join("")}</ul>${ks.length>30?`<p class="small">최근 30개만 보입니다. 전체는 설정 → ‘내 기록 백업 받기’로 받을 수 있어요.</p>`:""}`;
 }
 function viewWeeks(ld){
-  return myNotes()+`<h2 class="sec">52주일 순서</h2><p class="small">하이델베르크 요리문답의 주일 구분을 따라 한 주에 한 주일씩 읽습니다. 한 주일마다 고백 묵상 7일, 시편 기도 7일이 함께 갑니다.</p><ul class="toc">${LD.map((x,i)=>`<li class="${i+1===ld?"now":""}"><span class="n">${x[0]}주일</span><span>${esc(x[2])}${(()=>{let n=0;for(let k=i*7;k<i*7+7;k++)if(isDone("done.",k)&&isDone("pdone.",k))n++;return n?`<span class="wk">✓ ${n}/7</span>`:""})()}${DAYS.some(d=>d.ld===i+1)?`<span class="rd">준비됨</span>`:""}</span><span class="r">${x[1]}문${REVIEW[i]&&i<Math.ceil(DAYS.length/7)?`<a class="rv" href="#review" data-week="${i}">복습</a>`:""}</span></li>`).join("")}</ul>`+docProgress()+bmList();
+  return favLink()+myNotes()+`<h2 class="sec">52주일 순서</h2><p class="small">하이델베르크 요리문답의 주일 구분을 따라 한 주에 한 주일씩 읽습니다. 한 주일마다 고백 묵상 7일, 시편 기도 7일이 함께 갑니다.</p><ul class="toc">${LD.map((x,i)=>`<li class="${i+1===ld?"now":""}"><span class="n">${x[0]}주일</span><span>${esc(x[2])}${(()=>{let n=0;for(let k=i*7;k<i*7+7;k++)if(isDone("done.",k)&&isDone("pdone.",k))n++;return n?`<span class="wk">✓ ${n}/7</span>`:""})()}${DAYS.some(d=>d.ld===i+1)?`<span class="rd">준비됨</span>`:""}</span><span class="r">${x[1]}문${REVIEW[i]&&i<Math.ceil(DAYS.length/7)?`<a class="rv" href="#review" data-week="${i}">복습</a>`:""}</span></li>`).join("")}</ul>`+docProgress()+bmList();
 }
 
 function viewReview(){
@@ -718,7 +730,7 @@ function viewReview(){
   h+=`<section class="blk"><p class="lab">이번 주에 걸어온 길</p><ul class="tl">${wk.map(x=>`<li><span class="dd">${x.date.getMonth()+1}.${x.date.getDate()}<br>${WD[x.date.getDay()].slice(0,1)}</span><div><div class="t1">${esc(x.d?x.d.t:"")}</div><div class="t2">${esc(x.d?(dayDoc(x.d)!=="hc"&&x.d.ref?(docOf(dayDoc(x.d))||{}).name+" "+refLabel(x.d.ref):(x.d.c[0]||{}).src||""):"")}${x.p?" · "+esc(x.p.ps):""}</div>${x.p?`<div class="t3" dir="auto">${esc(memText(x.p.mem))}</div>`:""}</div></li>`).join("")}</ul></section>`;
   if(recs.length)h+=`<section class="blk"><p class="lab">외워서 고백하기</p>${recs.map(c=>`<div class="conf"><p class="src">${esc(c.src)}</p><p class="q"><span class="qa">문</span>${esc(c.q)}</p><p class="a"><span class="qa an">답</span>${esc(c.a)}</p></div>`).join("")}<p class="small" style="margin-top:12px">가족이 한 사람은 묻고 한 사람은 답하며 소리 내어 고백해 보세요.</p></section>`;
   h+=`<section class="blk"><p class="lab">복습 질문</p><ol class="qs">${R.qs.map(q=>`<li>${esc(q)}</li>`).join("")}</ol>${note("이번 주 가장 마음에 남은 것을 적어 보세요.")}</section>`;
-  if(last){h+=`<section class="blk"><p class="lab">주일을 준비하며 읽을 말씀</p>${refBtn(last.b.ref)}<div class="scripture" ${refData(last.b.ref)}><blockquote dir="auto">${esc(vt(last.b.kr,last.b.k))}</blockquote><p class="kr">${esc(last.b.kr)} · ${esc(vfrom(last.b.kr))}</p></div>${(last.v||[]).map(v=>`<p class="more"><span class="mref">${esc(v.r)}</span><span dir="auto">${esc(vt(v.r,v.t))}</span></p>`).join("")}</section>`;
+  if(last){h+=`<section class="blk"><p class="lab">주일을 준비하며 읽을 말씀</p>${favV(last.b.ref)}${refBtn(last.b.ref)}<div class="scripture" ${refData(last.b.ref)}><blockquote dir="auto">${esc(vt(last.b.kr,last.b.k))}</blockquote><p class="kr">${esc(last.b.kr)} · ${esc(vfrom(last.b.kr))}</p></div>${(last.v||[]).map(v=>`<p class="more"><span class="mref">${esc(v.r)}</span><span dir="auto">${esc(vt(v.r,v.t))}</span></p>`).join("")}</section>`;
     if(last.s)h+=`<section class="blk"><p class="lab">해설서에서</p><div class="note-box"><p>${esc(last.s.t)}</p><p class="cite">${esc(last.s.src)}</p></div></section>`;
     h+=`<section class="blk"><p class="lab">짧은 기도</p><p class="short">${esc(last.p)}</p>${doneBtn("c")}<a class="next" href="#psalm">오늘의 시편 기도로 이어 가기 →</a></section>`;}
   return h;
@@ -861,8 +873,8 @@ async function saveNotion(route,key,btn){
 function viewConf(day,ld,info){
   if(!day)return back("고백 묵상")+`<div class="empty"><p class="lab">준비 중</p><p style="font-weight:600">제${ld}주일 · 하이델베르크 ${info[1]}문 · ${esc(info[2])}</p><p>이 주일의 묵상은 아직 작성되지 않았습니다. 오늘은 해당 문답을 요리문답 책에서 읽고 근거 성구를 찾아 읽어 보세요.</p></div>`;
   let h=back("고백 묵상")+seasonLine(dateOf())+docPills("hc")+dayBadges(day,ld)+topicChips(dayUnits(day))+`<h1 class="ttl">${esc(day.t)}</h1><p class="meta-line">${dateOf().getMonth()+1}월 ${dateOf().getDate()}일 · 제${ld}주일</p>${themeOf(cur)?`<p class="theme">오늘의 주제 <b>${esc(themeOf(cur))}</b></p>`:""}`;
-  h+=`<section class="blk"><p class="lab">오늘의 고백</p>`+dayMain(day)+day.c.map(c=>`<div class="conf"><p class="src">${esc(c.src)}</p>${c.q?`<p class="q"><span class="qa">문</span>${esc(c.q)}</p>`:""}<p class="a">${c.q?'<span class="qa an">답</span>':""}${fmt(c.a,EM_D[cur%364])}</p>${c.r?`<p class="refs">근거 성구 · ${refChips(c.r)}${c.tr?` · ${esc(c.tr)}`:""}</p>`:""}</div>`).join("")+`</section>`;
-  h+=`<section class="blk"><p class="lab">오늘의 성경</p>${refBtn(day.b.ref)}<p class="small">성경을 펴서 본문 전체를 먼저 읽으세요. 구절을 누르면 본문 전체를 볼 수 있어요.</p><div class="scripture" ${refData(day.b.ref)}><blockquote dir="auto">${esc(vt(day.b.kr,day.b.k))}</blockquote><p class="kr">${esc(day.b.kr)} · ${esc(vfrom(day.b.kr))}</p></div>${(day.v||[]).map(v=>`<div class="scripture" ${refData(v.r)}><p><span class="mref">${esc(v.r)}</span><span dir="auto">${esc(vt(v.r,v.t))}</span></p></div>`).join("")}</section>`;
+  h+=`<section class="blk"><p class="lab">오늘의 고백</p>`+dayMain(day)+day.c.map(c=>`<div class="conf">${favU(srcKey(c.src))}<p class="src">${esc(c.src)}</p>${c.q?`<p class="q"><span class="qa">문</span>${esc(c.q)}</p>`:""}<p class="a">${c.q?'<span class="qa an">답</span>':""}${fmt(c.a,EM_D[cur%364])}</p>${c.r?`<p class="refs">근거 성구 · ${refChips(c.r)}${c.tr?` · ${esc(c.tr)}`:""}</p>`:""}</div>`).join("")+`</section>`;
+  h+=`<section class="blk"><p class="lab">오늘의 성경</p>${favV(day.b.ref)}${refBtn(day.b.ref)}<p class="small">성경을 펴서 본문 전체를 먼저 읽으세요. 구절을 누르면 본문 전체를 볼 수 있어요.</p><div class="scripture" ${refData(day.b.ref)}><blockquote dir="auto">${esc(vt(day.b.kr,day.b.k))}</blockquote><p class="kr">${esc(day.b.kr)} · ${esc(vfrom(day.b.kr))}</p></div>${(day.v||[]).map(v=>`<div class="scripture" ${refData(v.r)}><p><span class="mref">${esc(v.r)}</span><span dir="auto">${esc(vt(v.r,v.t))}</span></p></div>`).join("")}</section>`;
   h+=`<section class="blk"><p class="lab">풀어 읽기</p><p>${fmt(day.n,EM_D[cur%364])}</p></section>`;
   if(day.s)h+=`<section class="blk"><p class="lab">해설서에서</p><div class="note-box"><p>${fmt(day.s.t,EM_D[cur%364])}</p><p class="cite">${esc(day.s.src)}</p></div></section>`;
   if(day.s2)h+=`<section class="blk"><p class="lab">함께 읽는 해설</p><div class="note-box"><p>${fmt(day.s2.t,EM_D[cur%364])}</p><p class="cite">${esc(day.s2.src)}</p></div></section>`;
@@ -875,7 +887,7 @@ function viewConf(day,ld,info){
 function viewPsalm(ps,day){
   if(!ps)return back("시편 기도")+`<div class="empty"><p class="lab">준비 중</p><p>이 날의 시편 기도는 아직 작성되지 않았습니다. 시편 한 편을 천천히 소리 내어 읽고, 그 말씀으로 기도해 보세요.</p></div>`;
   let h=back("시편 기도")+`<h1 class="ttl">${esc(ps.t)}</h1><p class="meta-line">${esc(ps.ps)} · 오늘의 교리: ${esc(day?day.t:"")}</p>${themeOf(cur)?`<p class="theme">오늘의 주제 <b>${esc(themeOf(cur))}</b></p>`:""}`;
-  h+=`<section class="blk"><p class="lab">시편 읽기</p>${refBtn(ps.ref)}<p class="small">시편 전체를 천천히, 가능하면 소리 내어 읽으세요. 본문을 누르거나 마우스를 올리면 시편 전체로 갈 수 있어요.</p><div class="scripture" ${refData(ps.ref)}>${ps.vv.map((v,i)=>i===0?`<blockquote dir="auto">${esc(vt(v.r,v.t,"psa"))}</blockquote><p class="kr">${esc(v.r)} · ${esc(vfrom(v.r,"psa"))}</p>`:`<p class="more"><span class="mref">${esc(v.r)}</span><span dir="auto">${esc(vt(v.r,v.t,"psa"))}</span></p>`).join("")}</div></section>`;
+  h+=`<section class="blk"><p class="lab">시편 읽기</p>${favV(ps.ref)}${refBtn(ps.ref)}<p class="small">시편 전체를 천천히, 가능하면 소리 내어 읽으세요. 본문을 누르거나 마우스를 올리면 시편 전체로 갈 수 있어요.</p><div class="scripture" ${refData(ps.ref)}>${ps.vv.map((v,i)=>i===0?`<blockquote dir="auto">${esc(vt(v.r,v.t,"psa"))}</blockquote><p class="kr">${esc(v.r)} · ${esc(vfrom(v.r,"psa"))}</p>`:`<p class="more"><span class="mref">${esc(v.r)}</span><span dir="auto">${esc(vt(v.r,v.t,"psa"))}</span></p>`).join("")}</div></section>`;
   h+=`<section class="blk"><p class="lab">시편 해설에서</p><div class="note-box"><p>${fmt(ps.s.t,EM_P[cur%364])}</p><p class="cite">${esc(ps.s.src)}</p></div></section>`;
   h+=`<section class="blk"><p class="lab">시편과 오늘의 고백</p><p>${fmt(ps.link,EM_P[cur%364])}</p></section>`;
   const lines=ps.pray.slice(),amen=lines[lines.length-1]==="아멘."?lines.pop():"";
@@ -885,7 +897,7 @@ function viewPsalm(ps,day){
 }
 
 // ── 표준문서 6종 · 버미글리 기도 (data/confessions.js, data/vermigli.js; 없으면 하이델베르크만) ──
-const _DOCS=typeof DOCS!=="undefined"?DOCS:[{id:"hc",name:"하이델베르크 요리문답",short:"하이델베르크",kind:"qa",n:129,unit:"문"}];
+const _DOCS=typeof DOCS!=="undefined"?DOCS:[{id:"hc",name:"하이델베르크 요리문답",short:"하이델",kind:"qa",n:129,unit:"문"}];
 const _CF=typeof CF!=="undefined"?CF:{},_HARM=typeof HARM!=="undefined"?HARM:{},_CFM=typeof CFM!=="undefined"?CFM:{};
 const _VG=typeof VG!=="undefined"?VG:{},_VGSRC=typeof VGSRC!=="undefined"?VGSRC:"";
 const docOf=id=>_DOCS.find(d=>d.id===id);
@@ -901,8 +913,8 @@ function unitLabel(k){const d=docOf(k.split(":")[0]),n=unitNo(k);if(!d)return k;
   return n+d.unit}
 const uDone=k=>get("u."+k,"")==="1",uMark=k=>get("bm."+k,"")==="1";
 function docPills(on){return `<div class="dpills" role="tablist" aria-label="표준문서 고르기">${_DOCS.map(d=>`<a class="dpill${d.id===on?" on":""}" role="tab" aria-selected="${d.id===on}" href="${d.id==="hc"?"#confession":"#read/"+d.id}">${esc(d.id==="hc"?"오늘 묵상":d.short)}</a>`).join("")}</div>`}
-function unitCard(k,full){const u=units()[k];if(!u)return "";const d=docOf(k.split(":")[0]);
-  return `<div class="conf"><p class="src">${esc(d?d.name:"")} ${esc(unitLabel(k))}${u.h?` · ${esc(u.h)}`:""}</p>${u.q?`<p class="q"><span class="qa">문</span>${esc(u.q)}</p>`:""}<p class="a">${u.q?'<span class="qa an">답</span>':""}${esc(full||u.a.length<=260?u.a:u.a.slice(0,240)+"…")}</p>${full&&u.r?`<p class="refs">근거 성구 · ${refChips(u.r)}</p>`:""}<p class="refs">${esc(u.tr||"")}${u.src&&!(u.tr||"").includes(u.src)?` · ${esc(u.src)}`:""}</p></div>`}
+function unitCard(k,full,star){const u=units()[k];if(!u)return "";const d=docOf(k.split(":")[0]);
+  return `<div class="conf">${star?favU(k):""}<p class="src">${esc(d?d.name:"")} ${esc(unitLabel(k))}${u.h?` · ${esc(u.h)}`:""}</p>${u.q?`<p class="q"><span class="qa">문</span>${esc(u.q)}</p>`:""}<p class="a">${u.q?'<span class="qa an">답</span>':""}${esc(full||u.a.length<=260?u.a:u.a.slice(0,240)+"…")}</p>${full&&u.r?`<p class="refs">근거 성구 · ${refChips(u.r)}</p>`:""}<p class="refs">${esc(u.tr||"")}${u.src&&!(u.tr||"").includes(u.src)?` · ${esc(u.src)}`:""}</p></div>`}
 function viewRead(id,no){
   const d=docOf(id);if(!d)return back("표준문서")+`<div class="empty"><p>이 문서는 아직 준비되지 않았습니다.</p></div>`;
   if(id==="hc"&&!no){history.replaceState(null,"","#confession");return viewConf(DAYS[cur%364]||null,ldOf(),LD[ldOf()-1])}
@@ -941,7 +953,7 @@ const dayDoc=d=>(d&&d.doc)||"hc";
 function refLabel(ref){const ks=expandRef(ref);if(!ks.length)return "";const a=unitLabel(ks[0]);if(ks.length===1)return a;const b=unitLabel(ks[ks.length-1]);return a.replace(/(\d+)(항|문|조)$/,"$1–"+(b.match(/(\d+)(항|문|조)$/)||["",""])[1]+"$2")}
 function dayBadges(day,ld){const p=partOf(ld),d=docOf(dayDoc(day));
   return `<div class="badges">${p?`<span class="bp">${esc(p.a)} · ${esc(p.b)}</span>`:""}${d?`<span class="bd">${esc(d.name)}${day&&day.ref&&dayDoc(day)!=="hc"?" · "+esc(refLabel(day.ref)):""}</span>`:""}</div>`}
-function dayMain(day){if(dayDoc(day)==="hc"||!day.ref)return "";const cards=expandRef(day.ref).map(k=>units()[k]?unitCard(k,true):`<div class="empty"><p>${esc(unitLabel(k))} 본문이 아직 서고에 없습니다.</p></div>`).join("");
+function dayMain(day){if(dayDoc(day)==="hc"||!day.ref)return "";const cards=expandRef(day.ref).map(k=>units()[k]?unitCard(k,true,1):`<div class="empty"><p>${esc(unitLabel(k))} 본문이 아직 서고에 없습니다.</p></div>`).join("");
   return cards+(day.pn?`<div class="pn"><p class="lab" style="color:var(--blue)">왜 오늘 이 고백서를 함께 읽나요</p><p>${fmt(day.pn.t,EM_D[cur%364])}</p>${day.pn.src?`<p class="cite">${esc(day.pn.src)}</p>`:""}</div>`:"")}
 
 function render(){
@@ -949,7 +961,7 @@ function render(){
   const hs=location.hash.slice(1).split("/"),route=ROUTES.includes(hs[0])?hs[0]:"";
   const ld=ldOf(),day=DAYS[cur%364]||null,ps=PSALMS[cur%364]||null,info=LD[ld-1];
   if(route==="confession"&&cur%7===6){history.replaceState(null,"","#review");return render()}
-  $("view").innerHTML=route==="confession"?viewConf(day,ld,info):route==="psalm"?viewPsalm(ps,day):route==="weeks"?viewWeeks(ld):route==="about"?viewAbout():route==="review"?viewReview():route==="read"?viewRead(hs[1],hs[2]):route==="topics"?viewTopics(hs[1]):route==="year"?viewYear(hs[1]):viewHome(day,ps,ld,info);
+  $("view").innerHTML=route==="confession"?viewConf(day,ld,info):route==="psalm"?viewPsalm(ps,day):route==="weeks"?viewWeeks(ld):route==="about"?viewAbout():route==="review"?viewReview():route==="read"?viewRead(hs[1],hs[2]):route==="fav"?viewFav():route==="topics"?viewTopics(hs[1]):route==="year"?viewYear(hs[1]):viewHome(day,ps,ld,info);
   $("mToday").className=["","confession","psalm","review"].includes(route)?"on":"";$("mWeeks").className=route==="weeks"||route==="read"?"on":"";$("mAbout").className=route==="about"?"on":"";$("mTopics").className=route==="topics"||route==="year"?"on":"";document.body.classList.toggle("wide",route==="topics"&&!!hs[1]&&!!TOPN[hs[1]]);if(route==="year")bindYear();
   const nk=(route==="psalm"?"p":route==="review"?"r":"c")+cur,nt=$("note");
   if(nt){nt.value=NOTE[nk]||"";const lm=$("lsMsg");const paintLs=()=>{if(!lm)return;const o=NOTES[nk];lm.textContent=!lsOk?"이 기기에 저장하지 못했어요(개인정보 보호 모드이거나 저장 공간이 막혀 있어요). 복사해 두세요.":o?`이 기기에 저장됨 · ${fmtAt(o.at)}`:"적으면 이 기기에 바로 저장돼요."};paintLs();let lt=0;
@@ -1043,6 +1055,27 @@ const cyOpt=()=>({king:get("cyKing","1")!=="0"});
 const cyOf=d=>CY.day(d,cyOpt());
 const cyNow=()=>{const n=new Date();return CY.D(n.getFullYear(),n.getMonth()+1,n.getDate())};
 function tint(c,a){const h=(_SC[c]||c).replace("#","");const r=parseInt(h.slice(0,2),16),g=parseInt(h.slice(2,4),16),b=parseInt(h.slice(4,6),16);return `rgba(${r},${g},${b},${a})`}
+
+/* 즐겨찾기: 고백은 bm.<문항키>(읽기 화면 북마크와 같음), 말씀은 fv.<책코드|장|절|끝절>. 값 "1"/"0", 담은 때는 MT(수정 시각) */
+function srcKey(src){const m=String(src||"").match(/^하이델베르크 요리문답 (\d+)문$/);if(m)return "hc:"+m[1];const k=Object.keys(units()).find(x=>{const u=units()[x],d=docOf(x.split(":")[0]);return d&&src===d.name+" "+unitLabel(x)});return k||""}
+const fvOn=k=>get("fv."+k,"")==="1";
+function favU(k){if(!k||!units()[k])return "";const on=uMark(k);return `<button type="button" class="fav${on?" on":""}" data-fu="${esc(k)}" aria-pressed="${on}" aria-label="고백 즐겨찾기" title="즐겨찾기">${on?"★":"☆"}</button>`}
+function refKey(full){const m=String(full).match(/^([가-힣]+)\s*(\d+)(?::(\d+)(?:[–-](\d+))?)?/);if(!m||!BK[m[1]])return "";return m[3]?`${BK[m[1]]}|${m[2]}|${m[3]}|${m[4]||m[3]}`:`${BK[m[1]]}|${m[2]}|1|999`}
+function favV(full){const k=refKey(full);if(!k)return "";const on=fvOn(k);return `<button type="button" class="fav fvb${on?" on":""}" data-fv="${k}" aria-pressed="${on}" aria-label="말씀 즐겨찾기" title="말씀 즐겨찾기">${on?"★ 즐겨찾기함":"☆ 즐겨찾기"}</button>`}
+function favList(pre){const o=[];try{for(let i=0;i<localStorage.length;i++){const f=localStorage.key(i);if(f&&f.startsWith(K+pre)&&localStorage.getItem(f)==="1")o.push(f.slice(K.length+pre.length))}}catch(e){}return o.sort((a,b)=>(MT[pre+b]||0)-(MT[pre+a]||0))}
+function favLink(){const n=favList("bm.").filter(k=>units()[k]).length+favList("fv.").length;return `<a class="favl" href="#fav"><b>★ 즐겨찾기</b><span>${n?`고백·말씀 ${n}개`:"묵상하다 ☆를 눌러 담아 보세요"}</span></a>`}
+function fvTitle(k){const[c,ch,v1,v2]=k.split("|");return +v2>=999?`${BN[c]||c} ${ch}장`:`${BN[c]||c} ${ch}:${v1}${v2!==v1?"–"+v2:""}`}
+function viewFav(){
+  const us=favList("bm.").filter(k=>units()[k]),vs=favList("fv.");
+  const uh=us.map(k=>{const u=units()[k],d=docOf(k.split(":")[0]),t=(u.q||u.h||u.a||"").replace(/\s+/g," ");return `<li class="fvi">${favU(k)}<a href="#read/${k.split(":")[0]}/${unitNo(k)}"><span class="fvh">${esc(d?d.short:"")} ${esc(unitLabel(k))}${u.h?" · "+esc(u.h):""}</span><span class="fvt">${esc(t.length>110?t.slice(0,110)+"…":t)}</span></a></li>`}).join("");
+  const vh=vs.map(k=>{const[c,ch,v1,v2]=k.split("|"),xs=+v2>=999?[]:verses(c,+ch,+v1,+v2),t=xs.map(o=>o.t).join(" ").replace(/\s+/g," ");return `<li class="fvi"><button type="button" class="fav on" data-fv="${k}" aria-pressed="true" aria-label="즐겨찾기에서 빼기">★</button><button type="button" class="fvo" data-c="${c}" data-ch="${ch}" data-v1="${v1}" data-v2="${v2}"><span class="fvh">${esc(fvTitle(k))}</span>${t?`<span class="fvt">${esc(t.length>160?t.slice(0,160)+"…":t)}</span>`:`<span class="fvt">눌러서 본문 보기</span>`}</button></li>`}).join("");
+  return back("즐겨찾기")+`<h1 class="ttl">즐겨찾기</h1><p class="small">묵상하다 마음에 남은 고백과 말씀을 ☆로 담아 두는 곳입니다. 이 기기에만 저장되고, 설정의 ‘백업 받기’에 함께 들어갑니다.</p>
+  <section class="blk"><p class="lab">고백 ${us.length}</p>${us.length?`<ul class="fvl">${uh}</ul>`:`<p class="small">묵상 화면이나 표준문서 읽기 화면의 고백 카드 오른쪽 위 ☆를 누르세요.</p>`}</section>
+  <section class="blk"><p class="lab">말씀 ${vs.length}</p>${vs.length?`<ul class="fvl">${vh}</ul>`:`<p class="small">‘오늘의 성경’의 ☆ 즐겨찾기, 또는 구절을 눌러 뜨는 창의 ☆를 누르세요.</p>`}</section>`}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-fu],[data-fv]");if(!b)return;e.preventDefault();e.stopPropagation();
+  const k=b.dataset.fu?"bm."+b.dataset.fu:"fv."+b.dataset.fv,on=get(k,"")!=="1";set(k,on?"1":"0");
+  if(b.classList.contains("fvp")){document.querySelectorAll(`[data-fv="${b.dataset.fv}"]`).forEach(x=>{x.classList.toggle("on",on);x.setAttribute("aria-pressed",on);x.textContent=x.classList.contains("fvb")?(on?"★ 즐겨찾기함":"☆ 즐겨찾기"):on?"★":"☆"});return}
+  const y=scrollY;render();scrollTo(0,y)},true);
 function seasonLine(dt){if(typeof CY==="undefined")return "";const d=dt?CY.D(dt.getFullYear(),dt.getMonth()+1,dt.getDate()):cyNow(),s=cyOf(d);return `<a class="cyl" href="#year/${CY.ymd(d)}"><i style="background:${_SC[s.color]}"></i><b>${esc(s.label)}</b><span>교회력</span></a>`}
 const WDK=["일","월","화","수","목","금","토"];
 function viewYear(q){if(typeof CY==="undefined")return back("교회력")+`<div class="empty"><p>교회력 파일을 불러오지 못했습니다.</p></div>`;

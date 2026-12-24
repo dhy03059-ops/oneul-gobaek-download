@@ -2,7 +2,7 @@
 // 번역 표시 원칙(CLAUDE.md 4절): 한영 대조본·황희상 번역은 그대로, 한국어 원문이 없는 대요리·벨직·도르트는 "임시 번역".
 // 하이델베르크(hc)는 index.html의 날짜 데이터에서 자동으로 채웁니다(CF에 따로 넣지 않음).
 const DOCS=[
- {id:"hc", name:"하이델베르크 요리문답",   short:"하이델베르크", kind:"qa",  n:129, unit:"문"},
+ {id:"hc", name:"하이델베르크 요리문답",   short:"하이델", kind:"qa",  n:129, unit:"문"},
  {id:"bc", name:"벨직 신앙고백",           short:"벨직",         kind:"art", n:37,  unit:"조"},
  {id:"cd", name:"도르트 신조",             short:"도르트",       kind:"art", heads:["1","2","3·4","5"], unit:"항"},
  {id:"wcf",name:"웨스트민스터 신앙고백",    short:"신앙고백",     kind:"art", n:33,  unit:"장"},
