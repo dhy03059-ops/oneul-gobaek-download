@@ -256,6 +256,18 @@ blockquote{font-size:18px;line-height:1.95;color:var(--ink)}
 .ubar{height:6px;border-radius:999px;background:var(--line);margin-top:10px;overflow:hidden}.ubar i{display:block;height:100%;background:var(--blue);border-radius:999px}
 .ulink{display:block;text-decoration:none;color:inherit}.ulink+.ulink{margin-top:12px}
 .toc li a{color:var(--ink);text-decoration:none}
+.fvq{width:100%;min-height:44px;margin:12px 0 10px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:inherit;font:16px "Noto Sans KR",sans-serif}
+.fvseg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}.fvseg button,.fvchips button{min-height:38px;padding:0 13px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--soft);font:500 13px "Noto Sans KR",sans-serif;cursor:pointer}
+.fvseg button.on{background:var(--blue);border-color:var(--blue);color:#fff}.fvchips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}.fvchips button.on{border-color:#e0a100;color:#b07d00;font-weight:700}.fvchips span{opacity:.7}
+.fvn{color:var(--soft);font-weight:500}.fvl>li.fvi2{border-top:1px solid var(--line);padding:4px 0 8px}.fvl>li.fvi2:first-child{border-top:0}.fvi2 .fvi{border:0;padding:6px 0 2px}
+.fvm{margin:2px 0 4px 0;padding:6px 10px;border-left:3px solid #e0a100;background:color-mix(in srgb,#e0a100 8%,transparent);font-size:14px;border-radius:0 8px 8px 0}
+.fvtags{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.fvtag{font-size:12px;padding:3px 9px;border-radius:999px;background:color-mix(in srgb,#e0a100 14%,transparent);color:#8a6400}
+.fvedit{margin-left:auto;min-height:32px;padding:0 10px;border:1px solid var(--line);border-radius:999px;background:none;color:var(--soft);font:500 12px "Noto Sans KR",sans-serif;cursor:pointer}
+.fved{margin-top:8px;padding:12px;border:1px solid var(--line);border-radius:12px}.fvgs{display:flex;flex-wrap:wrap;gap:8px 14px;margin-bottom:8px}.fvck{display:inline-flex;gap:6px;align-items:center;min-height:32px;font-size:14px}
+.fvnew,.fvmemo,.fvgrow input{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:inherit;font:16px "Noto Sans KR",sans-serif}.fvmemo{resize:vertical}
+.fved .row{margin-top:10px;display:flex;gap:8px}.fvman{margin:18px 0}.fvman summary{cursor:pointer;font-weight:700;min-height:40px;display:flex;align-items:center}.fvgrow{display:flex;gap:6px;margin:6px 0}.fvgrow input{flex:1}
+.fvnote{margin-top:4px}.fvsec .lab a{color:inherit}
+:root[data-theme=dark] .fvtag{color:#f0c040}
 .fav{float:right;margin:-4px -4px 0 8px;min-width:40px;min-height:40px;border:0;background:none;color:var(--soft);font:22px/1 sans-serif;cursor:pointer;border-radius:999px}
 .fav.on{color:#e0a100}.fav:focus-visible{outline:2px solid var(--blue)}
 .fav.fvb{float:right;min-width:auto;min-height:36px;margin:0 0 6px 8px;padding:0 12px;border:1px solid var(--line);font:500 13px "Noto Sans KR",sans-serif}
@@ -480,7 +492,7 @@ DAYS.push(...DAYS6);PSALMS.push(...PSALMS6);REVIEW.push(...REVIEW6);
 // ═══ 새로 쓴 주일 끝 ═══
 const K="hcm.v1.",DEF="2026-11-29",WD=["주일","월요일","화요일","수요일","목요일","금요일","토요일"];
 const get=(k,d)=>{try{const v=localStorage.getItem(K+k);return v===null?d:v}catch(e){return d}};
-const SYNCK=/^(done|pdone|u|bm|fv)\.|^(start|pal)$/;
+const SYNCK=/^(done|pdone|u|bm|fv|fm)\.|^(start|pal|fvg)$/;
 let MT={};try{MT=JSON.parse(localStorage.getItem(K+"mt")||"{}")||{}}catch(e){MT={}}
 function syncTouch(k){if(!SYNCK.test(k))return;MT[k]=Date.now();try{localStorage.setItem(K+"mt",JSON.stringify(MT))}catch(e){}if(window.HCM_SYNC&&HCM_SYNC.dirty)HCM_SYNC.dirty()}
 const set=(k,v)=>{try{localStorage.setItem(K+k,v)}catch(e){}syncTouch(k)};
@@ -929,7 +941,7 @@ function viewRead(id,no){
   if(!u)return back("표준문서")+docPills(id)+`<div class="empty"><p class="lab">준비 중</p><p>${esc(d.name)} ${esc(unitLabel(k))}은 아직 입력되지 않았습니다.</p></div>`;
   const i=ks.indexOf(k),pv=ks[i-1],nx=ks[i+1],m=_CFM[k];
   let h=back("표준문서")+docPills(id)+`<h1 class="ttl">${esc(u.h||unitLabel(k))}</h1><p class="meta-line">${esc(d.name)} · ${esc(unitLabel(k))}</p>`;
-  h+=topicChips([k])+`<section class="blk"><p class="lab">오늘의 고백</p>${unitCard(k,true)}<button type="button" class="bm${uMark(k)?" on":""}" data-bm="${k}" aria-pressed="${uMark(k)}">${uMark(k)?"★ 북마크함":"☆ 북마크"}</button></section>`;
+  h+=topicChips([k])+`<section class="blk"><p class="lab">오늘의 고백</p>${unitCard(k,true,1)}</section>`;
   if(m){h+=`<section class="blk"><p class="lab">오늘의 성경</p>${refBtn(m.b.ref)}<div class="scripture" ${refData(m.b.ref)}><blockquote dir="auto">${esc(vt(m.b.kr,m.b.k))}</blockquote><p class="kr">${esc(m.b.kr)} · ${esc(vfrom(m.b.kr))}</p></div>${(m.v||[]).map(v=>`<div class="scripture" ${refData(v.r)}><p><span class="mref">${esc(v.r)}</span><span dir="auto">${esc(vt(v.r,v.t))}</span></p></div>`).join("")}</section>`;
     h+=`<section class="blk"><p class="lab">풀어 읽기</p><p>${esc(m.n)}</p></section>`;
     if(m.s)h+=`<section class="blk"><p class="lab">해설서에서</p><div class="note-box"><p>${esc(m.s.t)}</p><p class="cite">${esc(m.s.src)}</p></div></section>`;
@@ -1065,13 +1077,63 @@ function favV(full){const k=refKey(full);if(!k)return "";const on=fvOn(k);return
 function favList(pre){const o=[];try{for(let i=0;i<localStorage.length;i++){const f=localStorage.key(i);if(f&&f.startsWith(K+pre)&&localStorage.getItem(f)==="1")o.push(f.slice(K.length+pre.length))}}catch(e){}return o.sort((a,b)=>(MT[pre+b]||0)-(MT[pre+a]||0))}
 function favLink(){const n=favList("bm.").filter(k=>units()[k]).length+favList("fv.").length;return `<a class="favl" href="#fav"><b>★ 즐겨찾기</b><span>${n?`고백·말씀 ${n}개`:"묵상하다 ☆를 눌러 담아 보세요"}</span></a>`}
 function fvTitle(k){const[c,ch,v1,v2]=k.split("|");return +v2>=999?`${BN[c]||c} ${ch}장`:`${BN[c]||c} ${ch}:${v1}${v2!==v1?"–"+v2:""}`}
+/* 즐겨찾기 정리: 묶음 목록 fvg(JSON 배열), 항목별 묶음·메모 fm.<bm.키|fv.키> = {"g":[..],"m":".."} */
+const FV={view:"recent",grp:"",open:""};
+const fvGroups=()=>{try{const a=JSON.parse(get("fvg","[]"));return Array.isArray(a)?a.filter(x=>typeof x==="string"&&x.trim()):[]}catch(e){return[]}};
+const fvSetGroups=a=>set("fvg",JSON.stringify([...new Set(a.map(x=>x.trim()).filter(Boolean))]));
+const fvMeta=id=>{try{const o=JSON.parse(get("fm."+id,"{}"));return{g:Array.isArray(o.g)?o.g:[],m:typeof o.m==="string"?o.m:""}}catch(e){return{g:[],m:""}}};
+const fvSetMeta=(id,o)=>set("fm."+id,JSON.stringify({g:o.g||[],m:o.m||""}));
+function fvItem(id){
+  const isU=id.startsWith("bm."),k=id.slice(3),M=fvMeta(id),gs=fvGroups().filter(g=>M.g.includes(g));let main,srch;
+  if(isU){const u=units()[k],d=docOf(k.split(":")[0]),t=(u.q||u.a||"").replace(/\s+/g," ");const h=`${d?d.short:""} ${unitLabel(k)}${u.h?" · "+u.h:""}`;srch=h+" "+(u.q||"")+" "+(u.a||"");
+    main=`${favU(k)}<a href="#read/${k.split(":")[0]}/${unitNo(k)}"><span class="fvh">${esc(h)}</span><span class="fvt">${esc(t.length>110?t.slice(0,110)+"…":t)}</span></a>`}
+  else{const[c,ch,v1,v2]=k.split("|"),xs=+v2>=999?[]:verses(c,+ch,+v1,+v2),t=xs.map(o=>o.t).join(" ").replace(/\s+/g," ");srch=fvTitle(k)+" "+t;
+    main=`<button type="button" class="fav on" data-fv="${k}" aria-pressed="true" aria-label="즐겨찾기에서 빼기">★</button><button type="button" class="fvo" data-c="${c}" data-ch="${ch}" data-v1="${v1}" data-v2="${v2}"><span class="fvh">${esc(fvTitle(k))}</span><span class="fvt">${t?esc(t.length>160?t.slice(0,160)+"…":t):"눌러서 본문 보기"}</span></button>`}
+  const open=FV.open===id;
+  const ed=open?`<div class="fved"><p class="lab">묶음</p><div class="fvgs">${fvGroups().map(g=>`<label class="fvck"><input type="checkbox" data-fg="${esc(g)}"${M.g.includes(g)?" checked":""}> ${esc(g)}</label>`).join("")||'<span class="small">아직 묶음이 없어요. 아래에 새 이름을 적어 만드세요.</span>'}</div>
+    <input type="text" class="fvnew" placeholder="새 묶음 이름 (예: 위로가 된 말씀)" maxlength="30"><p class="lab">메모</p><textarea class="fvmemo" rows="2" maxlength="300" placeholder="예: 12월 24일, 마음이 무거울 때 붙든 말씀">${esc(M.m)}</textarea>
+    <div class="row"><button type="button" class="fvsave" data-id="${esc(id)}">저장</button><button type="button" class="fvcancel">닫기</button></div></div>`:"";
+  return `<li class="fvi2" data-s="${esc((srch+" "+M.m+" "+M.g.join(" ")).toLowerCase())}"><div class="fvi">${main}</div>${M.m?`<p class="fvm">${esc(M.m)}</p>`:""}<div class="fvtags">${gs.map(g=>`<span class="fvtag">${esc(g)}</span>`).join("")}<button type="button" class="fvedit" data-id="${esc(id)}" aria-expanded="${open}">${open?"닫기":"묶음·메모"}</button></div>${ed}</li>`}
+function fvSec(title,ids,empty){return `<section class="blk fvsec"><p class="lab">${title} <span class="fvn">${ids.length}</span></p>${ids.length?`<ul class="fvl">${ids.map(fvItem).join("")}</ul>`:`<p class="small">${empty}</p>`}</section>`}
 function viewFav(){
-  const us=favList("bm.").filter(k=>units()[k]),vs=favList("fv.");
-  const uh=us.map(k=>{const u=units()[k],d=docOf(k.split(":")[0]),t=(u.q||u.h||u.a||"").replace(/\s+/g," ");return `<li class="fvi">${favU(k)}<a href="#read/${k.split(":")[0]}/${unitNo(k)}"><span class="fvh">${esc(d?d.short:"")} ${esc(unitLabel(k))}${u.h?" · "+esc(u.h):""}</span><span class="fvt">${esc(t.length>110?t.slice(0,110)+"…":t)}</span></a></li>`}).join("");
-  const vh=vs.map(k=>{const[c,ch,v1,v2]=k.split("|"),xs=+v2>=999?[]:verses(c,+ch,+v1,+v2),t=xs.map(o=>o.t).join(" ").replace(/\s+/g," ");return `<li class="fvi"><button type="button" class="fav on" data-fv="${k}" aria-pressed="true" aria-label="즐겨찾기에서 빼기">★</button><button type="button" class="fvo" data-c="${c}" data-ch="${ch}" data-v1="${v1}" data-v2="${v2}"><span class="fvh">${esc(fvTitle(k))}</span>${t?`<span class="fvt">${esc(t.length>160?t.slice(0,160)+"…":t)}</span>`:`<span class="fvt">눌러서 본문 보기</span>`}</button></li>`}).join("");
-  return back("즐겨찾기")+`<h1 class="ttl">즐겨찾기</h1><p class="small">묵상하다 마음에 남은 고백과 말씀을 ☆로 담아 두는 곳입니다. 이 기기에만 저장되고, 설정의 ‘백업 받기’에 함께 들어갑니다.</p>
-  <section class="blk"><p class="lab">고백 ${us.length}</p>${us.length?`<ul class="fvl">${uh}</ul>`:`<p class="small">묵상 화면이나 표준문서 읽기 화면의 고백 카드 오른쪽 위 ☆를 누르세요.</p>`}</section>
-  <section class="blk"><p class="lab">말씀 ${vs.length}</p>${vs.length?`<ul class="fvl">${vh}</ul>`:`<p class="small">‘오늘의 성경’의 ☆ 즐겨찾기, 또는 구절을 눌러 뜨는 창의 ☆를 누르세요.</p>`}</section>`}
+  let us=favList("bm.").filter(k=>units()[k]).map(k=>"bm."+k),vs=favList("fv.").map(k=>"fv."+k);
+  const G=fvGroups();if(FV.grp&&!G.includes(FV.grp))FV.grp="";
+  if(FV.grp){const f=id=>fvMeta(id).g.includes(FV.grp);us=us.filter(f);vs=vs.filter(f)}
+  const views=[["recent","최근"],["doc","고백별·성경 순서"],["topic","주제별"]];
+  let h=back("즐겨찾기")+`<h1 class="ttl">즐겨찾기</h1><p class="small">묵상하다 마음에 남은 고백과 말씀을 ☆로 담고, 묶음과 메모로 정리합니다. 이 기기에만 저장되고 설정의 ‘백업 받기’에 함께 들어갑니다.</p>
+  <input type="search" id="fvq" class="fvq" placeholder="찾기: 제목·본문·메모·묶음" aria-label="즐겨찾기에서 찾기">
+  <div class="fvseg" role="group" aria-label="보기">${views.map(([v,n])=>`<button type="button" data-fview="${v}" class="${FV.view===v?"on":""}" aria-pressed="${FV.view===v}">${n}</button>`).join("")}</div>
+  <div class="fvchips"><button type="button" data-fgrp="" class="${FV.grp?"":"on"}">전체</button>${G.map(g=>{const n=[...favList("bm.").map(k=>"bm."+k),...favList("fv.").map(k=>"fv."+k)].filter(id=>fvMeta(id).g.includes(g)).length;return `<button type="button" data-fgrp="${esc(g)}" class="${FV.grp===g?"on":""}">${esc(g)} <span>${n}</span></button>`}).join("")}</div>`;
+  const eU="묵상 화면이나 표준문서 읽기 화면의 고백 카드 오른쪽 위 ☆를 누르세요.",eV="‘오늘의 성경’의 ☆ 즐겨찾기, 또는 구절을 눌러 뜨는 창의 ☆를 누르세요.";
+  if(FV.view==="recent")h+=fvSec("고백",us,eU)+fvSec("말씀",vs,eV);
+  else if(FV.view==="doc"){
+    const D=DORD.map(d=>[d,us.filter(id=>id.slice(3).split(":")[0]===d)]).filter(x=>x[1].length);
+    h+=D.length?D.map(([d,ids])=>fvSec(esc((docOf(d)||{}).name||d),ids.sort((a,b)=>unitSort(a.slice(3),b.slice(3))),"")).join(""):fvSec("고백",[],eU);
+    const bk=id=>id.slice(3).split("|"),B=[...new Set(vs.map(id=>bk(id)[0]))].sort((a,b)=>BOOKS.indexOf(a)-BOOKS.indexOf(b));
+    h+=B.length?B.map(c=>fvSec(esc(BN[c]||c),vs.filter(id=>bk(id)[0]===c).sort((a,b)=>{const x=bk(a),y=bk(b);return x[1]-y[1]||x[2]-y[2]}),"")).join(""):fvSec("말씀",[],eV)}
+  else{
+    const T={};us.forEach(id=>{const ts=(_TAGS[id.slice(3)]||[]).filter(t=>TOPN[t]);(ts.length?ts:["_"]).forEach(t=>(T[t]=T[t]||[]).push(id))});
+    const order=Object.keys(T).sort((a,b)=>a==="_"?1:b==="_"?-1:(TOPN[a].gi-TOPN[b].gi)||_TOP[TOPN[a].gi].sub.findIndex(x=>x[0]===a)-_TOP[TOPN[b].gi].sub.findIndex(x=>x[0]===b));
+    h+=`<p class="small fvnote">고백은 신학 주제 분류${_TDRAFT?"(초안)":""}를 따라 묶었습니다. 한 문항이 여러 주제에 나올 수 있어요. 말씀은 주제 분류가 없어 최근 순으로 둡니다.</p>`;
+    h+=order.length?order.map(t=>fvSec(t==="_"?"주제 분류 없음":`<a href="#topics/${t}">${esc(TOPN[t].n)}</a>`,T[t],"")).join(""):fvSec("고백",[],eU);
+    h+=fvSec("말씀",vs,eV)}
+  if(G.length)h+=`<details class="fvman"><summary>묶음 관리 (${G.length})</summary>${G.map((g,i)=>`<div class="row fvgrow"><input type="text" value="${esc(g)}" data-gi="${i}" maxlength="30" aria-label="묶음 이름"><button type="button" data-gren="${i}">이름 바꾸기</button><button type="button" data-gdel="${i}">지우기</button></div>`).join("")}<p class="small">지워도 즐겨찾기 자체는 남고, 그 묶음 표시만 없어집니다.</p></details>`;
+  return h}
+function fvRer(){const y=scrollY,q=$("fvq")?$("fvq").value:"";render();scrollTo(0,y);if(q&&$("fvq")){$("fvq").value=q;fvFilter(q)}}
+function fvFilter(q){q=q.trim().toLowerCase();document.querySelectorAll(".fvi2").forEach(li=>li.hidden=!!q&&!li.dataset.s.includes(q));document.querySelectorAll(".fvsec").forEach(sc=>{const l=sc.querySelectorAll(".fvi2");if(l.length)sc.hidden=[...l].every(x=>x.hidden)})}
+document.addEventListener("input",e=>{if(e.target.id==="fvq")fvFilter(e.target.value)});
+document.addEventListener("click",e=>{const t=e.target;let b;
+  if(b=t.closest("[data-fview]")){FV.view=b.dataset.fview;FV.open="";fvRer()}
+  else if(b=t.closest("[data-fgrp]")){FV.grp=b.dataset.fgrp;FV.open="";fvRer()}
+  else if(b=t.closest(".fvedit")){FV.open=FV.open===b.dataset.id?"":b.dataset.id;fvRer()}
+  else if(t.closest(".fvcancel")){FV.open="";fvRer()}
+  else if(b=t.closest(".fvsave")){const ed=b.closest(".fved"),id=b.dataset.id,g=[...ed.querySelectorAll("[data-fg]")].filter(x=>x.checked).map(x=>x.dataset.fg),nw=ed.querySelector(".fvnew").value.trim();
+    if(nw){fvSetGroups(fvGroups().concat([nw]));if(!g.includes(nw))g.push(nw)}fvSetMeta(id,{g,m:ed.querySelector(".fvmemo").value.trim()});FV.open="";fvRer()}
+  else if(b=t.closest("[data-gren]")){const i=+b.dataset.gren,G=fvGroups(),old=G[i],inp=document.querySelector(`[data-gi="${i}"]`),nw=inp?inp.value.trim():"";if(!nw||nw===old)return;
+    G[i]=nw;fvSetGroups(G);fvAllIds().forEach(id=>{const M=fvMeta(id);if(M.g.includes(old)){M.g=M.g.map(x=>x===old?nw:x);fvSetMeta(id,M)}});if(FV.grp===old)FV.grp=nw;fvRer()}
+  else if(b=t.closest("[data-gdel]")){const i=+b.dataset.gdel,G=fvGroups(),old=G[i];const ok=b.dataset.sure==="1";if(!ok){b.dataset.sure="1";b.textContent="한 번 더 누르면 지움";return}
+    G.splice(i,1);fvSetGroups(G);fvAllIds().forEach(id=>{const M=fvMeta(id);if(M.g.includes(old)){M.g=M.g.filter(x=>x!==old);fvSetMeta(id,M)}});if(FV.grp===old)FV.grp="";fvRer()}});
+function fvAllIds(){const o=[];try{for(let i=0;i<localStorage.length;i++){const f=localStorage.key(i);if(f&&f.startsWith(K+"fm."))o.push(f.slice(K.length+3))}}catch(e){}return o}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-fu],[data-fv]");if(!b)return;e.preventDefault();e.stopPropagation();
   const k=b.dataset.fu?"bm."+b.dataset.fu:"fv."+b.dataset.fv,on=get(k,"")!=="1";set(k,on?"1":"0");
   if(b.classList.contains("fvp")){document.querySelectorAll(`[data-fv="${b.dataset.fv}"]`).forEach(x=>{x.classList.toggle("on",on);x.setAttribute("aria-pressed",on);x.textContent=x.classList.contains("fvb")?(on?"★ 즐겨찾기함":"☆ 즐겨찾기"):on?"★":"☆"});return}
