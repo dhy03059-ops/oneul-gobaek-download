@@ -1409,12 +1409,17 @@ function applyFont(f){const r=document.documentElement;if(!f||f==="base")r.remov
 applyFont(get("font","base"));
 document.querySelectorAll("button[data-font]").forEach(b=>b.addEventListener("click",()=>{set("font",b.dataset.font);applyFont(b.dataset.font)}));
 /* 알림 허용: 아직 묻지 않았으면 바로 허용 창, 막혀 있으면 기기별 허용 방법 안내(브라우저는 설정 화면을 직접 열 수 없음) */
-function rmPermGuide(){const ua=navigator.userAgent,ios=/iPhone|iPad/.test(ua),mac=/Macintosh/.test(ua)&&!ios,saf=/Safari\//.test(ua)&&!/Chrome|Edg\//.test(ua),edge=/Edg\//.test(ua);
-  return ios?"아이폰: 설정 앱 → 알림 → ‘오늘의 고백’(홈 화면에 추가한 앱)에서 알림 허용을 켜 주세요. 사파리 탭에서는 알림을 받을 수 없고, 홈 화면에 추가한 앱에서만 됩니다."
-   :mac&&(matchMedia("(display-mode: standalone)").matches||navigator.standalone)?"맥(Dock에 추가한 앱): 화면 왼쪽 위 Apple 메뉴 → 시스템 설정 → 알림 → 목록에서 ‘오늘의 고백’을 눌러 ‘알림 허용’을 켜 주세요."
-   :saf&&mac?"맥 사파리: ① 사파리 메뉴 → 설정 → ‘웹사이트’ 탭 → 왼쪽 ‘알림’ → 이 사이트를 ‘허용’으로 바꿉니다. ② 그래도 안 오면 Apple 메뉴 → 시스템 설정 → 알림 → 목록에서 이 사이트 이름을 눌러 ‘알림 허용’을 켜 주세요."
-   :edge?"엣지: 주소창 왼쪽 자물쇠(또는 ⓘ) → 이 사이트 권한 → 알림 ‘허용’. 맥이라면 시스템 설정 → 알림 → Microsoft Edge도 켜 주세요."
-   :"크롬: 주소창 왼쪽 아이콘(자물쇠·조절 표시) → 사이트 설정 → 알림 ‘허용’. 맥이라면 시스템 설정 → 알림 → Google Chrome도 켜 주세요."}
+function rmPermGuide(){const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),and=/Android/.test(ua),mac=/Macintosh/.test(ua)&&!ios,win=/Windows/.test(ua),
+  app=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true,edge=/Edg\//.test(ua),chrome=/Chrome\//.test(ua)&&!edge,saf=/Safari\//.test(ua)&&!/Chrome|Chromium|Edg\//.test(ua),br=edge?"Microsoft Edge":"Google Chrome";
+  if(ios)return app?"아이폰·아이패드(홈 화면 앱): 설정 앱 → 알림 → 목록에서 ‘오늘의 고백’ → ‘알림 허용’을 켜 주세요. (iOS 16.4 이상)"
+    :"아이폰·아이패드의 사파리 탭에서는 웹 알림을 받을 수 없어요. 공유 버튼 → ‘홈 화면에 추가’로 앱을 만든 뒤, 그 앱을 열어 ‘알림 허용하기’를 눌러 주세요. 그래도 막혀 있으면 설정 앱 → 알림 → ‘오늘의 고백’에서 켜 주세요.";
+  if(mac&&app&&saf)return "맥(Dock에 추가한 앱): Apple 메뉴 → 시스템 설정 → 알림 → 목록에서 ‘오늘의 고백’ → ‘알림 허용’을 켜 주세요.";
+  if(mac&&saf)return "맥 사파리: ① 사파리 메뉴 → 설정 → ‘웹사이트’ → 왼쪽 ‘알림’ → 이 사이트를 ‘허용’으로. ② 그래도 안 오면 Apple 메뉴 → 시스템 설정 → 알림 → 목록에서 이 사이트 이름 → ‘알림 허용’ 켜기.";
+  if(and)return app?"안드로이드(설치한 앱): 휴대폰 설정 → 애플리케이션(앱) → ‘오늘의 고백’ → 알림 → 켜기. 또는 크롬 → ⋮ → 설정 → 사이트 설정 → 알림에서 이 사이트 허용."
+    :"안드로이드 크롬: 주소창 왼쪽 아이콘 → 권한(또는 사이트 설정) → 알림 → 허용. 또는 크롬 ⋮ → 설정 → 사이트 설정 → 알림에서 이 사이트를 허용으로 바꿔 주세요.";
+  if(chrome||edge){const site=edge?"엣지: 주소창 왼쪽 아이콘(자물쇠 등) → 이 사이트의 권한 → 알림 ‘허용’. 또는 ⋯ → 설정 → 쿠키 및 사이트 권한 → 알림.":"크롬: 주소창 왼쪽 아이콘(조절 표시) → 사이트 설정 → 알림 ‘허용’. 또는 ⋮ → 설정 → 개인 정보 보호 및 보안 → 사이트 설정 → 알림.";
+    return site+(mac?` 그래도 안 오면 Apple 메뉴 → 시스템 설정 → 알림 → ‘${br}’ → ‘알림 허용’을 켜 주세요.`:win?` 그래도 안 오면 Windows 설정 → 시스템 → 알림에서 ‘${br}’ 알림을 켜 주세요.`:"")}
+  return "브라우저 주소창 왼쪽 아이콘 → 사이트 설정(권한) → 알림을 ‘허용’으로 바꿔 주세요. 컴퓨터라면 운영체제 알림 설정에서 브라우저 알림도 켜져 있어야 해요."}
 async function rmAsk(){if(!("Notification" in window)){$("rmMsg").textContent="이 브라우저는 알림을 지원하지 않아요. 캘린더 알림을 쓰세요.";return false}
   let p=Notification.permission;if(p==="default")try{p=await Notification.requestPermission()}catch(x){}
   rmPermBtn();if(p==="granted")return true;$("rmMsg").textContent="알림이 막혀 있어요. "+rmPermGuide();return false}
