@@ -338,7 +338,7 @@ try{var m=localStorage.getItem("hcm.v1.theme");if(m==="light"||m==="dark")docume
     <li><b>성경 번역</b> · 앱에는 저작권이 끝난 <b>개역한글</b>이 들어 있어요. 개역개정·바른성경 같은 번역은 저작권 때문에 앱에 넣을 수 없어요. 가지고 있는 성경 JSON 파일이 있으면 설정 → ‘성경 번역본’에서 등록하면 그 번역으로 보여요(이 기기에만 저장).</li>
     <li><b>홈 화면에 두기</b> · 아이폰 사파리: 공유 → ‘홈 화면에 추가’. 안드로이드 크롬: 메뉴(⋮) → ‘앱 설치’ 또는 ‘홈 화면에 추가’.</li>
     <li><b>기록</b> · 적은 글, 마침 표시, 즐겨찾기는 이 기기에만 저장돼요. 설정 → ‘백업 받기’로 가끔 보관해 두세요.</li>
-    <li><b>하이라이트</b> · 고백이나 성경 본문의 글자를 길게 눌러(컴퓨터는 끌어서) 고르면 색 단추가 나와요. 모은 것은 ‘★ 즐겨찾기’에서 색·묶음·메모로 정리해요.</li>
+    <li><b>하이라이트</b> · 고백이나 성경 본문의 글자를 길게 눌러(컴퓨터는 끌어서) 고르면 색 단추가 나와요. 근거 성구를 눌러 뜨는 창에서도 칠할 수 있고, 한 절 안에서 칠한 것은 그 절이 나오는 창 어디서나 보여요. 모은 것은 ‘★ 즐겨찾기’에서 색·묶음·메모로 정리해요. <b>성경 번역을 바꾸면</b> 글자가 달라서 본문에 칠한 것이 안 보일 수 있어요. 목록에는 그대로 남고, 원래 번역으로 돌아가면 다시 보여요.</li>
     <li><b>색 테마</b> · 설정에서 11가지 색이나 ‘매일 랜덤’(아침 6시에 바뀜)을 고를 수 있어요.</li>
   </ol>
   <div class="row" style="margin-top:12px;flex-wrap:wrap"><button type="button" id="welOk" class="pri">오늘부터 시작</button><button type="button" id="welSun">지난 주일에 맞추기</button><button type="button" id="welSet">설정 열기</button></div>
@@ -686,13 +686,13 @@ function refBtn(full){const m=String(full).match(/^([가-힣]+)\s*(\d+):(\d+)(?:
 function showPop(el){
   const c=el.dataset.c,ch=+el.dataset.ch,v1=+el.dataset.v1,v2=+el.dataset.v2,all=el.dataset.all;
   const vs=verses(c,ch,v1,v2);
-  const found=vs.length?vs.map(o=>({lab:(v2>=999||v2!==v1?String(o.v):`${ch}:${o.v}`)+(o.v2>o.v?"–"+o.v2:""),t:o.t,from:o.from})):Object.entries(KNOWN).filter(([k])=>{const[cc,hh,vv]=k.split("|");return cc===c&&+hh===ch&&+vv>=v1&&+vv<=v2}).map(([,o])=>o);
+  const found=vs.length?vs.map(o=>({v:o.v,v2:o.v2,lab:(v2>=999||v2!==v1?String(o.v):`${ch}:${o.v}`)+(o.v2>o.v?"–"+o.v2:""),t:o.t,from:o.from})):Object.entries(KNOWN).filter(([k])=>{const[cc,hh,vv]=k.split("|");return cc===c&&+hh===ch&&+vv>=v1&&+vv<=v2}).map(([,o])=>o);
   const froms=[...new Set(vs.map(o=>o.from))].join("·");
   const title=v2>=999?`${BN[c]||""} ${ch}장`:`${BN[c]||""} ${ch}:${v1}${v2!==v1?"–"+v2:""}`;
   const pop=$("pop");
   const fk=`${c}|${ch}|${v1}|${v2}`;
   pop.innerHTML=`<div class="pt"><span>${esc(title)}</span><button type="button" class="fav fvp${fvOn(fk)?" on":""}" data-fv="${fk}" aria-pressed="${fvOn(fk)}" aria-label="말씀 즐겨찾기">${fvOn(fk)?"★":"☆"}</button><button class="x" type="button" aria-label="닫기">×</button></div>
-  ${found.length?`<div class="pv" data-hk="v|${fk}">${found.map(o=>`<p><span class="vn">${esc(o.lab)}</span><span dir="auto">${esc(o.t)}</span></p>`).join("")}</div>`:""}
+  ${found.length?`<div class="pv" data-hk="v|${fk}">${found.map(o=>`<p${o.v?` data-hk="v|${c}|${ch}|${o.v}|${o.v2}"`:""}><span class="vn">${esc(o.lab)}</span><span dir="auto">${esc(o.t)}</span></p>`).join("")}</div>`:""}
   <p class="pn">${vs.length?`${esc(froms)} · ${vs.length}절`:found.length?"성경 본문을 불러오는 중이라 이 페이지에 실린 구절만 보입니다.":"성경 본문을 아직 불러오지 못했습니다. 아래 버튼으로 읽을 수 있습니다."}</p>
   <a class="open open2" href="${url(c,ch)}" target="_blank" rel="noopener">대한성서공회에서 ${esc(BN[c]||"")} ${ch}장 읽기 (개역한글) →</a>`;
   try{paintHL(pop)}catch(e){}
@@ -1166,7 +1166,7 @@ function viewFav(){
   <input type="search" id="fvq" class="fvq" placeholder="찾기: 제목·본문·메모·묶음" aria-label="즐겨찾기에서 찾기">
   <div class="fvseg" role="group" aria-label="보기">${views.map(([v,n])=>`<button type="button" data-fview="${v}" class="${FV.view===v?"on":""}" aria-pressed="${FV.view===v}">${n}</button>`).join("")}</div>
   <div class="fvchips"><button type="button" data-fgrp="" class="${FV.grp?"":"on"}">전체</button>${G.map(g=>{const n=[...favList("bm.").map(k=>"bm."+k),...favList("fv.").map(k=>"fv."+k),...hlList().map(k=>"hl."+k)].filter(id=>fvMeta(id).g.includes(g)).length;return `<button type="button" data-fgrp="${esc(g)}" class="${FV.grp===g?"on":""}">${esc(g)} <span>${n}</span></button>`}).join("")}</div>`;
-  const eU="묵상 화면이나 표준문서 읽기 화면의 고백 카드 오른쪽 위 ☆를 누르세요.",eV="‘오늘의 성경’의 ☆ 즐겨찾기, 또는 구절을 눌러 뜨는 창의 ☆를 누르세요.",eH="고백이나 성경 본문에서 글자를 길게 눌러(컴퓨터는 끌어서) 고르면 색 단추가 나와요.";
+  const eU="묵상 화면이나 표준문서 읽기 화면의 고백 카드 오른쪽 위 ☆를 누르세요.",eV="‘오늘의 성경’의 ☆ 즐겨찾기, 또는 구절을 눌러 뜨는 창의 ☆를 누르세요.",eH="고백이나 성경 본문, 근거 성구를 눌러 뜨는 창에서 글자를 길게 눌러(컴퓨터는 끌어서) 고르면 색 단추가 나와요.";
   if(FV.view==="recent")h+=fvSec("고백",us,eU)+fvSec("말씀",vs,eV)+hlS(hs);
   else if(FV.view==="doc"){
     const D=DORD.map(d=>[d,us.filter(id=>id.slice(3).split(":")[0]===d)]).filter(x=>x[1].length);
