@@ -727,7 +727,7 @@ function showPop(el){
 let popT=0,lastXY=null;document.addEventListener("mousemove",e=>{lastXY=[e.clientX,e.clientY]},{passive:true});function hidePop(){$("pop").classList.remove("on");$("scrim").classList.remove("on")}
 document.addEventListener("click",e=>{if(e.target.closest("#hlbar"))return;const b=e.target.closest("[data-c]");if(b){const sl=getSelection();if(sl&&!sl.isCollapsed&&String(sl).trim())return;e.preventDefault();showPop(b);return}if(!e.target.closest("#pop"))hidePop()});
 const canHover=matchMedia("(hover:hover) and (pointer:fine)").matches;
-if(canHover){document.addEventListener("mouseover",e=>{const b=e.target.closest("[data-c]");if(b){clearTimeout(popT);if(!$("pop").classList.contains("on")||$("pop").dataset.k!==b.dataset.c+b.dataset.ch+b.dataset.v1)showPop(b)}else if(e.target.closest("#pop"))clearTimeout(popT)});
+let hovT=0;if(canHover){document.addEventListener("mouseover",e=>{const b=e.target.closest("button.ref[data-c]");clearTimeout(hovT);if(b){clearTimeout(popT);if(!$("pop").classList.contains("on")||$("pop").dataset.k!==b.dataset.c+b.dataset.ch+b.dataset.v1)hovT=setTimeout(()=>{if(b.matches(":hover"))showPop(b)},250)}else if(e.target.closest("#pop"))clearTimeout(popT)});
 document.addEventListener("mouseout",e=>{if(e.target.closest("[data-c]")||e.target.closest("#pop")){clearTimeout(popT);popT=setTimeout(()=>{if(!$("pop").matches(":hover"))hidePop()},350)}})}
 document.addEventListener("keydown",e=>{if(e.key==="Escape")hidePop();if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches(".scripture[data-c]")){e.preventDefault();showPop(e.target)}});
 
@@ -995,7 +995,7 @@ function viewConf(day,ld,info){
 function viewPsalm(ps,day){
   if(!ps)return back("시편 기도")+`<div class="empty"><p class="lab">준비 중</p><p>이 날의 시편 기도는 아직 작성되지 않았습니다. 시편 한 편을 천천히 소리 내어 읽고, 그 말씀으로 기도해 보세요.</p></div>`;
   let h=back("시편 기도")+`<h1 class="ttl">${esc(ps.t)}</h1><p class="meta-line">${esc(ps.ps)} · 오늘의 교리: ${esc(day?day.t:"")}</p>${themeOf(cur)?`<p class="theme">오늘의 주제 <b>${esc(themeOf(cur))}</b></p>`:""}`;
-  h+=`<section class="blk"><p class="lab">시편 읽기</p>${favV(ps.ref)}${refBtn(ps.ref)}<p class="small">시편 전체를 천천히, 가능하면 소리 내어 읽으세요. 본문을 누르거나 마우스를 올리면 시편 전체로 갈 수 있어요.</p><div class="scripture" ${refData(ps.ref)}>${ps.vv.map((v,i)=>i===0?`<blockquote dir="auto">${esc(vt(v.r,v.t,"psa"))}</blockquote><p class="kr">${esc(v.r)} · ${esc(vfrom(v.r,"psa"))}</p>`:`<p class="more"><span class="mref">${esc(v.r)}</span><span dir="auto">${esc(vt(v.r,v.t,"psa"))}</span></p>`).join("")}</div></section>`;
+  h+=`<section class="blk"><p class="lab">시편 읽기</p>${favV(ps.ref)}${refBtn(ps.ref)}<p class="small">시편 전체를 천천히, 가능하면 소리 내어 읽으세요. 본문을 누르거나 ‘본문 보기’에 마우스를 올리면 시편 전체로 갈 수 있어요.</p><div class="scripture" ${refData(ps.ref)}>${ps.vv.map((v,i)=>i===0?`<blockquote dir="auto">${esc(vt(v.r,v.t,"psa"))}</blockquote><p class="kr">${esc(v.r)} · ${esc(vfrom(v.r,"psa"))}</p>`:`<p class="more"><span class="mref">${esc(v.r)}</span><span dir="auto">${esc(vt(v.r,v.t,"psa"))}</span></p>`).join("")}</div></section>`;
   h+=`<section class="blk"><p class="lab">시편 해설에서</p><div class="note-box"><p>${fmt(ps.s.t,EM_P[cur%364])}</p><p class="cite">${esc(ps.s.src)}</p></div></section>`;
   h+=`<section class="blk"><p class="lab">시편과 오늘의 고백</p><p>${fmt(ps.link,EM_P[cur%364])}</p></section>`;
   const lines=ps.pray.slice(),amen=lines[lines.length-1]==="아멘."?lines.pop():"";
