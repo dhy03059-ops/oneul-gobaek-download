@@ -383,6 +383,11 @@ try{var m=localStorage.getItem("hcm.v1.theme");if(m==="light"||m==="dark")docume
     <p style="font:500 14px 'Noto Sans KR',sans-serif;margin-top:18px">색 테마</p>
     <div class="row" style="margin-top:8px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px"><button type="button" data-pal="blue"><span class="pdot" style="background:#1f4482"></span>파랑</button><button type="button" data-pal="green"><span class="pdot" style="background:#2f6b3a"></span>초록</button><button type="button" data-pal="orange"><span class="pdot" style="background:#b4531c"></span>주황</button><button type="button" data-pal="yellow"><span class="pdot" style="background:#c9971a"></span>노랑</button><button type="button" data-pal="purple"><span class="pdot" style="background:#5b3a8c"></span>보라</button><button type="button" data-pal="brown"><span class="pdot" style="background:#6b4423"></span>갈색</button><button type="button" data-pal="pink"><span class="pdot" style="background:#b03a72"></span>분홍</button><button type="button" data-pal="gray"><span class="pdot" style="background:#454c57"></span>회색</button><button type="button" data-pal="teal"><span class="pdot" style="background:#1f6f6e"></span>청록</button><button type="button" data-pal="wine"><span class="pdot" style="background:#862a47"></span>와인</button><button type="button" data-pal="sky"><span class="pdot" style="background:#2277b0"></span>하늘</button><button type="button" data-pal="random"><span class="pdot" style="background:conic-gradient(#1f4482,#2f6b3a,#b4531c,#8a6500,#5b3a8c,#b03a72,#2277b0,#1f4482)"></span>매일 랜덤</button></div>
     <p class="small" id="palNote" style="margin-top:6px">‘매일 랜덤’은 매일 아침 6시에 색이 무작위로 바뀝니다(전날과 같은 색은 피함).</p>
+    <p style="font:500 14px 'Noto Sans KR',sans-serif;margin-top:18px">매일 알림</p>
+    <div class="row" style="margin-top:8px;align-items:center"><label for="rmTime" class="small" style="margin:0">알림 시간</label><input type="time" id="rmTime" value="07:00" style="width:auto;margin:0"><button type="button" id="rmIcs">캘린더에 매일 알림 넣기</button></div>
+    <p class="small" style="margin-top:6px">앱이 꺼져 있어도 울리게 하려면 ‘캘린더에 매일 알림 넣기’를 누르고, 열리는 캘린더에서 ‘추가’를 누르세요. 시간을 바꾸면 예전 일정을 캘린더에서 지우고 다시 넣으세요.</p>
+    <label class="small" style="display:flex;gap:8px;align-items:center;margin-top:6px"><input type="checkbox" id="rmOn"> 앱이 열려 있을 때도 그 시간에 알림 띄우기(오늘 묵상을 아직 안 했을 때만)</label>
+    <p class="small nstat" id="rmMsg"></p>
     <p style="font:500 14px 'Noto Sans KR',sans-serif;margin-top:18px">듣기 목소리</p>
     <div class="row" style="margin-top:8px"><button type="button" data-tv="vg">버미글리 기도만 남자 목소리</button><button type="button" data-tv="all">모든 본문 남자 목소리</button><button type="button" data-tv="off">기본 목소리</button></div>
     <p class="small" id="tvNote" style="margin-top:6px"></p>
@@ -1370,8 +1375,29 @@ function bindYear(){const go=v=>{location.hash="#year/"+v};const Y=$("cyY"),D=$(
   if(Y)Y.addEventListener("change",()=>go(Y.value));if(D)D.addEventListener("change",()=>{if(D.value)go(D.value)});if(T)T.addEventListener("click",()=>go(CY.ymd(cyNow())));
   document.querySelectorAll("[data-cyd]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.cyd)))}
 document.querySelectorAll("[data-tv]").forEach(b=>b.addEventListener("click",()=>{set("ttsVoiceMode",b.dataset.tv);tvMark()}));if("speechSynthesis" in window)speechSynthesis.addEventListener?.("voiceschanged",tvMark);
+/* 매일 알림: ① .ics 일정 파일(캘린더가 매일 울림, 서버 없음) ② 앱이 열려 있을 때 브라우저 알림 */
+const APPURL="https://dhy03059-ops.github.io/oneul-gobaek-download/";
+function rmT(){return get("remindAt","07:00")}
+function rmIcs(){const[h,m]=rmT().split(":").map(Number),n=new Date(),st=new Date(n.getFullYear(),n.getMonth(),n.getDate(),h,m);if(st<=n)st.setDate(st.getDate()+1);
+  const f=d=>`${d.getFullYear()}${String(d.getMonth()+1).padStart(2,"0")}${String(d.getDate()).padStart(2,"0")}T${String(d.getHours()).padStart(2,"0")}${String(d.getMinutes()).padStart(2,"0")}00`,en=new Date(st.getTime()+15*6e4),z=new Date().toISOString().replace(/[-:]/g,"").replace(/\.\d+/,"");
+  const L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//oneul-gobaek//KO","CALSCALE:GREGORIAN","BEGIN:VEVENT",`UID:oneul-gobaek-daily-${Date.now()}@oneul-gobaek`,`DTSTAMP:${z}`,`DTSTART:${f(st)}`,`DTEND:${f(en)}`,"RRULE:FREQ=DAILY","SUMMARY:오늘의 고백 · 매일 묵상",`DESCRIPTION:오늘의 고백과 시편 기도를 읽을 시간입니다.\\n${APPURL}`,`URL:${APPURL}`,"BEGIN:VALARM","ACTION:DISPLAY","TRIGGER:PT0M","DESCRIPTION:오늘의 고백 · 묵상할 시간입니다","END:VALARM","END:VEVENT","END:VCALENDAR"];
+  const u=URL.createObjectURL(new Blob([L.join("\r\n")+"\r\n"],{type:"text/calendar;charset=utf-8"})),a=document.createElement("a");a.href=u;a.download="oneul-gobaek-daily.ics";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),8000);
+  $("rmMsg").textContent=`매일 ${rmT()} 알림 일정 파일을 받았어요. 파일을 열어 캘린더에 추가하세요.`}
+async function rmNotify(){const t="오늘의 고백",o={body:"오늘의 고백과 시편 기도를 읽을 시간입니다.",icon:"icons/icon-192.png",tag:"hcm-daily"};
+  try{const r=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();if(r){await r.showNotification(t,o);return}}catch(e){}try{const n=new Notification(t,o);n.onclick=()=>{focus();location.hash="";n.close()}}catch(e){}}
+function rmTick(){if(get("remindOn","0")!=="1"||!("Notification" in window)||Notification.permission!=="granted")return;const n=new Date(),[h,m]=rmT().split(":").map(Number),key=ymdL(n);
+  if(get("remindLast","")===key)return;if(n.getHours()*60+n.getMinutes()<h*60+m)return;if(n.getHours()*60+n.getMinutes()>h*60+m+120){set("remindLast",key);return}
+  set("remindLast",key);const i=Math.max(0,idxOf(today0()));if(isDone("done.",i)&&isDone("pdone.",i))return;rmNotify()}
+setInterval(rmTick,30000);document.addEventListener("visibilitychange",rmTick);setTimeout(rmTick,3000);
+$("rmTime").addEventListener("change",e=>{if(e.target.value){set("remindAt",e.target.value);set("remindLast","");$("rmMsg").textContent=`알림 시간을 ${e.target.value}로 바꿨어요.`}});
+$("rmIcs").addEventListener("click",rmIcs);
+$("rmOn").addEventListener("change",async e=>{if(!e.target.checked){set("remindOn","0");$("rmMsg").textContent="앱 안 알림을 껐어요.";return}
+  if(!("Notification" in window)){e.target.checked=false;$("rmMsg").textContent="이 브라우저는 알림을 지원하지 않아요. 캘린더 알림을 쓰세요.";return}
+  let p=Notification.permission;if(p==="default")try{p=await Notification.requestPermission()}catch(x){}
+  if(p!=="granted"){e.target.checked=false;set("remindOn","0");$("rmMsg").textContent="알림이 허용되지 않았어요. 브라우저(또는 시스템) 설정에서 이 사이트의 알림을 허용해 주세요.";return}
+  set("remindOn","1");$("rmMsg").textContent=`앱이 열려 있으면 매일 ${rmT()}에 알림을 띄울게요.`});
 $("cyKing").addEventListener("change",e=>{set("cyKing",e.target.checked?"1":"0");render()});
-$("setBtn").addEventListener("click",()=>{tvMark();$("cyKing").checked=get("cyKing","1")!=="0"});
+$("setBtn").addEventListener("click",()=>{tvMark();$("rmTime").value=rmT();$("rmOn").checked=get("remindOn","0")==="1";$("rmMsg").textContent="";$("cyKing").checked=get("cyKing","1")!=="0"});
 // 기기 간 동기화(data/sync.js가 씀). claude.ai 안·설치형(Electron·안드로이드)·파일로 열 때는 끔
 let SYU=null;
 {const ok=window.FB_CFG&&!(()=>{try{return window.self!==window.top}catch(e){return true}})()&&!CAP&&!/Electron\//.test(navigator.userAgent)&&(location.protocol==="https:"||location.hostname==="localhost"||location.hostname==="127.0.0.1");
