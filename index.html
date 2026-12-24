@@ -161,6 +161,9 @@ section.blk:last-child{border-bottom:0}
 button.ref{display:inline-flex;align-items:center;flex-wrap:wrap;gap:8px;border:0;background:none;padding:0;min-height:44px;text-align:left}
 button.ref::after{content:"본문 보기";font:700 11px "Noto Sans KR",sans-serif;color:var(--blue);background:var(--sky);border-radius:999px;padding:4px 9px}
 .scripture{background:var(--paper);border-radius:16px;padding:16px 18px;margin-top:8px;cursor:pointer}
+.scripture.psfull{cursor:auto;padding:18px 20px}.pshead{font:700 19px/1.4 "Noto Sans KR",sans-serif;margin:4px 0 2px;color:var(--ink)}
+.psv{display:flex;gap:10px;margin:0;padding:5px 6px;border-radius:8px;font-size:17px;line-height:1.95}.psv .vn{flex:none;min-width:22px;text-align:right;font:600 12px/2.6 "Noto Sans KR",sans-serif;color:var(--soft);opacity:.75}
+.psv.key{background:color-mix(in srgb,var(--blue) 7%,transparent)}.psfrom{font-size:12px;color:var(--soft);margin:8px 2px 0}
 blockquote{margin:0;font-size:17px;line-height:1.9;border-left:3px solid var(--blue);padding-left:14px}
 .kr{font:400 12px "Noto Sans KR",sans-serif;color:var(--soft);margin-top:6px}
 .more{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);font-size:16px}
@@ -725,10 +728,10 @@ function showPop(el){
   pop.querySelector(".x").addEventListener("click",hidePop);
 }
 let popT=0,lastXY=null;document.addEventListener("mousemove",e=>{lastXY=[e.clientX,e.clientY]},{passive:true});function hidePop(){$("pop").classList.remove("on");$("scrim").classList.remove("on")}
-document.addEventListener("click",e=>{if(e.target.closest("#hlbar"))return;const b=e.target.closest("[data-c]");if(b){const sl=getSelection();if(sl&&!sl.isCollapsed&&String(sl).trim())return;e.preventDefault();showPop(b);return}if(!e.target.closest("#pop"))hidePop()});
+document.addEventListener("click",e=>{if(e.target.closest("#hlbar"))return;const b=e.target.closest("[data-c]:not([data-nopop])");if(b){const sl=getSelection();if(sl&&!sl.isCollapsed&&String(sl).trim())return;e.preventDefault();showPop(b);return}if(!e.target.closest("#pop"))hidePop()});
 const canHover=matchMedia("(hover:hover) and (pointer:fine)").matches;
-if(canHover){document.addEventListener("mouseover",e=>{const b=e.target.closest("[data-c]");if(b){clearTimeout(popT);if(!$("pop").classList.contains("on")||$("pop").dataset.k!==b.dataset.c+b.dataset.ch+b.dataset.v1)showPop(b)}else if(e.target.closest("#pop"))clearTimeout(popT)});
-document.addEventListener("mouseout",e=>{if(e.target.closest("[data-c]")||e.target.closest("#pop")){clearTimeout(popT);popT=setTimeout(()=>{if(!$("pop").matches(":hover"))hidePop()},350)}})}
+let hovT=0;if(canHover){document.addEventListener("mouseover",e=>{const b=e.target.closest("[data-c]:not([data-nopop])");clearTimeout(hovT);if(b){clearTimeout(popT);if(!$("pop").classList.contains("on")||$("pop").dataset.k!==b.dataset.c+b.dataset.ch+b.dataset.v1)hovT=setTimeout(()=>{if(b.matches(":hover"))showPop(b)},650)}else if(e.target.closest("#pop"))clearTimeout(popT)});
+document.addEventListener("mouseout",e=>{if(e.target.closest("[data-c]:not([data-nopop])")||e.target.closest("#pop")){clearTimeout(popT);popT=setTimeout(()=>{if(!$("pop").matches(":hover"))hidePop()},350)}})}
 document.addEventListener("keydown",e=>{if(e.key==="Escape")hidePop();if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches(".scripture[data-c]")){e.preventDefault();showPop(e.target)}});
 
 
@@ -992,10 +995,19 @@ function viewConf(day,ld,info){
   return h;
 }
 
+/* 시편 읽기: 팝업 없이 시편 전체를 화면에 펼침. 오늘 붙잡을 구절(ps.vv)은 옅게 표시 */
+function psFull(ps){const m=String(ps.ref).match(/^([가-힣]+)\s*(\d+)/),c=m&&BK[m[1]],ch=m&&+m[2],vs=c?verses(c,ch,1,999):[];
+  const old=`<section class="blk"><p class="lab">시편 읽기</p>${favV(ps.ref)}${refBtn(ps.ref)}<div class="scripture" ${refData(ps.ref)}>${ps.vv.map((v,i)=>i===0?`<blockquote dir="auto">${esc(vt(v.r,v.t,"psa"))}</blockquote><p class="kr">${esc(v.r)} · ${esc(vfrom(v.r,"psa"))}</p>`:`<p class="more"><span class="mref">${esc(v.r)}</span><span dir="auto">${esc(vt(v.r,v.t,"psa"))}</span></p>`).join("")}</div></section>`;
+  if(!vs.length)return old;
+  const key=new Set();ps.vv.forEach(v=>{const r=String(v.r).match(/:(\d+)(?:[–-](\d+))?/);if(r)for(let x=+r[1];x<=+(r[2]||r[1]);x++)key.add(x)});
+  const froms=[...new Set(vs.map(o=>o.from))].join("·");
+  return `<section class="blk"><p class="lab">시편 읽기</p>${favV(ps.ref)}<h2 class="pshead">${esc(BN[c]||"시편")} ${ch}편</h2><p class="small">천천히, 가능하면 소리 내어 읽으세요. 옅게 칠해진 절은 오늘 붙잡을 말씀입니다.</p>
+  <div class="scripture psfull" data-nopop="1" data-c="${c}" data-ch="${ch}" data-v1="1" data-v2="999">${vs.map(o=>`<p class="psv${key.has(o.v)?" key":""}" data-hk="v|${c}|${ch}|${o.v}|${o.v2}"><span class="vn">${o.v}${o.v2>o.v?"–"+o.v2:""}</span><span dir="auto">${esc(o.t)}</span></p>`).join("")}</div>
+  <p class="psfrom">${esc(froms)} · <a href="${url(c,ch)}" target="_blank" rel="noopener">대한성서공회에서 읽기 →</a></p></section>`}
 function viewPsalm(ps,day){
   if(!ps)return back("시편 기도")+`<div class="empty"><p class="lab">준비 중</p><p>이 날의 시편 기도는 아직 작성되지 않았습니다. 시편 한 편을 천천히 소리 내어 읽고, 그 말씀으로 기도해 보세요.</p></div>`;
   let h=back("시편 기도")+`<h1 class="ttl">${esc(ps.t)}</h1><p class="meta-line">${esc(ps.ps)} · 오늘의 교리: ${esc(day?day.t:"")}</p>${themeOf(cur)?`<p class="theme">오늘의 주제 <b>${esc(themeOf(cur))}</b></p>`:""}`;
-  h+=`<section class="blk"><p class="lab">시편 읽기</p>${favV(ps.ref)}${refBtn(ps.ref)}<p class="small">시편 전체를 천천히, 가능하면 소리 내어 읽으세요. 본문을 누르거나 마우스를 올리면 시편 전체로 갈 수 있어요.</p><div class="scripture" ${refData(ps.ref)}>${ps.vv.map((v,i)=>i===0?`<blockquote dir="auto">${esc(vt(v.r,v.t,"psa"))}</blockquote><p class="kr">${esc(v.r)} · ${esc(vfrom(v.r,"psa"))}</p>`:`<p class="more"><span class="mref">${esc(v.r)}</span><span dir="auto">${esc(vt(v.r,v.t,"psa"))}</span></p>`).join("")}</div></section>`;
+  h+=psFull(ps);
   h+=`<section class="blk"><p class="lab">시편 해설에서</p><div class="note-box"><p>${fmt(ps.s.t,EM_P[cur%364])}</p><p class="cite">${esc(ps.s.src)}</p></div></section>`;
   h+=`<section class="blk"><p class="lab">시편과 오늘의 고백</p><p>${fmt(ps.link,EM_P[cur%364])}</p></section>`;
   const lines=ps.pray.slice(),amen=lines[lines.length-1]==="아멘."?lines.pop():"";

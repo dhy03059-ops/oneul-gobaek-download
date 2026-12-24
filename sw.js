@@ -1,7 +1,7 @@
 // 오늘의 고백 — 오프라인용 서비스 워커
 // 앱 파일을 기기에 저장해 두고, 인터넷이 없어도 열리게 합니다.
 // 새 버전을 올릴 때는 VER를 바꿉니다(node tools/pwa.mjs가 자동으로 바꿈).
-const VER = "08854ed26b";
+const VER = "03049a1fd8";
 const APP = "hcm-app-" + VER, FONT = "hcm-font";
 const CORE = ["./", "index.html", "manifest.webmanifest", "data/confessions.js", "data/plan.js", "data/vermigli.js", "data/bible-krv.js", "data/topics.js", "data/tags.js", "data/seasons.js", "data/churchyear.js", "data/sync-config.js", "data/sync.js", "data/fb/firebase-app.js", "data/fb/firebase-auth.js", "data/fb/firebase-firestore-lite.js",
   "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png", "icons/favicon-32.png"];
