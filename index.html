@@ -39,9 +39,19 @@ body.wide main.wrap{max-width:1160px}a.back{text-decoration:none}@media(max-widt
 .cyleg{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--soft);margin:6px 0 10px}.cyleg span{display:inline-flex;gap:5px;align-items:center}
 .cyw{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}.cym p{margin:0 0 4px;font-weight:600;font-size:13px}.cyg{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}.cyg .w{font-size:10px;color:var(--soft);text-align:center}.cyg button{aspect-ratio:1;border:0;border-radius:5px;font-size:11px;color:var(--ink);padding:0;cursor:pointer}.cyg .sel{outline:2px solid var(--ink);outline-offset:-1px}.cyg .now{text-decoration:underline;text-underline-offset:2px}.cyg .sp{font-weight:800}
 
+.wel{max-width:460px;max-height:88vh;overflow:auto}.welol{margin:10px 0 0;padding-left:20px}.welol li{margin:8px 0;line-height:1.6;font-size:15px}
 .syask{max-width:400px;border:0;border-radius:18px;padding:22px;background:var(--bg);color:var(--ink)}.syask::backdrop{background:rgba(0,0,0,.45)}.syask p{margin:6px 0;line-height:1.6}
 html:root[data-ui=light]{color-scheme:light;--bg:#ffffff;--paper:#f5f7fb;--ink:#1b1d22;--soft:#5b6170;--blue:#1f4482;--band:#1f4482;--red:#b8321e;--line:#e3e7ee;--sky:#e8eefa}
 html:root[data-ui=dark]{color-scheme:dark;--bg:#10141c;--paper:#171d28;--ink:#e9ebef;--soft:#a3aab8;--blue:#86a8e6;--band:#132546;--red:#ef7b65;--line:#283142;--sky:#1b2740}
+@media(prefers-color-scheme:dark){html:root[data-pal=teal]:not([data-ui=light]):not([data-theme=light]){--bg:#0e1515;--paper:#151f1f;--blue:#7fd0cc;--band:#173c3b;--sky:#1a2c2c;--line:#263636}}
+html:root[data-pal=teal][data-theme=dark]:not([data-ui=light]){--bg:#0e1515;--paper:#151f1f;--blue:#7fd0cc;--band:#173c3b;--sky:#1a2c2c;--line:#263636}
+html:root[data-pal=teal][data-ui=dark]{--bg:#0e1515;--paper:#151f1f;--blue:#7fd0cc;--band:#173c3b;--sky:#1a2c2c;--line:#263636}
+@media(prefers-color-scheme:dark){html:root[data-pal=wine]:not([data-ui=light]):not([data-theme=light]){--bg:#170f12;--paper:#21161a;--blue:#ee9ab3;--band:#46182a;--sky:#341f27;--line:#3c2830}}
+html:root[data-pal=wine][data-theme=dark]:not([data-ui=light]){--bg:#170f12;--paper:#21161a;--blue:#ee9ab3;--band:#46182a;--sky:#341f27;--line:#3c2830}
+html:root[data-pal=wine][data-ui=dark]{--bg:#170f12;--paper:#21161a;--blue:#ee9ab3;--band:#46182a;--sky:#341f27;--line:#3c2830}
+@media(prefers-color-scheme:dark){html:root[data-pal=sky]:not([data-ui=light]):not([data-theme=light]){--bg:#0d1418;--paper:#141d23;--blue:#86c4ee;--band:#14384f;--sky:#182a36;--line:#243642}}
+html:root[data-pal=sky][data-theme=dark]:not([data-ui=light]){--bg:#0d1418;--paper:#141d23;--blue:#86c4ee;--band:#14384f;--sky:#182a36;--line:#243642}
+html:root[data-pal=sky][data-ui=dark]{--bg:#0d1418;--paper:#141d23;--blue:#86c4ee;--band:#14384f;--sky:#182a36;--line:#243642}
 /* 색 테마 data-pal(기본 파랑은 없음). 밝은 색은 아래 어두운 규칙이 더 구체적이라 다크에서 덮어씀 */
 html:root[data-pal=green]{--blue:#2f6b3a;--band:#2f6b3a;--sky:#e5f1e4;--paper:#f3f8f1;--line:#dbe7d8}
 html:root[data-pal=orange]{--blue:#a84b17;--band:#b4531c;--sky:#fbe9dc;--paper:#fcf5ef;--line:#efdfd2}
@@ -49,6 +59,9 @@ html:root[data-pal=yellow]{--blue:#7d5c00;--band:#8a6500;--sky:#faf1cf;--paper:#
 html:root[data-pal=purple]{--blue:#5b3a8c;--band:#5b3a8c;--sky:#eee8f7;--paper:#f7f4fb;--line:#e3dbee}
 html:root[data-pal=brown]{--blue:#6b4423;--band:#6b4423;--sky:#f1e7dc;--paper:#f9f4ee;--line:#e6dacb}
 html:root[data-pal=gray]{--blue:#3f4651;--band:#454c57;--sky:#eceef1;--paper:#f6f7f8;--line:#e1e3e7}
+html:root[data-pal=teal]{--blue:#1d6a6a;--band:#1f6f6e;--sky:#e1f1f0;--paper:#f1f8f8;--line:#d5e6e5}
+html:root[data-pal=wine]{--blue:#8a2846;--band:#862a47;--sky:#f8e5eb;--paper:#fcf3f6;--line:#eed8df}
+html:root[data-pal=sky]{--blue:#1c6ea4;--band:#2277b0;--sky:#e2f0fa;--paper:#f2f8fd;--line:#d6e6f2}
 html:root[data-pal=pink]{--blue:#a8346a;--band:#b03a72;--sky:#fae6ef;--paper:#fdf4f8;--line:#f0dbe5}
 @media(prefers-color-scheme:dark){html:root[data-pal=green]:not([data-ui=light]):not([data-theme=light]){--bg:#0f1511;--paper:#161f19;--blue:#8fcf98;--band:#1d3a24;--sky:#1b2b1f;--line:#27352a}}
 html:root[data-pal=green][data-theme=dark]:not([data-ui=light]){--bg:#0f1511;--paper:#161f19;--blue:#8fcf98;--band:#1d3a24;--sky:#1b2b1f;--line:#27352a}
@@ -293,7 +306,10 @@ blockquote{font-size:18px;line-height:1.95;color:var(--ink)}
 .pn{margin-top:14px;background:var(--sky);border-radius:14px;padding:14px 16px;font-size:15.5px}
 .pn .cite{margin-top:8px}
 </style>
-<script>try{var m=localStorage.getItem("hcm.v1.theme");if(m==="light"||m==="dark")document.documentElement.setAttribute("data-ui",m);var q=localStorage.getItem("hcm.v1.pal");if(q&&/^(green|orange|yellow|purple|brown|gray|pink)$/.test(q))document.documentElement.setAttribute("data-pal",q)}catch(e){}</script>
+<script>/* 매일 랜덤 색: 아침 6시를 하루의 시작으로 보고 날짜로 정함(전날과 같은 색은 피함) */
+var PALS=["blue","green","orange","yellow","purple","brown","gray","pink","teal","wine","sky"];
+function palDaily(t){var d=new Date((t||Date.now())-6*36e5),n=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5),h=function(x){x=(x^61)^(x>>>16);x=Math.imul(x,9);x^=x>>>4;x=Math.imul(x,0x27d4eb2d);x^=x>>>15;return(x>>>0)%PALS.length},a=h(n),b=h(n-1);if(a===b)a=(a+1)%PALS.length;return PALS[a]}
+try{var m=localStorage.getItem("hcm.v1.theme");if(m==="light"||m==="dark")document.documentElement.setAttribute("data-ui",m);var q=localStorage.getItem("hcm.v1.pal");if(q==="random")q=palDaily();if(q&&/^(green|orange|yellow|purple|brown|gray|pink|teal|wine|sky)$/.test(q))document.documentElement.setAttribute("data-pal",q)}catch(e){}</script>
 </head>
 <body>
 <nav class="site" aria-label="사이트 메뉴"><div class="wrap">
@@ -306,6 +322,19 @@ blockquote{font-size:18px;line-height:1.95;color:var(--ink)}
 <footer id="foot">하이델베르크 본문은 김헌수 『하이델베르크 요리문답 강해 I』의 번역을 따랐습니다. ‘해설서에서’와 ‘함께 읽는 해설’은 김헌수, 우르시누스, 이성호, 김성수, 윤석준, 황희상, 프롱크의 책을 요약한 것이며 쪽수를 함께 적었습니다. 소요리·대요리문답, 도르트, 벨직 본문은 임시 번역이거나 요지이고, 시편 기도문은 시편과 그날의 교리를 바탕으로 새로 쓴 것입니다. 성경 본문은 저작권 보호기간이 끝난 개역한글판(대한성서공회, 1961)을 기본으로 싣고, 설정에서 직접 가진 번역본 JSON을 등록하면 그 번역으로 보여 줍니다. 성경을 펴서 문맥과 함께 확인해 주세요. 가족과 함께 읽기 위해 만든 개인용 묵상 페이지입니다.</footer>
 </main>
 
+<dialog id="wel" class="syask wel">
+  <h2 style="margin:0 0 8px;font:700 20px 'Noto Sans KR',sans-serif">오늘의 고백에 오신 것을 환영해요</h2>
+  <p id="welLead"><b id="welDay">오늘</b>부터 묵상을 시작하도록 맞춰 두었어요. 첫날은 하이델베르크 요리문답 <b>제1주일</b>입니다.</p>
+  <ol class="welol">
+    <li><b>시작일 바꾸기</b> · 설정 → ‘묵상 시작일’. 가족이 같은 시작일을 쓰면 같은 날 같은 본문을 읽어요. 한 주가 주일부터 짜여 있어서, 요일을 맞추려면 아래 ‘지난 주일에 맞추기’를 누르세요.</li>
+    <li><b>성경 번역</b> · 앱에는 저작권이 끝난 <b>개역한글</b>이 들어 있어요. 개역개정·바른성경 같은 번역은 저작권 때문에 앱에 넣을 수 없어요. 가지고 있는 성경 JSON 파일이 있으면 설정 → ‘성경 번역본’에서 등록하면 그 번역으로 보여요(이 기기에만 저장).</li>
+    <li><b>홈 화면에 두기</b> · 아이폰 사파리: 공유 → ‘홈 화면에 추가’. 안드로이드 크롬: 메뉴(⋮) → ‘앱 설치’ 또는 ‘홈 화면에 추가’.</li>
+    <li><b>기록</b> · 적은 글, 마침 표시, 즐겨찾기는 이 기기에만 저장돼요. 설정 → ‘백업 받기’로 가끔 보관해 두세요.</li>
+    <li><b>색 테마</b> · 설정에서 11가지 색이나 ‘매일 랜덤’(아침 6시에 바뀜)을 고를 수 있어요.</li>
+  </ol>
+  <div class="row" style="margin-top:12px;flex-wrap:wrap"><button type="button" id="welOk" class="pri">오늘부터 시작</button><button type="button" id="welSun">지난 주일에 맞추기</button><button type="button" id="welSet">설정 열기</button></div>
+  <p class="small" style="margin-top:10px">이 안내는 설정 맨 아래 ‘사용 안내 다시 보기’에서 언제든 볼 수 있어요.</p>
+</dialog>
 <dialog id="syAsk" class="syask">
   <h2 style="margin:0 0 8px;font:700 19px 'Noto Sans KR',sans-serif">기록을 여러 기기에서 함께 보기</h2>
   <p>구글로 로그인하면 <b>폰과 컴퓨터에서 같은 묵상 기록</b>을 이어서 볼 수 있어요. 마침 표시와 북마크도 함께 맞춰집니다.</p>
@@ -322,7 +351,8 @@ blockquote{font-size:18px;line-height:1.95;color:var(--ink)}
     <p style="font:500 14px 'Noto Sans KR',sans-serif;margin-top:18px">화면 모드</p>
     <div class="row" style="margin-top:8px"><button type="button" data-mode="light">라이트 모드</button><button type="button" data-mode="dark">다크 모드</button><button type="button" data-mode="auto">기기 설정</button></div>
     <p style="font:500 14px 'Noto Sans KR',sans-serif;margin-top:18px">색 테마</p>
-    <div class="row" style="margin-top:8px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px"><button type="button" data-pal="blue"><span class="pdot" style="background:#1f4482"></span>파랑</button><button type="button" data-pal="green"><span class="pdot" style="background:#2f6b3a"></span>초록</button><button type="button" data-pal="orange"><span class="pdot" style="background:#b4531c"></span>주황</button><button type="button" data-pal="yellow"><span class="pdot" style="background:#c9971a"></span>노랑</button><button type="button" data-pal="purple"><span class="pdot" style="background:#5b3a8c"></span>보라</button><button type="button" data-pal="brown"><span class="pdot" style="background:#6b4423"></span>갈색</button><button type="button" data-pal="pink"><span class="pdot" style="background:#b03a72"></span>분홍</button><button type="button" data-pal="gray"><span class="pdot" style="background:#454c57"></span>회색</button></div>
+    <div class="row" style="margin-top:8px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px"><button type="button" data-pal="blue"><span class="pdot" style="background:#1f4482"></span>파랑</button><button type="button" data-pal="green"><span class="pdot" style="background:#2f6b3a"></span>초록</button><button type="button" data-pal="orange"><span class="pdot" style="background:#b4531c"></span>주황</button><button type="button" data-pal="yellow"><span class="pdot" style="background:#c9971a"></span>노랑</button><button type="button" data-pal="purple"><span class="pdot" style="background:#5b3a8c"></span>보라</button><button type="button" data-pal="brown"><span class="pdot" style="background:#6b4423"></span>갈색</button><button type="button" data-pal="pink"><span class="pdot" style="background:#b03a72"></span>분홍</button><button type="button" data-pal="gray"><span class="pdot" style="background:#454c57"></span>회색</button><button type="button" data-pal="teal"><span class="pdot" style="background:#1f6f6e"></span>청록</button><button type="button" data-pal="wine"><span class="pdot" style="background:#862a47"></span>와인</button><button type="button" data-pal="sky"><span class="pdot" style="background:#2277b0"></span>하늘</button><button type="button" data-pal="random"><span class="pdot" style="background:conic-gradient(#1f4482,#2f6b3a,#b4531c,#8a6500,#5b3a8c,#b03a72,#2277b0,#1f4482)"></span>매일 랜덤</button></div>
+    <p class="small" id="palNote" style="margin-top:6px">‘매일 랜덤’은 매일 아침 6시에 색이 무작위로 바뀝니다(전날과 같은 색은 피함).</p>
     <p style="font:500 14px 'Noto Sans KR',sans-serif;margin-top:18px">교회력</p>
     <label class="small" style="display:flex;gap:8px;align-items:center;margin-top:6px"><input type="checkbox" id="cyKing"> 대강절 전 마지막 주일을 ‘왕이신 그리스도 주일’로 표시</label>
     <p style="font:500 14px 'Noto Sans KR',sans-serif;margin-top:18px">성경 번역본</p>
@@ -367,6 +397,7 @@ blockquote{font-size:18px;line-height:1.95;color:var(--ink)}
     </div>
     <p style="font:500 14px 'Noto Sans KR',sans-serif;margin-top:18px">내 기록 (이 기기)</p>
     <p class="small nstat" id="bkStat"></p>
+    <div class="row" style="margin-top:8px"><button type="button" id="welAgain">사용 안내 다시 보기</button></div>
     <div class="row" style="margin-top:8px"><button type="button" id="bkSave">백업 받기</button><button type="button" id="bkLoad">백업 불러오기</button><button type="button" id="bkDel">기록 모두 지우기</button></div>
     <input type="file" id="bkFile" accept=".json,application/json" hidden>
     <p class="small">로그인하지 않으면 적은 글·마침 표시·북마크는 이 기기 브라우저에만 저장되고 어디로도 보내지 않습니다. 브라우저 기록을 지우거나 다른 기기로 옮기면 사라지니, 가끔 ‘백업 받기’로 파일을 받아 두세요.</p>
@@ -499,6 +530,11 @@ const set=(k,v)=>{try{localStorage.setItem(K+k,v)}catch(e){}syncTouch(k)};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const parse=s=>{const[a,b,c]=s.split("-").map(Number);return new Date(a,b-1,c)};
 const today0=()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate())};
+/* 처음 여는 기기: 시작일을 오늘로 맞추고 사용 안내를 띄움. 이미 기록이 있는 기기는 예전 기본 시작일을 그대로 저장 */
+const ymdL=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const FIRST=(()=>{try{if(localStorage.getItem(K+"start")||localStorage.getItem(K+"seen"))return false;
+  for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith(K)&&/^(done|pdone|u|bm|fv|fm|notes)/.test(k.slice(K.length))){localStorage.setItem(K+"start",DEF);localStorage.setItem(K+"seen","1");return false}}
+  localStorage.setItem(K+"start",ymdL(new Date()));return true}catch(e){return false}})();
 let start=parse(get("start",DEF));
 const idxOf=d=>Math.round((d-start)/864e5);
 let cur=Math.max(0,idxOf(today0()));
@@ -1039,8 +1075,12 @@ paintThemeBtn();
 $("setBtn").addEventListener("click",()=>{$("startIn").value=get("start",DEF);try{$("dlg").showModal()}catch(e){$("dlg").setAttribute("open","")}});
 $("cancel").addEventListener("click",()=>$("dlg").close());
 document.querySelectorAll("[data-mode]").forEach(b=>b.addEventListener("click",()=>{const m=b.dataset.mode;if(m==="auto"){document.documentElement.removeAttribute("data-ui");try{localStorage.removeItem(K+"theme")}catch(e){}}else{document.documentElement.setAttribute("data-ui",m);set("theme",m)}paintThemeBtn();markMode()}));
-document.querySelectorAll("button[data-pal]").forEach(b=>b.addEventListener("click",()=>{const n=b.dataset.pal,r=document.documentElement;if(n==="blue"){r.removeAttribute("data-pal");set("pal","blue")}else{r.setAttribute("data-pal",n);set("pal",n)}markPal()}));
-function markPal(){const a=document.documentElement.getAttribute("data-pal")||"blue";document.querySelectorAll("button[data-pal]").forEach(b=>b.classList.toggle("pri",b.dataset.pal===a));const m=document.querySelector('meta[name=theme-color]');if(m)m.content=getComputedStyle(document.documentElement).getPropertyValue("--band").trim()||"#1f4482";palIcon(a)}
+function applyPal(n){const r=document.documentElement,c=n==="random"?palDaily():n;if(c==="blue")r.removeAttribute("data-pal");else r.setAttribute("data-pal",c)}
+document.querySelectorAll("button[data-pal]").forEach(b=>b.addEventListener("click",()=>{const n=b.dataset.pal;set("pal",n);applyPal(n);markPal()}));
+/* 랜덤이면 아침 6시가 지나면 열려 있는 동안에도 바꿈 */
+setInterval(()=>{if(get("pal","")==="random"){const c=palDaily(),a=document.documentElement.getAttribute("data-pal")||"blue";if(c!==a){applyPal("random");markPal()}}},60000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&get("pal","")==="random"){applyPal("random");markPal()}});
+function markPal(){const a=document.documentElement.getAttribute("data-pal")||"blue",sel=get("pal","")==="random"?"random":a;document.querySelectorAll("button[data-pal]").forEach(b=>b.classList.toggle("pri",b.dataset.pal===sel));const m=document.querySelector('meta[name=theme-color]');if(m)m.content=getComputedStyle(document.documentElement).getPropertyValue("--band").trim()||"#1f4482";palIcon(a)}
 /* 색 테마에 맞춘 탭 아이콘·아이폰 홈 화면 추가용 아이콘(이미 설치한 홈 화면 아이콘은 바뀌지 않음) */
 function palIcon(a){const f=document.querySelector('link[rel=icon]'),t=document.querySelector('link[rel=apple-touch-icon]');if(f)f.href=`icons/pal/${a}-32.png`;if(t)t.href=a==="blue"?"icons/apple-touch-icon.png":`icons/pal/${a}-180.png`}
 try{markPal()}catch(e){}
@@ -1179,7 +1219,7 @@ window.HCM_SYNC={
     for(const k in rn){const a=rn[k];if(!a||typeof a.t!=="string"||typeof a.at!=="number")continue;const b=NOTES[k];if((!b||a.at>b.at)&&!(NDEL[k]>=a.at)){NOTES[k]={t:a.t,at:a.at};NOTE[k]=a.t;delete NDEL[k];ch=true}}
     for(const k in rd){const t=rd[k];if(typeof t!=="number"||NDEL[k]>=t)continue;if(NOTES[k]&&NOTES[k].at>t)continue;if(NOTES[k]){delete NOTES[k];delete NOTE[k];ch=true}NDEL[k]=t}
     try{localStorage.setItem(K+"mt",JSON.stringify(MT))}catch(e){}saveNdel();saveNotes();
-    if(pal){const v=get("pal","blue"),rt=document.documentElement;if(/^(green|orange|yellow|purple|brown|gray|pink)$/.test(v))rt.setAttribute("data-pal",v);else rt.removeAttribute("data-pal")}
+    if(pal)applyPal(get("pal","blue"));
     if(ch&&!typing())render()},
   ui(s){paintSync(s)}
 };
@@ -1209,8 +1249,16 @@ $("nConn2").addEventListener("click",e=>notionConnect(e.currentTarget));
 $("nManage").addEventListener("click",notionManage);$("nManage2").addEventListener("click",notionManage);
 $("nLater").addEventListener("click",()=>{set("nIntro","1");$("nDlg").close()});
 mcpP.then(async m=>{if(!m||get("nIntro","")==="1")return;const st=await refreshNotion();
-  if(["unknown","notconnected","reauth"].includes(st)){const d=$("nDlg");if($("dlg").open)return;try{d.showModal()}catch(e){d.setAttribute("open","")}}});
+  if(["unknown","notconnected","reauth"].includes(st)){const d=$("nDlg");if($("dlg").open||$("wel").open)return;try{d.showModal()}catch(e){d.setAttribute("open","")}}});
 $("setForm").addEventListener("submit",e=>{e.preventDefault();const v=$("startIn").value;if(v){set("start",v);start=parse(v);cur=Math.max(0,idxOf(today0()))}$("dlg").close();render()});
+/* 사용 안내 */
+function welOpen(){const d=today0();$("welLead").innerHTML=`<b>${d.getMonth()+1}월 ${d.getDate()}일 ${WD[d.getDay()]}</b>부터 묵상을 시작하도록 맞춰 두었어요. 첫날은 하이델베르크 요리문답 <b>제1주일</b>입니다.`;const sd=new Date(d);sd.setDate(d.getDate()-d.getDay());$("welSun").textContent=d.getDay()?`지난 주일(${sd.getMonth()+1}.${sd.getDate()})에 맞추기`:"오늘이 주일이에요";$("welSun").disabled=!d.getDay();const nw=FIRST&&idxOf(today0())===0;if(!nw){const s0=start;$("welLead").innerHTML=`지금 묵상 시작일은 ${s0.getFullYear()}년 ${s0.getMonth()+1}월 ${s0.getDate()}일이에요. 지금까지의 기록과 시작일은 그대로 두었어요.`;$("welOk").textContent="확인";$("welSun").hidden=true}else{$("welOk").textContent="오늘부터 시작";$("welSun").hidden=false}try{$("wel").showModal()}catch(e){$("wel").setAttribute("open","")}}
+function welDone(){set("seen","1");$("wel").close()}
+$("welOk").addEventListener("click",()=>{welDone();render()});
+$("welSun").addEventListener("click",()=>{const d=today0();d.setDate(d.getDate()-d.getDay());const v=ymdL(d);set("start",v);start=parse(v);cur=Math.max(0,idxOf(today0()));welDone();render()});
+$("welSet").addEventListener("click",()=>{welDone();$("setBtn").click()});
+$("welAgain").addEventListener("click",()=>{$("dlg").close();welOpen()});
+if(FIRST||get("seen","")!=="1")setTimeout(welOpen,400);
 render();
 }
 </script>
