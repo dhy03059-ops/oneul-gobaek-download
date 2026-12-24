@@ -39,6 +39,12 @@ body.wide main.wrap{max-width:1160px}a.back{text-decoration:none}@media(max-widt
 .cyleg{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--soft);margin:6px 0 10px}.cyleg span{display:inline-flex;gap:5px;align-items:center}
 .cyw{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}.cym p{margin:0 0 4px;font-weight:600;font-size:13px}.cyg{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}.cyg .w{font-size:10px;color:var(--soft);text-align:center}.cyg button{aspect-ratio:1;border:0;border-radius:5px;font-size:11px;color:var(--ink);padding:0;cursor:pointer}.cyg .sel{outline:2px solid var(--ink);outline-offset:-1px}.cyg .now{text-decoration:underline;text-underline-offset:2px}.cyg .sp{font-weight:800}
 
+.ttsgo{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:14px 0 4px}.ttsgo .small{flex:1 1 200px}.ttsgo button{border:0;background:var(--blue);color:var(--bg);font:600 15px 'Noto Sans KR',sans-serif;padding:11px 18px;border-radius:999px;cursor:pointer}
+.ttsb{margin-left:8px;border:1px solid var(--line);background:var(--bg);color:var(--blue);border-radius:999px;width:28px;height:28px;font-size:11px;line-height:1;cursor:pointer;vertical-align:middle;padding:0}
+section.blk{scroll-margin-top:80px}section.blk.speaking{background:var(--sky);border-radius:14px;padding-left:12px;padding-right:12px;margin:0 -12px;transition:background .3s}
+.ttsbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));z-index:30;display:flex;align-items:center;gap:6px;padding:8px 10px;border-radius:999px;background:var(--bg);border:1px solid var(--line);box-shadow:0 8px 28px rgba(0,0,0,.2);width:min(560px,calc(100% - 20px))}
+.ttsbar[hidden]{display:none}.ttsbar button{border:0;background:none;color:var(--ink);font:600 16px sans-serif;min-width:38px;min-height:38px;border-radius:999px;cursor:pointer}.ttsbar button.pri{background:var(--blue);color:var(--bg)}
+.ttst{flex:1;min-width:0;font:500 13px 'Noto Sans KR',sans-serif;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}body.ttson{padding-bottom:84px}
 mark.hlq{color:inherit;border-radius:3px;padding:0 1px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 mark.hl{color:inherit;border-radius:3px;padding:0 1px;cursor:pointer;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .c-y{background:rgba(255,212,0,.42)}.c-g{background:rgba(70,200,90,.33)}.c-b{background:rgba(70,150,255,.32)}.c-p{background:rgba(255,100,170,.32)}
@@ -329,6 +335,7 @@ try{var m=localStorage.getItem("hcm.v1.theme");if(m==="light"||m==="dark")docume
 <footer id="foot">하이델베르크 본문은 김헌수 『하이델베르크 요리문답 강해 I』의 번역을 따랐습니다. ‘해설서에서’와 ‘함께 읽는 해설’은 김헌수, 우르시누스, 이성호, 김성수, 윤석준, 황희상, 프롱크의 책을 요약한 것이며 쪽수를 함께 적었습니다. 소요리·대요리문답, 도르트, 벨직 본문은 임시 번역이거나 요지이고, 시편 기도문은 시편과 그날의 교리를 바탕으로 새로 쓴 것입니다. 성경 본문은 저작권 보호기간이 끝난 개역한글판(대한성서공회, 1961)을 기본으로 싣고, 설정에서 직접 가진 번역본 JSON을 등록하면 그 번역으로 보여 줍니다. 성경을 펴서 문맥과 함께 확인해 주세요. 가족과 함께 읽기 위해 만든 개인용 묵상 페이지입니다.</footer>
 </main>
 
+<div id="ttsbar" class="ttsbar" hidden role="region" aria-label="듣기"><button type="button" data-tts="prev" aria-label="앞 칸">⏮</button><button type="button" data-tts="toggle" class="pri" aria-label="잠시 멈춤">❚❚</button><button type="button" data-tts="next" aria-label="다음 칸">⏭</button><span class="ttst"></span><button type="button" data-tts="rate" aria-label="빠르기">1×</button><button type="button" data-tts="stop" aria-label="그만 듣기">✕</button></div>
 <div id="hlbar" class="hlbar" hidden role="toolbar" aria-label="하이라이트"></div>
 <dialog id="wel" class="syask wel">
   <h2 style="margin:0 0 8px;font:700 20px 'Noto Sans KR',sans-serif">오늘의 고백에 오신 것을 환영해요</h2>
@@ -339,6 +346,7 @@ try{var m=localStorage.getItem("hcm.v1.theme");if(m==="light"||m==="dark")docume
     <li><b>홈 화면에 두기</b> · 아이폰 사파리: 공유 → ‘홈 화면에 추가’. 안드로이드 크롬: 메뉴(⋮) → ‘앱 설치’ 또는 ‘홈 화면에 추가’.</li>
     <li><b>기록</b> · 적은 글, 마침 표시, 즐겨찾기는 이 기기에만 저장돼요. 설정 → ‘백업 받기’로 가끔 보관해 두세요.</li>
     <li><b>하이라이트</b> · 고백이나 성경 본문의 글자를 길게 눌러(컴퓨터는 끌어서) 고르면 색 단추가 나와요. 근거 성구를 눌러 뜨는 창에서도 칠할 수 있고, 한 절 안에서 칠한 것은 그 절이 나오는 창 어디서나 보여요. 모은 것은 ‘★ 즐겨찾기’에서 색·묶음·메모로 정리해요. <b>성경 번역을 바꾸면</b> 글자가 달라서 본문에 칠한 것이 안 보일 수 있어요. 목록에는 그대로 남고, 원래 번역으로 돌아가면 다시 보여요.</li>
+    <li><b>듣기</b> · 고백 묵상과 시편 묵상 화면 위 ‘🔊 처음부터 듣기’를 누르면 기기에 들어 있는 음성으로 칸마다 읽어 줘요. 칸 제목 옆 ▶로 그 칸부터 들을 수 있어요.</li>
     <li><b>색 테마</b> · 설정에서 11가지 색이나 ‘매일 랜덤’(아침 6시에 바뀜)을 고를 수 있어요.</li>
   </ol>
   <div class="row" style="margin-top:12px;flex-wrap:wrap"><button type="button" id="welOk" class="pri">오늘부터 시작</button><button type="button" id="welSun">지난 주일에 맞추기</button><button type="button" id="welSet">설정 열기</button></div>
@@ -1023,6 +1031,7 @@ function render(){
   if(route==="confession"&&cur%7===6){history.replaceState(null,"","#review");return render()}
   $("view").innerHTML=route==="confession"?viewConf(day,ld,info):route==="psalm"?viewPsalm(ps,day):route==="weeks"?viewWeeks(ld):route==="about"?viewAbout():route==="review"?viewReview():route==="read"?viewRead(hs[1],hs[2]):route==="fav"?viewFav():route==="topics"?viewTopics(hs[1]):route==="year"?viewYear(hs[1]):viewHome(day,ps,ld,info);
   try{paintHL($("view"))}catch(e){}
+  try{ttsDecor(route)}catch(e){}
   $("mToday").className=["","confession","psalm","review"].includes(route)?"on":"";$("mWeeks").className=route==="weeks"||route==="read"?"on":"";$("mAbout").className=route==="about"?"on":"";$("mTopics").className=route==="topics"||route==="year"?"on":"";document.body.classList.toggle("wide",route==="topics"&&!!hs[1]&&!!TOPN[hs[1]]);if(route==="year")bindYear();
   const nk=(route==="psalm"?"p":route==="review"?"r":"c")+cur,nt=$("note");
   if(nt){nt.value=NOTE[nk]||"";const lm=$("lsMsg");const paintLs=()=>{if(!lm)return;const o=NOTES[nk];lm.textContent=!lsOk?"이 기기에 저장하지 못했어요(개인정보 보호 모드이거나 저장 공간이 막혀 있어요). 복사해 두세요.":o?`이 기기에 저장됨 · ${fmtAt(o.at)}`:"적으면 이 기기에 바로 저장돼요."};paintLs();let lt=0;
@@ -1199,6 +1208,40 @@ document.addEventListener("click",e=>{const t=e.target;let b;
     G[i]=nw;fvSetGroups(G);fvAllIds().forEach(id=>{const M=fvMeta(id);if(M.g.includes(old)){M.g=M.g.map(x=>x===old?nw:x);fvSetMeta(id,M)}});if(FV.grp===old)FV.grp=nw;fvRer()}
   else if(b=t.closest("[data-gdel]")){const i=+b.dataset.gdel,G=fvGroups(),old=G[i];const ok=b.dataset.sure==="1";if(!ok){b.dataset.sure="1";b.textContent="한 번 더 누르면 지움";return}
     G.splice(i,1);fvSetGroups(G);fvAllIds().forEach(id=>{const M=fvMeta(id);if(M.g.includes(old)){M.g=M.g.filter(x=>x!==old);fvSetMeta(id,M)}});if(FV.grp===old)FV.grp="";fvRer()}});
+/* 듣기: 기기에 들어 있는 한국어 음성(Web Speech API)으로 묵상 화면을 칸마다 읽음. 녹음 음성 아님 */
+const TTS={on:false,q:[],i:0,key:"",rate:+get("ttsRate","1")||1,u:null,paused:false,ns:0};
+const TTSX="button,a,textarea,input,.small,.cite,.nsave,.lsmsg,.kr,.fav,.refs,.lab,.ttsgo";
+const ttsOk=()=>"speechSynthesis" in window&&"SpeechSynthesisUtterance" in window;
+function ttsVoice(){const v=speechSynthesis.getVoices().filter(x=>/^ko/i.test(x.lang));for(const r of[/yuna/i,/sunhi/i,/natural/i,/google/i,/injoon/i]){const f=v.find(x=>r.test(x.name));if(f)return f}return v[0]||null}
+if(ttsOk())try{speechSynthesis.getVoices();speechSynthesis.addEventListener("voiceschanged",()=>{})}catch(e){}
+function ttsRef(c,ch,v1,v2){const u=c==="psa"?"편":"장";return `${BN[c]||""} ${ch}${u}${v2>=999?"":v1===v2?` ${v1}절`:` ${v1}절부터 ${v2}절까지`}`}
+function ttsClean(t){return String(t).replace(/☆|★|→|←|↗/g," ").replace(/([가-힣]{1,4})\s?(\d+):(\d+)(?:\s*[–-]\s*(\d+))?/g,(a,b,ch,v,w)=>BK[b]?`${BN[BK[b]]} ${ch}${BK[b]==="psa"?"편":"장"} ${v}절${w?`부터 ${w}절`:""}`:a)
+  .replace(/(\d+)\s*[–-]\s*(\d+)/g,"$1에서 $2").replace(/[—–]/g,", ").replace(/·/g,", ").replace(/[“”"『』「」]/g,"").replace(/\s+/g," ").trim()}
+function ttsText(el,route){if(el.nodeType===3)return el.data;if(el.nodeType!==1)return "";if(el.matches(TTSX))return "";if(el.tagName==="BR")return "\n";if(el.matches(".qa"))return el.textContent+". ";
+  if(el.matches(".scripture[data-c]")){const d=el.dataset,c=d.c,ch=+d.ch,v1=route==="psalm"?1:+d.v1,v2=route==="psalm"?999:+d.v2,vs=verses(c,ch,v1,v2);
+    if(vs.length)return "\n"+ttsRef(c,ch,v1,v2)+".\n"+vs.map(o=>o.t).join("\n")+"\n"}
+  let t="";for(const n of el.childNodes)t+=ttsText(n,route);return /^(P|DIV|LI|BLOCKQUOTE|OL|UL|H1|H2|H3)$/.test(el.tagName)?"\n"+t+"\n":t}
+function ttsChunks(t){const out=[];String(t).split(/\n+/).map(ttsClean).filter(x=>x&&/[가-힣A-Za-z0-9]/.test(x)).forEach(line=>{const ss=line.match(/[^.!?。]+[.!?。]*\s*/g)||[line];let cur="";ss.forEach(x=>{if((cur+x).length>160&&cur){out.push(cur.trim());cur=""}cur+=x});if(cur.trim())out.push(cur.trim())});return out}
+const ttsLab=sec=>{const l=sec.querySelector(".lab");return l?[...l.childNodes].filter(n=>!(n.nodeType===1&&n.classList.contains("ttsb"))).map(n=>n.textContent).join("").replace(/\s+/g," ").trim():""};
+function ttsSecs(){return[...document.querySelectorAll("#view section.blk")].filter(x=>x.querySelector(".lab"))}
+function ttsBuild(route){const q=[];ttsSecs().forEach((sec,si)=>{const lab=ttsLab(sec);q.push({si,t:lab+"."});ttsChunks(ttsText(sec,route)).forEach(t=>q.push({si,t}))});return q}
+function ttsMark(){document.querySelectorAll("#view section.speaking").forEach(x=>x.classList.remove("speaking"));if(!TTS.on)return;const c=TTS.q[TTS.i];if(!c)return;const sec=ttsSecs()[c.si];if(sec)sec.classList.add("speaking");const b=$("ttsbar");if(b){b.querySelector(".ttst").textContent=sec?ttsLab(sec):"";b.querySelector('[data-tts="toggle"]').textContent=TTS.paused?"▶":"❚❚";b.querySelector('[data-tts="toggle"]').setAttribute("aria-label",TTS.paused?"이어 듣기":"잠시 멈춤");b.querySelector('[data-tts="rate"]').textContent=TTS.rate+"×"}}
+function ttsSpeak(){if(!TTS.on||TTS.paused)return;if(TTS.i>=TTS.q.length){ttsStop();return}const c=TTS.q[TTS.i],u=new SpeechSynthesisUtterance(c.t),v=ttsVoice();u.lang="ko-KR";if(v)try{u.voice=v}catch(e){}u.rate=TTS.rate;
+  const go=()=>{if(TTS.u!==u||!TTS.on||TTS.paused)return;const prev=c.si;TTS.i++;const nx=TTS.q[TTS.i];if(nx&&nx.si!==prev){const sec=ttsSecs()[nx.si];if(sec)sec.scrollIntoView({behavior:"smooth",block:"start"})}ttsMark();ttsSpeak()};
+  u.onend=go;u.onerror=e=>{if(e&&(e.error==="interrupted"||e.error==="canceled"))return;go()};TTS.u=u;ttsMark();speechSynthesis.speak(u)}
+function ttsStart(si,route){if(!ttsOk()){alert("이 브라우저는 읽어 주기를 지원하지 않아요.");return}speechSynthesis.cancel();TTS.q=ttsBuild(route);TTS.key=route+":"+cur;TTS.i=Math.max(0,TTS.q.findIndex(x=>x.si===si));TTS.on=true;TTS.paused=false;$("ttsbar").hidden=false;document.body.classList.add("ttson");
+  if(!ttsVoice()&&speechSynthesis.getVoices().length)$("ttsbar").querySelector(".ttst").textContent="한국어 음성이 없어 다른 음성으로 읽을 수 있어요";const sec=ttsSecs()[si];if(sec&&si>0)sec.scrollIntoView({behavior:"smooth",block:"start"});ttsSpeak()}
+function ttsStop(){TTS.on=false;TTS.paused=false;TTS.u=null;try{speechSynthesis.cancel()}catch(e){}const b=$("ttsbar");if(b)b.hidden=true;document.body.classList.remove("ttson");ttsMark()}
+function ttsJump(d){const si=(TTS.q[TTS.i]||{}).si||0,n=ttsSecs().length,t=Math.min(n-1,Math.max(0,si+d));TTS.u=null;speechSynthesis.cancel();TTS.i=Math.max(0,TTS.q.findIndex(x=>x.si===t));TTS.paused=false;const sec=ttsSecs()[t];if(sec)sec.scrollIntoView({behavior:"smooth",block:"start"});ttsSpeak()}
+function ttsDecor(route){const key=route+":"+cur;if(TTS.on&&TTS.key!==key)ttsStop();if(route!=="confession"&&route!=="psalm")return;if(!ttsOk())return;
+  const first=document.querySelector("#view section.blk");if(first&&!document.querySelector("#view .ttsgo")){const d=document.createElement("div");d.className="ttsgo";d.innerHTML=`<button type="button" data-ttsgo="0" class="pri">🔊 처음부터 듣기</button><span class="small">기기에 들어 있는 음성으로 읽어 드려요. 칸 제목 옆 ▶로 그 칸부터 들을 수 있어요.</span>`;first.parentNode.insertBefore(d,first)}
+  ttsSecs().forEach((sec,i)=>{const l=sec.querySelector(".lab");if(l&&!l.querySelector(".ttsb")){const b=document.createElement("button");b.type="button";b.className="ttsb";b.dataset.ttsgo=i;b.setAttribute("aria-label","이 칸부터 듣기");b.textContent="▶";l.appendChild(b)}});ttsMark()}
+document.addEventListener("click",e=>{const g=e.target.closest("[data-ttsgo]");if(g){e.preventDefault();e.stopPropagation();const r=location.hash.slice(1).split("/")[0];ttsStart(+g.dataset.ttsgo,r);return}
+  const b=e.target.closest("[data-tts]");if(!b)return;e.preventDefault();const a=b.dataset.tts;
+  if(a==="stop")ttsStop();else if(a==="prev")ttsJump(-1);else if(a==="next")ttsJump(1);
+  else if(a==="toggle"){if(TTS.paused){TTS.paused=false;ttsSpeak()}else{TTS.paused=true;TTS.u=null;speechSynthesis.cancel();ttsMark()}}
+  else if(a==="rate"){const R=[0.8,1,1.2,1.5],i=R.indexOf(TTS.rate);TTS.rate=R[(i+1)%R.length];set("ttsRate",String(TTS.rate));if(!TTS.paused){TTS.u=null;speechSynthesis.cancel();ttsSpeak()}else ttsMark()}},true);
+addEventListener("pagehide",()=>{try{speechSynthesis.cancel()}catch(e){}});
 /* 하이라이트: hl.<id> = {"k":"u|hc:1" 또는 "v|jhn|3|16|16","t":고른 글자,"o":같은 글자 중 몇 번째,"c":y|g|b|p,"b":번역 이름,"at":시각}. 지우면 "" */
 const HLC={y:"노랑",g:"초록",b:"파랑",p:"분홍"},HLX="button,.fav,.refs,.src,.kr,.qa,.vn,.mref,small,.lab";
 const hlGet=id=>{try{const o=JSON.parse(get("hl."+id,"")||"null");return o&&o.k&&o.t?o:null}catch(e){return null}};
