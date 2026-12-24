@@ -39,6 +39,13 @@ body.wide main.wrap{max-width:1160px}a.back{text-decoration:none}@media(max-widt
 .cyleg{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--soft);margin:6px 0 10px}.cyleg span{display:inline-flex;gap:5px;align-items:center}
 .cyw{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}.cym p{margin:0 0 4px;font-weight:600;font-size:13px}.cyg{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}.cyg .w{font-size:10px;color:var(--soft);text-align:center}.cyg button{aspect-ratio:1;border:0;border-radius:5px;font-size:11px;color:var(--ink);padding:0;cursor:pointer}.cyg .sel{outline:2px solid var(--ink);outline-offset:-1px}.cyg .now{text-decoration:underline;text-underline-offset:2px}.cyg .sp{font-weight:800}
 
+mark.hlq{color:inherit;border-radius:3px;padding:0 1px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+mark.hl{color:inherit;border-radius:3px;padding:0 1px;cursor:pointer;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.c-y{background:rgba(255,212,0,.42)}.c-g{background:rgba(70,200,90,.33)}.c-b{background:rgba(70,150,255,.32)}.c-p{background:rgba(255,100,170,.32)}
+.hlbar{position:fixed;z-index:60;display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:999px;background:var(--bg);border:1px solid var(--line);box-shadow:0 6px 24px rgba(0,0,0,.18)}
+.hlbar[hidden]{display:none}.hlc{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0}.hlc.c-y{background:#ffd84d}.hlc.c-g{background:#79d08a}.hlc.c-b{background:#7fb2ff}.hlc.c-p{background:#ff8fc0}
+.hlt{border:0;background:none;color:var(--blue);font:600 14px 'Noto Sans KR',sans-serif;cursor:pointer;padding:4px 6px;text-decoration:none}.hll{font-size:13px;color:var(--soft);padding-right:4px}
+.hlsw{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px}.hlx{font-size:16px}.hlx.sure{font-size:13px;color:var(--red);min-width:56px}
 .wel{max-width:460px;max-height:88vh;overflow:auto}.welol{margin:10px 0 0;padding-left:20px}.welol li{margin:8px 0;line-height:1.6;font-size:15px}
 .syask{max-width:400px;border:0;border-radius:18px;padding:22px;background:var(--bg);color:var(--ink)}.syask::backdrop{background:rgba(0,0,0,.45)}.syask p{margin:6px 0;line-height:1.6}
 html:root[data-ui=light]{color-scheme:light;--bg:#ffffff;--paper:#f5f7fb;--ink:#1b1d22;--soft:#5b6170;--blue:#1f4482;--band:#1f4482;--red:#b8321e;--line:#e3e7ee;--sky:#e8eefa}
@@ -322,6 +329,7 @@ try{var m=localStorage.getItem("hcm.v1.theme");if(m==="light"||m==="dark")docume
 <footer id="foot">하이델베르크 본문은 김헌수 『하이델베르크 요리문답 강해 I』의 번역을 따랐습니다. ‘해설서에서’와 ‘함께 읽는 해설’은 김헌수, 우르시누스, 이성호, 김성수, 윤석준, 황희상, 프롱크의 책을 요약한 것이며 쪽수를 함께 적었습니다. 소요리·대요리문답, 도르트, 벨직 본문은 임시 번역이거나 요지이고, 시편 기도문은 시편과 그날의 교리를 바탕으로 새로 쓴 것입니다. 성경 본문은 저작권 보호기간이 끝난 개역한글판(대한성서공회, 1961)을 기본으로 싣고, 설정에서 직접 가진 번역본 JSON을 등록하면 그 번역으로 보여 줍니다. 성경을 펴서 문맥과 함께 확인해 주세요. 가족과 함께 읽기 위해 만든 개인용 묵상 페이지입니다.</footer>
 </main>
 
+<div id="hlbar" class="hlbar" hidden role="toolbar" aria-label="하이라이트"></div>
 <dialog id="wel" class="syask wel">
   <h2 style="margin:0 0 8px;font:700 20px 'Noto Sans KR',sans-serif">오늘의 고백에 오신 것을 환영해요</h2>
   <p id="welLead"><b id="welDay">오늘</b>부터 묵상을 시작하도록 맞춰 두었어요. 첫날은 하이델베르크 요리문답 <b>제1주일</b>입니다.</p>
@@ -330,6 +338,7 @@ try{var m=localStorage.getItem("hcm.v1.theme");if(m==="light"||m==="dark")docume
     <li><b>성경 번역</b> · 앱에는 저작권이 끝난 <b>개역한글</b>이 들어 있어요. 개역개정·바른성경 같은 번역은 저작권 때문에 앱에 넣을 수 없어요. 가지고 있는 성경 JSON 파일이 있으면 설정 → ‘성경 번역본’에서 등록하면 그 번역으로 보여요(이 기기에만 저장).</li>
     <li><b>홈 화면에 두기</b> · 아이폰 사파리: 공유 → ‘홈 화면에 추가’. 안드로이드 크롬: 메뉴(⋮) → ‘앱 설치’ 또는 ‘홈 화면에 추가’.</li>
     <li><b>기록</b> · 적은 글, 마침 표시, 즐겨찾기는 이 기기에만 저장돼요. 설정 → ‘백업 받기’로 가끔 보관해 두세요.</li>
+    <li><b>하이라이트</b> · 고백이나 성경 본문의 글자를 길게 눌러(컴퓨터는 끌어서) 고르면 색 단추가 나와요. 모은 것은 ‘★ 즐겨찾기’에서 색·묶음·메모로 정리해요.</li>
     <li><b>색 테마</b> · 설정에서 11가지 색이나 ‘매일 랜덤’(아침 6시에 바뀜)을 고를 수 있어요.</li>
   </ol>
   <div class="row" style="margin-top:12px;flex-wrap:wrap"><button type="button" id="welOk" class="pri">오늘부터 시작</button><button type="button" id="welSun">지난 주일에 맞추기</button><button type="button" id="welSet">설정 열기</button></div>
@@ -523,7 +532,7 @@ DAYS.push(...DAYS6);PSALMS.push(...PSALMS6);REVIEW.push(...REVIEW6);
 // ═══ 새로 쓴 주일 끝 ═══
 const K="hcm.v1.",DEF="2026-11-29",WD=["주일","월요일","화요일","수요일","목요일","금요일","토요일"];
 const get=(k,d)=>{try{const v=localStorage.getItem(K+k);return v===null?d:v}catch(e){return d}};
-const SYNCK=/^(done|pdone|u|bm|fv|fm)\.|^(start|pal|fvg)$/;
+const SYNCK=/^(done|pdone|u|bm|fv|fm|hl)\.|^(start|pal|fvg)$/;
 let MT={};try{MT=JSON.parse(localStorage.getItem(K+"mt")||"{}")||{}}catch(e){MT={}}
 function syncTouch(k){if(!SYNCK.test(k))return;MT[k]=Date.now();try{localStorage.setItem(K+"mt",JSON.stringify(MT))}catch(e){}if(window.HCM_SYNC&&HCM_SYNC.dirty)HCM_SYNC.dirty()}
 const set=(k,v)=>{try{localStorage.setItem(K+k,v)}catch(e){}syncTouch(k)};
@@ -671,7 +680,7 @@ function refChips(str){
     return parts.join(", ");
   }).join(" · ");
 }
-function refData(full){const m=String(full).match(/^([가-힣]+)\s*(\d+):(\d+)(?:[–-](\d+))?/);if(!m||!BK[m[1]])return "";return `data-c="${BK[m[1]]}" data-ch="${m[2]}" data-v1="${m[3]}" data-v2="${m[4]||m[3]}" data-all="1" role="button" tabindex="0"`}
+function refData(full){const m=String(full).match(/^([가-힣]+)\s*(\d+):(\d+)(?:[–-](\d+))?/);if(!m||!BK[m[1]])return "";return `data-c="${BK[m[1]]}" data-ch="${m[2]}" data-v1="${m[3]}" data-v2="${m[4]||m[3]}" data-all="1" data-hk="v|${BK[m[1]]}|${m[2]}|${m[3]}|${m[4]||m[3]}" role="button" tabindex="0"`}
 function refBtn(full){const m=String(full).match(/^([가-힣]+)\s*(\d+):(\d+)(?:[–-](\d+))?/);if(!m||!BK[m[1]])return `<div class="ref">${esc(full)}</div>`;
   return `<button type="button" class="ref vref-big" data-c="${BK[m[1]]}" data-ch="${m[2]}" data-v1="${m[3]}" data-v2="${m[4]||m[3]}" data-all="1">${esc(full)}</button>`}
 function showPop(el){
@@ -683,9 +692,10 @@ function showPop(el){
   const pop=$("pop");
   const fk=`${c}|${ch}|${v1}|${v2}`;
   pop.innerHTML=`<div class="pt"><span>${esc(title)}</span><button type="button" class="fav fvp${fvOn(fk)?" on":""}" data-fv="${fk}" aria-pressed="${fvOn(fk)}" aria-label="말씀 즐겨찾기">${fvOn(fk)?"★":"☆"}</button><button class="x" type="button" aria-label="닫기">×</button></div>
-  ${found.length?`<div class="pv">${found.map(o=>`<p><span class="vn">${esc(o.lab)}</span><span dir="auto">${esc(o.t)}</span></p>`).join("")}</div>`:""}
+  ${found.length?`<div class="pv" data-hk="v|${fk}">${found.map(o=>`<p><span class="vn">${esc(o.lab)}</span><span dir="auto">${esc(o.t)}</span></p>`).join("")}</div>`:""}
   <p class="pn">${vs.length?`${esc(froms)} · ${vs.length}절`:found.length?"성경 본문을 불러오는 중이라 이 페이지에 실린 구절만 보입니다.":"성경 본문을 아직 불러오지 못했습니다. 아래 버튼으로 읽을 수 있습니다."}</p>
   <a class="open open2" href="${url(c,ch)}" target="_blank" rel="noopener">대한성서공회에서 ${esc(BN[c]||"")} ${ch}장 읽기 (개역한글) →</a>`;
+  try{paintHL(pop)}catch(e){}
   pop.classList.add("on");pop.dataset.k=c+ch+v1;if(!canHover)$("scrim").classList.add("on");
   let r=el.getBoundingClientRect();const pw=Math.min(400,innerWidth-24);
   if(r.height>80&&lastXY){r={left:lastXY[0]-40,top:lastXY[1]-10,bottom:lastXY[1]+14}}
@@ -694,7 +704,7 @@ function showPop(el){
   pop.querySelector(".x").addEventListener("click",hidePop);
 }
 let popT=0,lastXY=null;document.addEventListener("mousemove",e=>{lastXY=[e.clientX,e.clientY]},{passive:true});function hidePop(){$("pop").classList.remove("on");$("scrim").classList.remove("on")}
-document.addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(b){e.preventDefault();showPop(b);return}if(!e.target.closest("#pop"))hidePop()});
+document.addEventListener("click",e=>{if(e.target.closest("#hlbar"))return;const b=e.target.closest("[data-c]");if(b){const sl=getSelection();if(sl&&!sl.isCollapsed&&String(sl).trim())return;e.preventDefault();showPop(b);return}if(!e.target.closest("#pop"))hidePop()});
 const canHover=matchMedia("(hover:hover) and (pointer:fine)").matches;
 if(canHover){document.addEventListener("mouseover",e=>{const b=e.target.closest("[data-c]");if(b){clearTimeout(popT);if(!$("pop").classList.contains("on")||$("pop").dataset.k!==b.dataset.c+b.dataset.ch+b.dataset.v1)showPop(b)}else if(e.target.closest("#pop"))clearTimeout(popT)});
 document.addEventListener("mouseout",e=>{if(e.target.closest("[data-c]")||e.target.closest("#pop")){clearTimeout(popT);popT=setTimeout(()=>{if(!$("pop").matches(":hover"))hidePop()},350)}})}
@@ -923,7 +933,7 @@ async function saveNotion(route,key,btn){
 function viewConf(day,ld,info){
   if(!day)return back("고백 묵상")+`<div class="empty"><p class="lab">준비 중</p><p style="font-weight:600">제${ld}주일 · 하이델베르크 ${info[1]}문 · ${esc(info[2])}</p><p>이 주일의 묵상은 아직 작성되지 않았습니다. 오늘은 해당 문답을 요리문답 책에서 읽고 근거 성구를 찾아 읽어 보세요.</p></div>`;
   let h=back("고백 묵상")+seasonLine(dateOf())+docPills("hc")+dayBadges(day,ld)+topicChips(dayUnits(day))+`<h1 class="ttl">${esc(day.t)}</h1><p class="meta-line">${dateOf().getMonth()+1}월 ${dateOf().getDate()}일 · 제${ld}주일</p>${themeOf(cur)?`<p class="theme">오늘의 주제 <b>${esc(themeOf(cur))}</b></p>`:""}`;
-  h+=`<section class="blk"><p class="lab">오늘의 고백</p>`+dayMain(day)+day.c.map(c=>`<div class="conf">${favU(srcKey(c.src))}<p class="src">${esc(c.src)}</p>${c.q?`<p class="q"><span class="qa">문</span>${esc(c.q)}</p>`:""}<p class="a">${c.q?'<span class="qa an">답</span>':""}${fmt(c.a,EM_D[cur%364])}</p>${c.r?`<p class="refs">근거 성구 · ${refChips(c.r)}${c.tr?` · ${esc(c.tr)}`:""}</p>`:""}</div>`).join("")+`</section>`;
+  h+=`<section class="blk"><p class="lab">오늘의 고백</p>`+dayMain(day)+day.c.map(c=>`<div class="conf"${srcKey(c.src)?` data-hk="u|${srcKey(c.src)}"`:""}>${favU(srcKey(c.src))}<p class="src">${esc(c.src)}</p>${c.q?`<p class="q"><span class="qa">문</span>${esc(c.q)}</p>`:""}<p class="a">${c.q?'<span class="qa an">답</span>':""}${fmt(c.a,EM_D[cur%364])}</p>${c.r?`<p class="refs">근거 성구 · ${refChips(c.r)}${c.tr?` · ${esc(c.tr)}`:""}</p>`:""}</div>`).join("")+`</section>`;
   h+=`<section class="blk"><p class="lab">오늘의 성경</p>${favV(day.b.ref)}${refBtn(day.b.ref)}<p class="small">성경을 펴서 본문 전체를 먼저 읽으세요. 구절을 누르면 본문 전체를 볼 수 있어요.</p><div class="scripture" ${refData(day.b.ref)}><blockquote dir="auto">${esc(vt(day.b.kr,day.b.k))}</blockquote><p class="kr">${esc(day.b.kr)} · ${esc(vfrom(day.b.kr))}</p></div>${(day.v||[]).map(v=>`<div class="scripture" ${refData(v.r)}><p><span class="mref">${esc(v.r)}</span><span dir="auto">${esc(vt(v.r,v.t))}</span></p></div>`).join("")}</section>`;
   h+=`<section class="blk"><p class="lab">풀어 읽기</p><p>${fmt(day.n,EM_D[cur%364])}</p></section>`;
   if(day.s)h+=`<section class="blk"><p class="lab">해설서에서</p><div class="note-box"><p>${fmt(day.s.t,EM_D[cur%364])}</p><p class="cite">${esc(day.s.src)}</p></div></section>`;
@@ -964,7 +974,7 @@ function unitLabel(k){const d=docOf(k.split(":")[0]),n=unitNo(k);if(!d)return k;
 const uDone=k=>get("u."+k,"")==="1",uMark=k=>get("bm."+k,"")==="1";
 function docPills(on){return `<div class="dpills" role="tablist" aria-label="표준문서 고르기">${_DOCS.map(d=>`<a class="dpill${d.id===on?" on":""}" role="tab" aria-selected="${d.id===on}" href="${d.id==="hc"?"#confession":"#read/"+d.id}">${esc(d.id==="hc"?"오늘 묵상":d.short)}</a>`).join("")}</div>`}
 function unitCard(k,full,star){const u=units()[k];if(!u)return "";const d=docOf(k.split(":")[0]);
-  return `<div class="conf">${star?favU(k):""}<p class="src">${esc(d?d.name:"")} ${esc(unitLabel(k))}${u.h?` · ${esc(u.h)}`:""}</p>${u.q?`<p class="q"><span class="qa">문</span>${esc(u.q)}</p>`:""}<p class="a">${u.q?'<span class="qa an">답</span>':""}${esc(full||u.a.length<=260?u.a:u.a.slice(0,240)+"…")}</p>${full&&u.r?`<p class="refs">근거 성구 · ${refChips(u.r)}</p>`:""}<p class="refs">${esc(u.tr||"")}${u.src&&!(u.tr||"").includes(u.src)?` · ${esc(u.src)}`:""}</p></div>`}
+  return `<div class="conf" data-hk="u|${k}">${star?favU(k):""}<p class="src">${esc(d?d.name:"")} ${esc(unitLabel(k))}${u.h?` · ${esc(u.h)}`:""}</p>${u.q?`<p class="q"><span class="qa">문</span>${esc(u.q)}</p>`:""}<p class="a">${u.q?'<span class="qa an">답</span>':""}${esc(full||u.a.length<=260?u.a:u.a.slice(0,240)+"…")}</p>${full&&u.r?`<p class="refs">근거 성구 · ${refChips(u.r)}</p>`:""}<p class="refs">${esc(u.tr||"")}${u.src&&!(u.tr||"").includes(u.src)?` · ${esc(u.src)}`:""}</p></div>`}
 function viewRead(id,no){
   const d=docOf(id);if(!d)return back("표준문서")+`<div class="empty"><p>이 문서는 아직 준비되지 않았습니다.</p></div>`;
   if(id==="hc"&&!no){history.replaceState(null,"","#confession");return viewConf(DAYS[cur%364]||null,ldOf(),LD[ldOf()-1])}
@@ -1012,6 +1022,7 @@ function render(){
   const ld=ldOf(),day=DAYS[cur%364]||null,ps=PSALMS[cur%364]||null,info=LD[ld-1];
   if(route==="confession"&&cur%7===6){history.replaceState(null,"","#review");return render()}
   $("view").innerHTML=route==="confession"?viewConf(day,ld,info):route==="psalm"?viewPsalm(ps,day):route==="weeks"?viewWeeks(ld):route==="about"?viewAbout():route==="review"?viewReview():route==="read"?viewRead(hs[1],hs[2]):route==="fav"?viewFav():route==="topics"?viewTopics(hs[1]):route==="year"?viewYear(hs[1]):viewHome(day,ps,ld,info);
+  try{paintHL($("view"))}catch(e){}
   $("mToday").className=["","confession","psalm","review"].includes(route)?"on":"";$("mWeeks").className=route==="weeks"||route==="read"?"on":"";$("mAbout").className=route==="about"?"on":"";$("mTopics").className=route==="topics"||route==="year"?"on":"";document.body.classList.toggle("wide",route==="topics"&&!!hs[1]&&!!TOPN[hs[1]]);if(route==="year")bindYear();
   const nk=(route==="psalm"?"p":route==="review"?"r":"c")+cur,nt=$("note");
   if(nt){nt.value=NOTE[nk]||"";const lm=$("lsMsg");const paintLs=()=>{if(!lm)return;const o=NOTES[nk];lm.textContent=!lsOk?"이 기기에 저장하지 못했어요(개인정보 보호 모드이거나 저장 공간이 막혀 있어요). 복사해 두세요.":o?`이 기기에 저장됨 · ${fmtAt(o.at)}`:"적으면 이 기기에 바로 저장돼요."};paintLs();let lt=0;
@@ -1120,17 +1131,20 @@ function favU(k){if(!k||!units()[k])return "";const on=uMark(k);return `<button 
 function refKey(full){const m=String(full).match(/^([가-힣]+)\s*(\d+)(?::(\d+)(?:[–-](\d+))?)?/);if(!m||!BK[m[1]])return "";return m[3]?`${BK[m[1]]}|${m[2]}|${m[3]}|${m[4]||m[3]}`:`${BK[m[1]]}|${m[2]}|1|999`}
 function favV(full){const k=refKey(full);if(!k)return "";const on=fvOn(k);return `<button type="button" class="fav fvb${on?" on":""}" data-fv="${k}" aria-pressed="${on}" aria-label="말씀 즐겨찾기" title="말씀 즐겨찾기">${on?"★ 즐겨찾기함":"☆ 즐겨찾기"}</button>`}
 function favList(pre){const o=[];try{for(let i=0;i<localStorage.length;i++){const f=localStorage.key(i);if(f&&f.startsWith(K+pre)&&localStorage.getItem(f)==="1")o.push(f.slice(K.length+pre.length))}}catch(e){}return o.sort((a,b)=>(MT[pre+b]||0)-(MT[pre+a]||0))}
-function favLink(){const n=favList("bm.").filter(k=>units()[k]).length+favList("fv.").length;return `<a class="favl" href="#fav"><b>★ 즐겨찾기</b><span>${n?`고백·말씀 ${n}개`:"묵상하다 ☆를 눌러 담아 보세요"}</span></a>`}
+function favLink(){const n=favList("bm.").filter(k=>units()[k]).length+favList("fv.").length,m=hlList().length;return `<a class="favl" href="#fav"><b>★ 즐겨찾기</b><span>${n||m?[n?`고백·말씀 ${n}개`:"",m?`하이라이트 ${m}개`:""].filter(Boolean).join(" · "):"묵상하다 ☆를 누르거나 글자를 골라 하이라이트해 보세요"}</span></a>`}
 function fvTitle(k){const[c,ch,v1,v2]=k.split("|");return +v2>=999?`${BN[c]||c} ${ch}장`:`${BN[c]||c} ${ch}:${v1}${v2!==v1?"–"+v2:""}`}
 /* 즐겨찾기 정리: 묶음 목록 fvg(JSON 배열), 항목별 묶음·메모 fm.<bm.키|fv.키> = {"g":[..],"m":".."} */
-const FV={view:"recent",grp:"",open:""};
+const FV={view:"recent",grp:"",open:"",hc:""};
 const fvGroups=()=>{try{const a=JSON.parse(get("fvg","[]"));return Array.isArray(a)?a.filter(x=>typeof x==="string"&&x.trim()):[]}catch(e){return[]}};
 const fvSetGroups=a=>set("fvg",JSON.stringify([...new Set(a.map(x=>x.trim()).filter(Boolean))]));
 const fvMeta=id=>{try{const o=JSON.parse(get("fm."+id,"{}"));return{g:Array.isArray(o.g)?o.g:[],m:typeof o.m==="string"?o.m:""}}catch(e){return{g:[],m:""}}};
 const fvSetMeta=(id,o)=>set("fm."+id,JSON.stringify({g:o.g||[],m:o.m||""}));
 function fvItem(id){
   const isU=id.startsWith("bm."),k=id.slice(3),M=fvMeta(id),gs=fvGroups().filter(g=>M.g.includes(g));let main,srch;
-  if(isU){const u=units()[k],d=docOf(k.split(":")[0]),t=(u.q||u.a||"").replace(/\s+/g," ");const h=`${d?d.short:""} ${unitLabel(k)}${u.h?" · "+u.h:""}`;srch=h+" "+(u.q||"")+" "+(u.a||"");
+  if(id.startsWith("hl.")){const o=hlGet(k)||{k:"",t:"",c:"y"},ttl=hlTitle(o.k),[ty,...r]=o.k.split("|");srch=ttl+" "+o.t+" "+(HLC[o.c]||"");
+    const tx=`<span class="fvh">${esc(ttl)}${o.b?` <small>· ${esc(o.b)}</small>`:""}</span><span class="fvt"><mark class="hlq c-${esc(o.c)}">${esc(o.t.length>200?o.t.slice(0,200)+"…":o.t)}</mark></span>`;
+    main=`<button type="button" class="fav hlx" data-hldel="${esc(k)}" aria-label="하이라이트 지우기" title="하이라이트 지우기">✕</button>`+(ty==="u"&&units()[r[0]]?`<a href="#read/${r[0].split(":")[0]}/${unitNo(r[0])}">${tx}</a>`:ty==="v"?`<button type="button" class="fvo" data-c="${r[0]}" data-ch="${r[1]}" data-v1="${r[2]}" data-v2="${r[3]}">${tx}</button>`:`<span>${tx}</span>`)}
+  else if(isU){const u=units()[k],d=docOf(k.split(":")[0]),t=(u.q||u.a||"").replace(/\s+/g," ");const h=`${d?d.short:""} ${unitLabel(k)}${u.h?" · "+u.h:""}`;srch=h+" "+(u.q||"")+" "+(u.a||"");
     main=`${favU(k)}<a href="#read/${k.split(":")[0]}/${unitNo(k)}"><span class="fvh">${esc(h)}</span><span class="fvt">${esc(t.length>110?t.slice(0,110)+"…":t)}</span></a>`}
   else{const[c,ch,v1,v2]=k.split("|"),xs=+v2>=999?[]:verses(c,+ch,+v1,+v2),t=xs.map(o=>o.t).join(" ").replace(/\s+/g," ");srch=fvTitle(k)+" "+t;
     main=`<button type="button" class="fav on" data-fv="${k}" aria-pressed="true" aria-label="즐겨찾기에서 빼기">★</button><button type="button" class="fvo" data-c="${c}" data-ch="${ch}" data-v1="${v1}" data-v2="${v2}"><span class="fvh">${esc(fvTitle(k))}</span><span class="fvt">${t?esc(t.length>160?t.slice(0,160)+"…":t):"눌러서 본문 보기"}</span></button>`}
@@ -1143,25 +1157,30 @@ function fvSec(title,ids,empty){return `<section class="blk fvsec"><p class="lab
 function viewFav(){
   let us=favList("bm.").filter(k=>units()[k]).map(k=>"bm."+k),vs=favList("fv.").map(k=>"fv."+k);
   const G=fvGroups();if(FV.grp&&!G.includes(FV.grp))FV.grp="";
-  if(FV.grp){const f=id=>fvMeta(id).g.includes(FV.grp);us=us.filter(f);vs=vs.filter(f)}
+  let hs=hlList().map(id=>"hl."+id);
+  if(FV.grp){const f=id=>fvMeta(id).g.includes(FV.grp);us=us.filter(f);vs=vs.filter(f);hs=hs.filter(f)}
+  const HC=hlList().reduce((a,id)=>{const c=hlGet(id).c;a[c]=(a[c]||0)+1;return a},{});if(FV.hc&&!HC[FV.hc])FV.hc="";if(FV.hc)hs=hs.filter(id=>(hlGet(id.slice(3))||{}).c===FV.hc);
+  const hlS=ids=>`<div class="fvchips hlchips"><button type="button" data-fhc="" class="${FV.hc?"":"on"}">모든 색</button>${Object.entries(HLC).filter(([c])=>HC[c]).map(([c,n])=>`<button type="button" data-fhc="${c}" class="${FV.hc===c?"on":""}"><i class="hlsw c-${c}"></i>${n} <span>${HC[c]}</span></button>`).join("")}</div>`.replace(/^/,"")+fvSec("하이라이트",ids,eH);
   const views=[["recent","최근"],["doc","고백별·성경 순서"],["topic","주제별"]];
-  let h=back("즐겨찾기")+`<h1 class="ttl">즐겨찾기</h1><p class="small">묵상하다 마음에 남은 고백과 말씀을 ☆로 담고, 묶음과 메모로 정리합니다. 이 기기에만 저장되고 설정의 ‘백업 받기’에 함께 들어갑니다.</p>
+  let h=back("즐겨찾기")+`<h1 class="ttl">즐겨찾기</h1><p class="small">묵상하다 마음에 남은 고백과 말씀을 ☆로 담거나 글자를 골라 하이라이트하고, 묶음과 메모로 정리합니다. 이 기기에만 저장되고 설정의 ‘백업 받기’에 함께 들어갑니다.</p>
   <input type="search" id="fvq" class="fvq" placeholder="찾기: 제목·본문·메모·묶음" aria-label="즐겨찾기에서 찾기">
   <div class="fvseg" role="group" aria-label="보기">${views.map(([v,n])=>`<button type="button" data-fview="${v}" class="${FV.view===v?"on":""}" aria-pressed="${FV.view===v}">${n}</button>`).join("")}</div>
-  <div class="fvchips"><button type="button" data-fgrp="" class="${FV.grp?"":"on"}">전체</button>${G.map(g=>{const n=[...favList("bm.").map(k=>"bm."+k),...favList("fv.").map(k=>"fv."+k)].filter(id=>fvMeta(id).g.includes(g)).length;return `<button type="button" data-fgrp="${esc(g)}" class="${FV.grp===g?"on":""}">${esc(g)} <span>${n}</span></button>`}).join("")}</div>`;
-  const eU="묵상 화면이나 표준문서 읽기 화면의 고백 카드 오른쪽 위 ☆를 누르세요.",eV="‘오늘의 성경’의 ☆ 즐겨찾기, 또는 구절을 눌러 뜨는 창의 ☆를 누르세요.";
-  if(FV.view==="recent")h+=fvSec("고백",us,eU)+fvSec("말씀",vs,eV);
+  <div class="fvchips"><button type="button" data-fgrp="" class="${FV.grp?"":"on"}">전체</button>${G.map(g=>{const n=[...favList("bm.").map(k=>"bm."+k),...favList("fv.").map(k=>"fv."+k),...hlList().map(k=>"hl."+k)].filter(id=>fvMeta(id).g.includes(g)).length;return `<button type="button" data-fgrp="${esc(g)}" class="${FV.grp===g?"on":""}">${esc(g)} <span>${n}</span></button>`}).join("")}</div>`;
+  const eU="묵상 화면이나 표준문서 읽기 화면의 고백 카드 오른쪽 위 ☆를 누르세요.",eV="‘오늘의 성경’의 ☆ 즐겨찾기, 또는 구절을 눌러 뜨는 창의 ☆를 누르세요.",eH="고백이나 성경 본문에서 글자를 길게 눌러(컴퓨터는 끌어서) 고르면 색 단추가 나와요.";
+  if(FV.view==="recent")h+=fvSec("고백",us,eU)+fvSec("말씀",vs,eV)+hlS(hs);
   else if(FV.view==="doc"){
     const D=DORD.map(d=>[d,us.filter(id=>id.slice(3).split(":")[0]===d)]).filter(x=>x[1].length);
     h+=D.length?D.map(([d,ids])=>fvSec(esc((docOf(d)||{}).name||d),ids.sort((a,b)=>unitSort(a.slice(3),b.slice(3))),"")).join(""):fvSec("고백",[],eU);
     const bk=id=>id.slice(3).split("|"),B=[...new Set(vs.map(id=>bk(id)[0]))].sort((a,b)=>BOOKS.indexOf(a)-BOOKS.indexOf(b));
-    h+=B.length?B.map(c=>fvSec(esc(BN[c]||c),vs.filter(id=>bk(id)[0]===c).sort((a,b)=>{const x=bk(a),y=bk(b);return x[1]-y[1]||x[2]-y[2]}),"")).join(""):fvSec("말씀",[],eV)}
+    h+=B.length?B.map(c=>fvSec(esc(BN[c]||c),vs.filter(id=>bk(id)[0]===c).sort((a,b)=>{const x=bk(a),y=bk(b);return x[1]-y[1]||x[2]-y[2]}),"")).join(""):fvSec("말씀",[],eV);
+    const hk=id=>((hlGet(id.slice(3))||{}).k||"").split("|"),ho=id=>{const x=hk(id);return x[0]==="u"?[0,DORD.indexOf(x[1].split(":")[0]),0,0]:[1,BOOKS.indexOf(x[1]),+x[2],+x[3]]};
+    h+=hlS(hs.slice().sort((a,b)=>{const x=ho(a),y=ho(b);for(let i=0;i<4;i++)if(x[i]!==y[i])return x[i]-y[i];const p=hk(a)[1]||"",q=hk(b)[1]||"";return x[0]?0:unitSort(p,q)}))}
   else{
     const T={};us.forEach(id=>{const ts=(_TAGS[id.slice(3)]||[]).filter(t=>TOPN[t]);(ts.length?ts:["_"]).forEach(t=>(T[t]=T[t]||[]).push(id))});
     const order=Object.keys(T).sort((a,b)=>a==="_"?1:b==="_"?-1:(TOPN[a].gi-TOPN[b].gi)||_TOP[TOPN[a].gi].sub.findIndex(x=>x[0]===a)-_TOP[TOPN[b].gi].sub.findIndex(x=>x[0]===b));
     h+=`<p class="small fvnote">고백은 신학 주제 분류${_TDRAFT?"(초안)":""}를 따라 묶었습니다. 한 문항이 여러 주제에 나올 수 있어요. 말씀은 주제 분류가 없어 최근 순으로 둡니다.</p>`;
     h+=order.length?order.map(t=>fvSec(t==="_"?"주제 분류 없음":`<a href="#topics/${t}">${esc(TOPN[t].n)}</a>`,T[t],"")).join(""):fvSec("고백",[],eU);
-    h+=fvSec("말씀",vs,eV)}
+    h+=fvSec("말씀",vs,eV)+hlS(hs)}
   if(G.length)h+=`<details class="fvman"><summary>묶음 관리 (${G.length})</summary>${G.map((g,i)=>`<div class="row fvgrow"><input type="text" value="${esc(g)}" data-gi="${i}" maxlength="30" aria-label="묶음 이름"><button type="button" data-gren="${i}">이름 바꾸기</button><button type="button" data-gdel="${i}">지우기</button></div>`).join("")}<p class="small">지워도 즐겨찾기 자체는 남고, 그 묶음 표시만 없어집니다.</p></details>`;
   return h}
 function fvRer(){const y=scrollY,q=$("fvq")?$("fvq").value:"";render();scrollTo(0,y);if(q&&$("fvq")){$("fvq").value=q;fvFilter(q)}}
@@ -1170,6 +1189,8 @@ document.addEventListener("input",e=>{if(e.target.id==="fvq")fvFilter(e.target.v
 document.addEventListener("click",e=>{const t=e.target;let b;
   if(b=t.closest("[data-fview]")){FV.view=b.dataset.fview;FV.open="";fvRer()}
   else if(b=t.closest("[data-fgrp]")){FV.grp=b.dataset.fgrp;FV.open="";fvRer()}
+  else if(b=t.closest("[data-fhc]")){FV.hc=b.dataset.fhc;FV.open="";fvRer()}
+  else if(b=t.closest("[data-hldel]")){if(b.dataset.sure!=="1"){b.dataset.sure="1";b.textContent="지우기?";b.classList.add("sure");return}set("hl."+b.dataset.hldel,"");set("fm.hl."+b.dataset.hldel,"");fvRer()}
   else if(b=t.closest(".fvedit")){FV.open=FV.open===b.dataset.id?"":b.dataset.id;fvRer()}
   else if(t.closest(".fvcancel")){FV.open="";fvRer()}
   else if(b=t.closest(".fvsave")){const ed=b.closest(".fved"),id=b.dataset.id,g=[...ed.querySelectorAll("[data-fg]")].filter(x=>x.checked).map(x=>x.dataset.fg),nw=ed.querySelector(".fvnew").value.trim();
@@ -1178,6 +1199,34 @@ document.addEventListener("click",e=>{const t=e.target;let b;
     G[i]=nw;fvSetGroups(G);fvAllIds().forEach(id=>{const M=fvMeta(id);if(M.g.includes(old)){M.g=M.g.map(x=>x===old?nw:x);fvSetMeta(id,M)}});if(FV.grp===old)FV.grp=nw;fvRer()}
   else if(b=t.closest("[data-gdel]")){const i=+b.dataset.gdel,G=fvGroups(),old=G[i];const ok=b.dataset.sure==="1";if(!ok){b.dataset.sure="1";b.textContent="한 번 더 누르면 지움";return}
     G.splice(i,1);fvSetGroups(G);fvAllIds().forEach(id=>{const M=fvMeta(id);if(M.g.includes(old)){M.g=M.g.filter(x=>x!==old);fvSetMeta(id,M)}});if(FV.grp===old)FV.grp="";fvRer()}});
+/* 하이라이트: hl.<id> = {"k":"u|hc:1" 또는 "v|jhn|3|16|16","t":고른 글자,"o":같은 글자 중 몇 번째,"c":y|g|b|p,"b":번역 이름,"at":시각}. 지우면 "" */
+const HLC={y:"노랑",g:"초록",b:"파랑",p:"분홍"},HLX="button,.fav,.refs,.src,.kr,.qa,.vn,.mref,small,.lab";
+const hlGet=id=>{try{const o=JSON.parse(get("hl."+id,"")||"null");return o&&o.k&&o.t?o:null}catch(e){return null}};
+function hlList(){const o=[];try{for(let i=0;i<localStorage.length;i++){const f=localStorage.key(i);if(f&&f.startsWith(K+"hl.")){const id=f.slice(K.length+3);if(hlGet(id))o.push(id)}}}catch(e){}return o.sort((a,b)=>(MT["hl."+b]||0)-(MT["hl."+a]||0))}
+function hlNodes(el){const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement&&n.parentElement.closest(HLX)?2:1});const ns=[];let s="",n;while(n=w.nextNode()){ns.push([n,s.length]);s+=n.data}return{ns,s}}
+function hlWrap(el,o,id){const{ns,s}=hlNodes(el);let i=-1;for(let q=0;q<=(o.o||0);q++){i=s.indexOf(o.t,i+1);if(i<0)break}if(i<0)i=s.indexOf(o.t);if(i<0)return false;const j=i+o.t.length,seg=[];
+  for(const[n,st]of ns){const a=Math.max(i,st)-st,b=Math.min(j,st+n.data.length)-st;if(a<b)seg.push([n,a,b])}
+  seg.forEach(([n,a,b])=>{if(!n.data.slice(a,b).trim())return;const r=document.createRange();r.setStart(n,a);r.setEnd(n,b);const m=document.createElement("mark");m.className="hl c-"+o.c;m.dataset.hlid=id;try{r.surroundContents(m)}catch(e){}});return true}
+function paintHL(root){if(!root)return;root.querySelectorAll("mark.hl").forEach(m=>{const p=m.parentNode;while(m.firstChild)p.insertBefore(m.firstChild,m);p.removeChild(m);p.normalize()});
+  const by={};hlList().forEach(id=>{const o=hlGet(id);(by[o.k]=by[o.k]||[]).push([id,o])});
+  root.querySelectorAll("[data-hk]").forEach(el=>(by[el.dataset.hk]||[]).forEach(([id,o])=>hlWrap(el,o,id)))}
+let HLS=null,HLE="";
+function hlBar(rect,mode){const b=$("hlbar");b.innerHTML=Object.entries(HLC).map(([c,n])=>`<button type="button" class="hlc c-${c}" data-hlc="${c}" aria-label="${n}"></button>`).join("")+(mode==="edit"?`<button type="button" class="hlt" data-hlrm="1">지우기</button><a class="hlt" href="#fav">모아 보기</a>`:`<span class="hll">하이라이트</span>`);
+  b.hidden=false;const w=b.offsetWidth,h=b.offsetHeight;let top=rect.bottom+10;if(top+h>innerHeight-8)top=Math.max(8,rect.top-h-10);top=Math.max(8,Math.min(top,innerHeight-h-8));b.style.top=top+"px";b.style.left=Math.max(8,Math.min(rect.left+rect.width/2-w/2,innerWidth-w-8))+"px"}
+function hlHide(){HLS=null;HLE="";const b=$("hlbar");if(b)b.hidden=true}
+function hlCapture(){const sl=getSelection();if(!sl||sl.isCollapsed||!sl.rangeCount)return null;const r=sl.getRangeAt(0),ca=r.commonAncestorContainer,el=(ca.nodeType===1?ca:ca.parentElement).closest("[data-hk]");if(!el)return null;
+  const{ns,s}=hlNodes(el);let st=-1,en=-1;for(const[n,o]of ns){if(!r.intersectsNode(n))continue;const a=n===r.startContainer?r.startOffset:0,b=n===r.endContainer?r.endOffset:n.data.length;if(a>=b)continue;if(st<0)st=o+a;en=o+b}
+  if(st<0)return null;let t=s.slice(st,en);const lt=t.length-t.trimStart().length;st+=lt;t=t.trim();if(t.length<2)return null;
+  let oc=0,i=-1;while((i=s.indexOf(t,i+1))>=0&&i<st)oc++;return{k:el.dataset.hk,t,o:oc,rect:r.getBoundingClientRect()}}
+let hlT=0;document.addEventListener("selectionchange",()=>{clearTimeout(hlT);hlT=setTimeout(()=>{const c=hlCapture();if(c){HLS=c;HLE="";hlBar(c.rect,"new")}else if(!HLE)hlHide()},220)});
+document.addEventListener("pointerdown",e=>{if(e.target.closest("#hlbar"))e.preventDefault()},true);
+document.addEventListener("click",e=>{const m=e.target.closest("mark.hl");if(!m||e.target.closest("#hlbar"))return;const sl=getSelection();if(sl&&!sl.isCollapsed&&String(sl).trim())return;e.preventDefault();e.stopPropagation();HLS=null;HLE=m.dataset.hlid;HLY=scrollY;hlBar(m.getBoundingClientRect(),"edit")},true);
+let HLY=0;document.addEventListener("scroll",()=>{if(HLE&&Math.abs(scrollY-HLY)>40)hlHide()},{passive:true});
+document.addEventListener("click",e=>{const b=e.target.closest("#hlbar [data-hlc],#hlbar [data-hlrm]");if(!b){if(!e.target.closest("#hlbar")&&HLE&&!e.target.closest("mark.hl"))hlHide();return}e.preventDefault();
+  if(HLE){const o=hlGet(HLE);if(o){if(b.dataset.hlrm){set("hl."+HLE,"");set("fm.hl."+HLE,"")}else{o.c=b.dataset.hlc;set("hl."+HLE,JSON.stringify(o))}}}
+  else if(HLS){const id=Date.now().toString(36)+Math.random().toString(36).slice(2,5),c=HLS;set("hl."+id,JSON.stringify({k:c.k,t:c.t,o:c.o,c:b.dataset.hlc,b:c.k[0]==="v"?bibName():"",at:Date.now()}));try{getSelection().removeAllRanges()}catch(e){}}
+  hlHide();paintHL($("view"));if($("pop").classList.contains("on"))paintHL($("pop"));if(location.hash.startsWith("#fav"))fvRer()});
+function hlTitle(k){const[t,...r]=k.split("|");if(t==="u"){const u=units()[r[0]],d=docOf(r[0].split(":")[0]);return `${d?d.short:""} ${unitLabel(r[0])}${u&&u.h?" · "+u.h:""}`}return fvTitle(r.join("|"))}
 function fvAllIds(){const o=[];try{for(let i=0;i<localStorage.length;i++){const f=localStorage.key(i);if(f&&f.startsWith(K+"fm."))o.push(f.slice(K.length+3))}}catch(e){}return o}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-fu],[data-fv]");if(!b)return;e.preventDefault();e.stopPropagation();
   const k=b.dataset.fu?"bm."+b.dataset.fu:"fv."+b.dataset.fv,on=get(k,"")!=="1";set(k,on?"1":"0");
