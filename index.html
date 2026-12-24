@@ -214,7 +214,12 @@ dialog input[type=file]{padding:9px 10px;font-size:14px;height:auto}
 .nbtn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font:700 14px "Noto Sans KR",sans-serif;color:var(--ink)}
 .nbtn svg{width:18px;height:18px}
 .nbtn:disabled{opacity:.5}
-.lsmsg{margin-top:4px;min-height:1.2em}.ntl b{color:var(--blue)}.ntlist{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:12px}
+.lsmsg{margin-top:4px;min-height:1.2em}.ntl b{color:var(--blue)}.ntlist{list-style:none;padding:0;margin:8px 0 0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--paper)}
+.nt2+.nt2{border-top:1px solid var(--line)}.nt2[hidden]{display:none}
+.ntrow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;background:none;color:var(--ink);padding:12px 14px;cursor:pointer;font:inherit}.ntrow:hover{background:var(--sky)}
+.ntm{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}.ntt2{font:700 15px/1.4 'Noto Sans KR',sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nts2{font-size:12px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ntp{font-size:13px;color:var(--soft);opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ntgo{font-size:22px;color:var(--soft);flex:none}.ntrow .ntk{flex:none;width:44px;text-align:center;padding:3px 0}
 .nt{padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--paper)}.nt[hidden],.ntsec[hidden]{display:none}
 .nth{margin:0;font-size:13px;color:var(--soft);display:flex;align-items:center;gap:8px;flex-wrap:wrap}.ntk{font-weight:700;font-size:12px;padding:2px 8px;border-radius:999px;background:var(--sky);color:var(--blue)}.ntk-p{background:rgba(70,200,90,.16);color:#2f7a3d}.ntk-r{background:rgba(255,170,60,.18);color:#9a5a00}
 .ntt{margin:8px 0 0;font:700 17px/1.4 'Noto Sans KR',sans-serif}.nts{margin:2px 0 0;font-size:13px;color:var(--soft)}
@@ -789,10 +794,10 @@ function ntList(){return Object.keys(NOTES).filter(k=>/^[cpr]\d+$/.test(k)&&Stri
   else if(t==="r"){ttl=R?R.t:"한 주 돌아보기";sub=`제${ld}주일 돌아보기`;grp="rev";go=99}
   return{k,t,i,d,w,ld,ttl,sub,grp,go,tx:String(NOTES[k].t).trim(),at:NOTES[k].at||0}})}
 function notesLink(){const L=ntList();const last=L.sort((a,b)=>b.at-a.at)[0];return `<a class="favl ntl" href="#notes"><b>✎ 묵상 노트</b><span>${L.length?`${L.length}편 · 최근 ${last.d.getMonth()+1}월 ${last.d.getDate()}일`:"묵상 화면 아래에 적은 글이 여기 모여요"}</span></a>`}
-function ntCard(n){const ds=`${n.d.getMonth()+1}월 ${n.d.getDate()}일 (${WDK[n.d.getDay()]})`,long=n.tx.length>160||n.tx.split("\n").length>4;
-  return `<li class="nt" data-s="${esc((n.ttl+" "+n.sub+" "+n.tx+" "+KIND[n.t]).toLowerCase())}"><p class="nth"><span class="ntk ntk-${n.t}">${KIND[n.t]}</span>${ds}${NV.view!=="week"?` · 제${n.ld}주일`:""}</p><p class="ntt">${esc(n.ttl)}</p>${n.sub?`<p class="nts">${esc(n.sub)}</p>`:""}<div class="ntx${long?" clamp":""}">${esc(n.tx)}</div>${long?`<button type="button" class="ntmore">더 보기</button>`:""}<div class="ntb"><button type="button" data-day="${n.i}" data-go="${ROUTE[n.t]}">이 묵상 열기 →</button><button type="button" data-ncopy="${n.k}">복사</button></div></li>`}
+function ntCard(n){const ds=`${n.d.getMonth()+1}.${n.d.getDate()} (${WDK[n.d.getDay()]})`,sn=n.tx.replace(/\s+/g," ");
+  return `<li class="nt2" data-s="${esc((n.ttl+" "+n.sub+" "+n.tx+" "+KIND[n.t]).toLowerCase())}"><button type="button" class="ntrow" data-day="${n.i}" data-go="${ROUTE[n.t]}" aria-label="${esc(ds+" "+KIND[n.t]+" "+n.ttl)} 묵상 열기"><span class="ntk ntk-${n.t}">${({c:"고백",p:"시편",r:"복습"})[n.t]}</span><span class="ntm"><span class="ntt2">${esc(n.ttl)}</span><span class="nts2">${ds}${NV.view!=="week"?` · 제${n.ld}주일`:""}${n.sub?" · "+esc(n.sub):""}</span><span class="ntp">${esc(sn.length>60?sn.slice(0,60)+"…":sn)}</span></span><span class="ntgo" aria-hidden="true">›</span></button></li>`}
 function viewNotes(){const L=ntList(),views=[["week","주일별"],["src","본문별"],["recent","최근"]];
-  let h=back("묵상 노트")+`<h1 class="ttl">묵상 노트</h1><p class="small">고백 묵상·시편 기도·한 주 돌아보기 화면 아래에 적은 글이 이 기기에 저장되고 여기 모입니다. ‘이 묵상 열기’를 누르면 그날 화면으로 가서 이어 적을 수 있어요.</p>`;
+  let h=back("묵상 노트")+`<h1 class="ttl">묵상 노트</h1><p class="small">고백 묵상·시편 기도·한 주 돌아보기 화면 아래에 적은 글이 이 기기에 저장되고 여기 모입니다. 줄을 누르면 그날 화면으로 가서 전체 글을 보고 이어 적을 수 있어요.</p>`;
   if(!L.length)return h+`<div class="empty"><p>아직 적은 묵상이 없어요.</p><p class="small">오늘의 고백 화면 맨 아래 ‘오늘의 질문’ 칸이나 시편 기도 화면의 ‘오늘 기억할 한 줄’ 칸에 적어 보세요.</p></div>`;
   h+=`<input type="search" id="ntq" class="fvq" placeholder="찾기: 제목·본문·내 글" aria-label="묵상 노트에서 찾기"><div class="fvseg" role="group" aria-label="보기">${views.map(([v,n])=>`<button type="button" data-nview="${v}" class="${NV.view===v?"on":""}" aria-pressed="${NV.view===v}">${n}</button>`).join("")}</div>`;
   const sec=(title,sub,arr)=>`<section class="blk ntsec"><p class="lab">${title} <span class="fvn">${arr.length}</span></p>${sub?`<p class="small">${sub}</p>`:""}<ul class="ntlist">${arr.map(ntCard).join("")}</ul></section>`;
@@ -802,7 +807,7 @@ function viewNotes(){const L=ntList(),views=[["week","주일별"],["src","본문
     h+=sec(`제${ld}주일 · ${esc(LD[ld-1][2])}${w>=52?` (${Math.floor(w/52)+1}바퀴째)`:""}`,`${d0.getMonth()+1}월 ${d0.getDate()}일 – ${d1.getMonth()+1}월 ${d1.getDate()}일 · 하이델베르크 ${esc(LD[ld-1][1])}문`,a)})}
   else{const G={};L.forEach(n=>(G[n.grp]=G[n.grp]||[]).push(n));Object.keys(G).sort((a,b)=>G[a][0].go-G[b][0].go).forEach(g=>{h+=sec(g==="psa"?"시편 기도":g==="rev"?"한 주 돌아보기":esc((docOf(g)||{}).name||g),"",G[g].sort(byDay))})}
   return h}
-document.addEventListener("input",e=>{if(e.target.id!=="ntq")return;const q=e.target.value.trim().toLowerCase();document.querySelectorAll(".nt").forEach(li=>li.hidden=!!q&&!li.dataset.s.includes(q));document.querySelectorAll(".ntsec").forEach(sc=>sc.hidden=[...sc.querySelectorAll(".nt")].every(x=>x.hidden))});
+document.addEventListener("input",e=>{if(e.target.id!=="ntq")return;const q=e.target.value.trim().toLowerCase();document.querySelectorAll(".nt2").forEach(li=>li.hidden=!!q&&!li.dataset.s.includes(q));document.querySelectorAll(".ntsec").forEach(sc=>sc.hidden=[...sc.querySelectorAll(".nt2")].every(x=>x.hidden))});
 document.addEventListener("click",async e=>{let b;if(b=e.target.closest("[data-nview]")){NV.view=b.dataset.nview;const y=scrollY;render();scrollTo(0,y)}
   else if(b=e.target.closest(".ntmore")){const x=b.previousElementSibling;x.classList.toggle("clamp");b.textContent=x.classList.contains("clamp")?"더 보기":"접기"}
   else if(b=e.target.closest("[data-ncopy]")){const n=ntList().find(x=>x.k===b.dataset.ncopy);if(!n)return;const ok=await copyText(`${n.ttl}\n${n.d.getFullYear()}-${n.d.getMonth()+1}-${n.d.getDate()} · ${KIND[n.t]} · 제${n.ld}주일${n.sub?" · "+n.sub:""}\n\n${n.tx}\n`);b.textContent=ok?"복사함 ✓":"복사 못 함";setTimeout(()=>{b.textContent="복사"},1800)}});
