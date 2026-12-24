@@ -383,6 +383,9 @@ try{var m=localStorage.getItem("hcm.v1.theme");if(m==="light"||m==="dark")docume
     <p style="font:500 14px 'Noto Sans KR',sans-serif;margin-top:18px">색 테마</p>
     <div class="row" style="margin-top:8px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px"><button type="button" data-pal="blue"><span class="pdot" style="background:#1f4482"></span>파랑</button><button type="button" data-pal="green"><span class="pdot" style="background:#2f6b3a"></span>초록</button><button type="button" data-pal="orange"><span class="pdot" style="background:#b4531c"></span>주황</button><button type="button" data-pal="yellow"><span class="pdot" style="background:#c9971a"></span>노랑</button><button type="button" data-pal="purple"><span class="pdot" style="background:#5b3a8c"></span>보라</button><button type="button" data-pal="brown"><span class="pdot" style="background:#6b4423"></span>갈색</button><button type="button" data-pal="pink"><span class="pdot" style="background:#b03a72"></span>분홍</button><button type="button" data-pal="gray"><span class="pdot" style="background:#454c57"></span>회색</button><button type="button" data-pal="teal"><span class="pdot" style="background:#1f6f6e"></span>청록</button><button type="button" data-pal="wine"><span class="pdot" style="background:#862a47"></span>와인</button><button type="button" data-pal="sky"><span class="pdot" style="background:#2277b0"></span>하늘</button><button type="button" data-pal="random"><span class="pdot" style="background:conic-gradient(#1f4482,#2f6b3a,#b4531c,#8a6500,#5b3a8c,#b03a72,#2277b0,#1f4482)"></span>매일 랜덤</button></div>
     <p class="small" id="palNote" style="margin-top:6px">‘매일 랜덤’은 매일 아침 6시에 색이 무작위로 바뀝니다(전날과 같은 색은 피함).</p>
+    <p style="font:500 14px 'Noto Sans KR',sans-serif;margin-top:18px">듣기 목소리</p>
+    <div class="row" style="margin-top:8px"><button type="button" data-tv="vg">버미글리 기도만 남자 목소리</button><button type="button" data-tv="all">모든 본문 남자 목소리</button><button type="button" data-tv="off">기본 목소리</button></div>
+    <p class="small" id="tvNote" style="margin-top:6px"></p>
     <p style="font:500 14px 'Noto Sans KR',sans-serif;margin-top:18px">교회력</p>
     <label class="small" style="display:flex;gap:8px;align-items:center;margin-top:6px"><input type="checkbox" id="cyKing"> 대강절 전 마지막 주일을 ‘왕이신 그리스도 주일’로 표시</label>
     <p style="font:500 14px 'Noto Sans KR',sans-serif;margin-top:18px">성경 번역본</p>
@@ -1252,6 +1255,13 @@ document.addEventListener("click",e=>{const t=e.target;let b;
 const TTS={on:false,q:[],i:0,key:"",rate:+get("ttsRate","1")||1,u:null,paused:false,ns:0};
 const TTSX="button,a,textarea,input,.small,.cite,.nsave,.lsmsg,.kr,.fav,.refs,.lab,.ttsgo";
 const ttsOk=()=>"speechSynthesis" in window&&"SpeechSynthesisUtterance" in window;
+/* 남자 목소리: 기기에 깔린 한국어 목소리 중 이름으로 찾음(기기마다 다름). 없으면 기본 목소리를 낮고 느리게 */
+const TVM=/injoon|hyunsu|bongjin|gookmin|minsu|jinho|male|남성|남자|ko-kr-x-ko[cd]/i;
+function ttsMale(){const v=speechSynthesis.getVoices().filter(x=>/^ko/i.test(x.lang)&&!/female|여성/i.test(x.name));return v.find(x=>TVM.test(x.name)||TVM.test(x.voiceURI||""))||null}
+function tvMode(){return get("ttsVoiceMode","vg")}
+function tvMark(){const m=tvMode();document.querySelectorAll("[data-tv]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.tv===m)));const n=$("tvNote");if(!n)return;
+  if(!("speechSynthesis" in window)){n.textContent="이 기기는 듣기를 지원하지 않습니다.";return}const mv=ttsMale();
+  n.textContent=m==="off"?"모든 본문을 기기의 기본 한국어 목소리로 읽습니다.":(mv?`남자 목소리 ‘${mv.name}’로 낮고 천천히 읽습니다.`:"이 기기에서는 한국어 남자 목소리를 찾지 못해, 기본 목소리를 낮고 천천히 바꿔 읽습니다. (설치된 목소리는 기기마다 다릅니다)")+(m==="vg"?" 버미글리 기도에만 적용합니다.":m==="all"?" 모든 본문에 적용합니다.":"")}
 function ttsVoice(){const v=speechSynthesis.getVoices().filter(x=>/^ko/i.test(x.lang));for(const r of[/yuna/i,/sunhi/i,/natural/i,/google/i,/injoon/i]){const f=v.find(x=>r.test(x.name));if(f)return f}return v[0]||null}
 if(ttsOk())try{speechSynthesis.getVoices();speechSynthesis.addEventListener("voiceschanged",()=>{})}catch(e){}
 function ttsRef(c,ch,v1,v2){const u=c==="psa"?"편":"장";return `${BN[c]||""} ${ch}${u}${v2>=999?"":v1===v2?` ${v1}절`:` ${v1}절부터 ${v2}절까지`}`}
@@ -1276,9 +1286,9 @@ function ttsChunks(p){let t=ttsClean(p.t);if(!t||!/[가-힣A-Za-z0-9]/.test(t))r
   return out.map((x,i,a)=>({t:x,k:p.k,gap:i<a.length-1?TTSS[p.k]:TTSV[p.k][2]}))}
 const ttsLab=sec=>{const l=sec.querySelector(".lab");return l?[...l.childNodes].filter(n=>!(n.nodeType===1&&n.classList.contains("ttsb"))).map(n=>n.textContent).join("").replace(/\s+/g," ").trim():""};
 function ttsSecs(){return[...document.querySelectorAll("#view section.blk")].filter(x=>x.querySelector(".lab"))}
-function ttsBuild(route){const q=[];ttsSecs().forEach((sec,si)=>{q.push({si,t:ttsClean(ttsLab(sec))+".",k:"title",gap:TTSV.title[2]});const ps=[];ttsParas(sec,route).forEach(p=>{const l=ps[ps.length-1];if(l&&l.k==="prayer"&&p.k==="prayer"&&!/[.?!,。]\s*$/.test(l.t.trim()))l.t=l.t.trim()+" "+p.t.trim();else ps.push({...p})});ps.forEach(p=>ttsChunks(p).forEach(c=>q.push({si,...c})));const l=q[q.length-1];if(l&&l.si===si)l.gap+=1000});return q}
+function ttsBuild(route){const q=[];ttsSecs().forEach((sec,si)=>{q.push({si,t:ttsClean(ttsLab(sec))+".",k:"title",gap:TTSV.title[2]});const ps=[];ttsParas(sec,route).forEach(p=>{const l=ps[ps.length-1];if(l&&l.k==="prayer"&&p.k==="prayer"&&!/[.?!,。]\s*$/.test(l.t.trim()))l.t=l.t.trim()+" "+p.t.trim();else ps.push({...p})});const vgS=/버미글리/.test(ttsLab(sec));ps.forEach(p=>ttsChunks(p).forEach(c=>q.push({si,...c,m:vgS})));const l=q[q.length-1];if(l&&l.si===si)l.gap+=1000});return q}
 function ttsMark(){document.querySelectorAll("#view section.speaking").forEach(x=>x.classList.remove("speaking"));if(!TTS.on)return;const c=TTS.q[TTS.i];if(!c)return;const sec=ttsSecs()[c.si];if(sec)sec.classList.add("speaking");const b=$("ttsbar");if(b){b.querySelector(".ttst").textContent=sec?ttsLab(sec):"";b.querySelector('[data-tts="toggle"]').textContent=TTS.paused?"▶":"❚❚";b.querySelector('[data-tts="toggle"]').setAttribute("aria-label",TTS.paused?"이어 듣기":"잠시 멈춤");b.querySelector('[data-tts="rate"]').textContent=TTS.rate+"×"}}
-function ttsSpeak(){if(!TTS.on||TTS.paused)return;if(TTS.i>=TTS.q.length){ttsStop();return}const c=TTS.q[TTS.i],u=new SpeechSynthesisUtterance(c.t),v=ttsVoice();u.lang="ko-KR";if(v)try{u.voice=v}catch(e){}const P=TTSV[c.k]||TTSV.text;u.rate=Math.min(2,TTS.rate*P[0]);u.pitch=P[1]+(/[?？]\s*$/.test(c.t)?.04:0);
+function ttsSpeak(){if(!TTS.on||TTS.paused)return;if(TTS.i>=TTS.q.length){ttsStop();return}const c=TTS.q[TTS.i],u=new SpeechSynthesisUtterance(c.t),tm=tvMode(),male=tm==="all"||(tm==="vg"&&c.m),mv=male?ttsMale():null,v=mv||ttsVoice();u.lang="ko-KR";if(v)try{u.voice=v}catch(e){}const P=TTSV[c.k]||TTSV.text;u.rate=Math.min(2,TTS.rate*P[0]*(male?(mv?.92:.86):1));u.pitch=(male?(mv?P[1]*.9:Math.max(.5,P[1]*.72)):P[1])+(/[?？]\s*$/.test(c.t)?.04:0);
   const go=()=>{if(TTS.u!==u||!TTS.on||TTS.paused)return;const prev=c.si;TTS.i++;const nx=TTS.q[TTS.i];if(nx&&nx.si!==prev){const sec=ttsSecs()[nx.si];if(sec)sec.scrollIntoView({behavior:"smooth",block:"start"})}ttsMark();clearTimeout(TTS.tm);TTS.tm=setTimeout(ttsSpeak,Math.round((c.gap||250)/Math.max(.8,TTS.rate)))};
   u.onend=go;u.onerror=e=>{if(e&&(e.error==="interrupted"||e.error==="canceled"))return;go()};TTS.u=u;ttsMark();speechSynthesis.speak(u)}
 function ttsStart(si,route){clearTimeout(TTS.tm);if(!ttsOk()){alert("이 브라우저는 읽어 주기를 지원하지 않아요.");return}speechSynthesis.cancel();TTS.q=ttsBuild(route);TTS.key=route+":"+cur;TTS.i=Math.max(0,TTS.q.findIndex(x=>x.si===si));TTS.on=true;TTS.paused=false;$("ttsbar").hidden=false;document.body.classList.add("ttson");
@@ -1359,8 +1369,9 @@ function viewYear(q){if(typeof CY==="undefined")return back("교회력")+`<div c
 function bindYear(){const go=v=>{location.hash="#year/"+v};const Y=$("cyY"),D=$("cyD"),T=$("cyT");
   if(Y)Y.addEventListener("change",()=>go(Y.value));if(D)D.addEventListener("change",()=>{if(D.value)go(D.value)});if(T)T.addEventListener("click",()=>go(CY.ymd(cyNow())));
   document.querySelectorAll("[data-cyd]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.cyd)))}
+document.querySelectorAll("[data-tv]").forEach(b=>b.addEventListener("click",()=>{set("ttsVoiceMode",b.dataset.tv);tvMark()}));if("speechSynthesis" in window)speechSynthesis.addEventListener?.("voiceschanged",tvMark);
 $("cyKing").addEventListener("change",e=>{set("cyKing",e.target.checked?"1":"0");render()});
-$("setBtn").addEventListener("click",()=>{$("cyKing").checked=get("cyKing","1")!=="0"});
+$("setBtn").addEventListener("click",()=>{tvMark();$("cyKing").checked=get("cyKing","1")!=="0"});
 // 기기 간 동기화(data/sync.js가 씀). claude.ai 안·설치형(Electron·안드로이드)·파일로 열 때는 끔
 let SYU=null;
 {const ok=window.FB_CFG&&!(()=>{try{return window.self!==window.top}catch(e){return true}})()&&!CAP&&!/Electron\//.test(navigator.userAgent)&&(location.protocol==="https:"||location.hostname==="localhost"||location.hostname==="127.0.0.1");
