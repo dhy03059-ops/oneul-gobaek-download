@@ -675,9 +675,11 @@ const dateOf=()=>new Date(start.getTime()+cur*864e5);
 const ldOf=()=>Math.floor(cur/7)%52+1;
 
 function ring(ld){
-  let p="";for(let i=0;i<52;i++){const a=(i/52)*Math.PI*2-Math.PI/2,on=i+1===ld,r1=42,r2=on?56:51;
-  p+=`<line x1="${(60+r1*Math.cos(a)).toFixed(1)}" y1="${(60+r1*Math.sin(a)).toFixed(1)}" x2="${(60+r2*Math.cos(a)).toFixed(1)}" y2="${(60+r2*Math.sin(a)).toFixed(1)}" stroke="${on?"#ff9a85":i+1<ld?"#fff":"rgba(255,255,255,.28)"}" stroke-width="${on?4:2.4}" stroke-linecap="round"/>`}
-  return `<svg class="ring" viewBox="0 0 120 120" role="img" aria-label="52주일 중 제${ld}주일">${p}<text x="60" y="60" text-anchor="middle" fill="#fff" font-family="Noto Sans KR,sans-serif" font-size="26" font-weight="700">${ld}</text><text x="60" y="79" text-anchor="middle" fill="rgba(255,255,255,.8)" font-family="Noto Sans KR,sans-serif" font-size="11">주일 / 52</text></svg>`;
+  /* 눈금 = 이번 52주일 한 바퀴에서 그 주일에 묵상을 마친 날 수(고백·시편 중 하나라도). 7일 모두면 가장 밝고 길게 */
+  const base=Math.floor(cur/364)*364;let p="",tot=0;for(let i=0;i<52;i++){const a=(i/52)*Math.PI*2-Math.PI/2,on=i+1===ld;let n=0;for(let d=0;d<7;d++){const k=base+i*7+d;if(isDone("done.",k)||isDone("pdone.",k))n++}tot+=n;
+  const r1=42,r2=on?56:n>=7?55:n?52:50,col=on?"#ff9a85":n>=7?"#fff":n?`rgba(255,255,255,${(.45+n*.06).toFixed(2)})`:"rgba(255,255,255,.22)";
+  p+=`<line x1="${(60+r1*Math.cos(a)).toFixed(1)}" y1="${(60+r1*Math.sin(a)).toFixed(1)}" x2="${(60+r2*Math.cos(a)).toFixed(1)}" y2="${(60+r2*Math.sin(a)).toFixed(1)}" stroke="${col}" stroke-width="${on?4:n>=7?3.2:2.4}" stroke-linecap="round"/>`}
+  return `<svg class="ring" viewBox="0 0 120 120" role="img" aria-label="52주일 중 제${ld}주일, 이번 바퀴에 묵상한 날 ${tot}일">${p}<text x="60" y="60" text-anchor="middle" fill="#fff" font-family="Noto Sans KR,sans-serif" font-size="26" font-weight="700">${ld}</text><text x="60" y="79" text-anchor="middle" fill="rgba(255,255,255,.8)" font-family="Noto Sans KR,sans-serif" font-size="11">주일 / 52</text></svg>`;
 }
 function hello(){const h=new Date().getHours();return h<11?"좋은 아침이에요. 말씀 앞에 잠시 앉아 볼까요?":h<18?"오늘 하루, 말씀 한 줄을 붙들고 가요.":"하루를 말씀으로 마무리해요."}
 function head(){
@@ -1038,7 +1040,10 @@ $("setBtn").addEventListener("click",()=>{$("startIn").value=get("start",DEF);tr
 $("cancel").addEventListener("click",()=>$("dlg").close());
 document.querySelectorAll("[data-mode]").forEach(b=>b.addEventListener("click",()=>{const m=b.dataset.mode;if(m==="auto"){document.documentElement.removeAttribute("data-ui");try{localStorage.removeItem(K+"theme")}catch(e){}}else{document.documentElement.setAttribute("data-ui",m);set("theme",m)}paintThemeBtn();markMode()}));
 document.querySelectorAll("button[data-pal]").forEach(b=>b.addEventListener("click",()=>{const n=b.dataset.pal,r=document.documentElement;if(n==="blue"){r.removeAttribute("data-pal");set("pal","blue")}else{r.setAttribute("data-pal",n);set("pal",n)}markPal()}));
-function markPal(){const a=document.documentElement.getAttribute("data-pal")||"blue";document.querySelectorAll("button[data-pal]").forEach(b=>b.classList.toggle("pri",b.dataset.pal===a));const m=document.querySelector('meta[name=theme-color]');if(m)m.content=getComputedStyle(document.documentElement).getPropertyValue("--band").trim()||"#1f4482"}
+function markPal(){const a=document.documentElement.getAttribute("data-pal")||"blue";document.querySelectorAll("button[data-pal]").forEach(b=>b.classList.toggle("pri",b.dataset.pal===a));const m=document.querySelector('meta[name=theme-color]');if(m)m.content=getComputedStyle(document.documentElement).getPropertyValue("--band").trim()||"#1f4482";palIcon(a)}
+/* 색 테마에 맞춘 탭 아이콘·아이폰 홈 화면 추가용 아이콘(이미 설치한 홈 화면 아이콘은 바뀌지 않음) */
+function palIcon(a){const f=document.querySelector('link[rel=icon]'),t=document.querySelector('link[rel=apple-touch-icon]');if(f)f.href=`icons/pal/${a}-32.png`;if(t)t.href=a==="blue"?"icons/apple-touch-icon.png":`icons/pal/${a}-180.png`}
+try{markPal()}catch(e){}
 markPal();$("setBtn").addEventListener("click",markPal);
 // ── 신학 주제별 보기 (data/topics.js · data/tags.js) ──
 const _TOP=typeof TOPICS!=="undefined"?TOPICS:[],_TAGS=typeof TAGS!=="undefined"?TAGS:{},_TDRAFT=typeof TAGS_DRAFT!=="undefined"&&TAGS_DRAFT;
