@@ -1216,31 +1216,43 @@ function ttsVoice(){const v=speechSynthesis.getVoices().filter(x=>/^ko/i.test(x.
 if(ttsOk())try{speechSynthesis.getVoices();speechSynthesis.addEventListener("voiceschanged",()=>{})}catch(e){}
 function ttsRef(c,ch,v1,v2){const u=c==="psa"?"편":"장";return `${BN[c]||""} ${ch}${u}${v2>=999?"":v1===v2?` ${v1}절`:` ${v1}절부터 ${v2}절까지`}`}
 function ttsClean(t){return String(t).replace(/☆|★|→|←|↗/g," ").replace(/([가-힣]{1,4})\s?(\d+):(\d+)(?:\s*[–-]\s*(\d+))?/g,(a,b,ch,v,w)=>BK[b]?`${BN[BK[b]]} ${ch}${BK[b]==="psa"?"편":"장"} ${v}절${w?`부터 ${w}절`:""}`:a)
-  .replace(/(\d+)\s*[–-]\s*(\d+)/g,"$1에서 $2").replace(/[—–]/g,", ").replace(/·/g,", ").replace(/[“”"『』「」]/g,"").replace(/\s+/g," ").trim()}
-function ttsText(el,route){if(el.nodeType===3)return el.data;if(el.nodeType!==1)return "";if(el.matches(TTSX))return "";if(el.tagName==="BR")return "\n";if(el.matches(".qa"))return el.textContent+". ";
-  if(el.matches(".scripture[data-c]")){const d=el.dataset,c=d.c,ch=+d.ch,v1=route==="psalm"?1:+d.v1,v2=route==="psalm"?999:+d.v2,vs=verses(c,ch,v1,v2);
-    if(vs.length)return "\n"+ttsRef(c,ch,v1,v2)+".\n"+vs.map(o=>o.t).join("\n")+"\n"}
-  let t="";for(const n of el.childNodes)t+=ttsText(n,route);return /^(P|DIV|LI|BLOCKQUOTE|OL|UL|H1|H2|H3)$/.test(el.tagName)?"\n"+t+"\n":t}
-function ttsChunks(t){const out=[];String(t).split(/\n+/).map(ttsClean).filter(x=>x&&/[가-힣A-Za-z0-9]/.test(x)).forEach(line=>{const ss=line.match(/[^.!?。]+[.!?。]*\s*/g)||[line];let cur="";ss.forEach(x=>{if((cur+x).length>160&&cur){out.push(cur.trim());cur=""}cur+=x});if(cur.trim())out.push(cur.trim())});return out}
+  .replace(/(\d+)\s*[–-]\s*(\d+)/g,"$1에서 $2").replace(/[—–]/g,", ").replace(/·/g,", ").replace(/[“”"『』「」‘’]/g,"").replace(/\s*\(([^)]{1,40})\)(?=[가-힣])/g,"").replace(/\s*\(([^)]{1,40})\)/g,", $1,").replace(/,\s*([.?!])/g,"$1").replace(/,\s*,/g,",").replace(/\s+,/g,",").replace(/(\d+\s?[절편장문])(는|가|를|와|로)(?=[\s,.?!]|$)/g,(a,b,j)=>b+({"는":"은","가":"이","를":"을","와":"과","로":"으로"})[j]).replace(/\s+/g," ").trim()}
+/* 읽기 단위: 문단(블록)마다 종류를 붙임. 종류에 따라 빠르기·높낮이·쉼을 다르게 */
+function ttsKind(n){if(!n||!n.closest)return "text";if(n.closest(".scripture"))return "verse";if(n.closest(".pray,.short,.vg"))return "prayer";if(n.closest(".conf .q"))return "cq";if(n.closest("ol.qs"))return "q";if(n.closest(".mem"))return "mem";if(n.closest(".conf .src"))return "ref";return "text"}
+function ttsParas(root,route){const out=[];let buf="",kind="text";const flush=()=>{if(buf.trim())out.push({t:buf,k:kind});buf=""};
+  const walk=n=>{if(n.nodeType===3){buf+=n.data;return}if(n.nodeType!==1||n.matches(TTSX))return;if(n.tagName==="BR"){flush();return}if(n.matches(".qa")){buf+=(n.textContent.trim()==="문"?"질문":"대답")+". ";return}
+    if(n.matches(".scripture[data-c]")){const d=n.dataset,c=d.c,ch=+d.ch,v1=route==="psalm"?1:+d.v1,v2=route==="psalm"?999:+d.v2,vs=verses(c,ch,v1,v2);if(vs.length){flush();out.push({t:ttsRef(c,ch,v1,v2)+".",k:"ref"});vs.forEach(o=>out.push({t:o.t,k:"verse"}));return}}
+    const blk=/^(P|DIV|LI|BLOCKQUOTE|OL|UL|H1|H2|H3)$/.test(n.tagName);if(blk){flush();kind=ttsKind(n)}for(const c of n.childNodes)walk(c);if(blk){flush();kind=ttsKind(n.parentElement)}};
+  walk(root);flush();return out}
+/* 개역한글처럼 쉼표가 거의 없는 옛 문체: 이어지는 말끝·부르는 말 뒤에 쉼표를 넣어 숨 쉴 자리를 만듦(화면 글자는 그대로) */
+function ttsBreath(t){if(t.length<36)return t;return t.replace(/(나니|하니|으니|하며|으며|하고|이요|거늘|더니|하매|으매|하사|하시고|하시며|하였고|하였으니|하리니|리니|지라도|와여|님이여|주여|이여)\s(?=\S)/g,"$1, ")}
+const TTSV={title:[.95,1.08,650],ref:[.95,1.02,450],verse:[.9,1,380],prayer:[.86,.96,600],q:[.92,1.05,1400],cq:[.95,1.04,550],mem:[.86,1,650],text:[1,1,420]};
+const TTSS={cq:200,verse:120,prayer:350,q:400,mem:300,text:220,ref:0,title:0};
+/* 문장 끝에서만 나눔(문장 가운데서 끊으면 억양이 내려앉음). 짧은 문장은 다음 문장과 붙여 바로 읽음. 너무 긴 문장만 쉼표에서 나눔 */
+function ttsChunks(p){let t=ttsClean(p.t);if(!t||!/[가-힣A-Za-z0-9]/.test(t))return[];if(p.k==="verse"||p.k==="prayer")t=ttsBreath(t);
+  const ss=t.match(/[^.!?。]+(?:[.!?。]+["’”)]*|$)\s*/g)||[t],out=[];let cur="";
+  const push=x=>{x=x.trim();if(!x)return;if(x.length>170){const ps=x.split(/(?<=,)\s+/);let c2="";ps.forEach(y=>{if((c2+" "+y).length>150&&c2){out.push(c2.trim());c2=""}c2+=" "+y});if(c2.trim())out.push(c2.trim())}else out.push(x)};
+  ss.forEach(x=>{if(p.k!=="q"&&p.k!=="prayer"&&(cur+x).length<70&&!/[?？]\s*$/.test(cur)){cur+=x;return}push(cur);cur=x});push(cur);
+  return out.map((x,i,a)=>({t:x,k:p.k,gap:i<a.length-1?TTSS[p.k]:TTSV[p.k][2]}))}
 const ttsLab=sec=>{const l=sec.querySelector(".lab");return l?[...l.childNodes].filter(n=>!(n.nodeType===1&&n.classList.contains("ttsb"))).map(n=>n.textContent).join("").replace(/\s+/g," ").trim():""};
 function ttsSecs(){return[...document.querySelectorAll("#view section.blk")].filter(x=>x.querySelector(".lab"))}
-function ttsBuild(route){const q=[];ttsSecs().forEach((sec,si)=>{const lab=ttsLab(sec);q.push({si,t:lab+"."});ttsChunks(ttsText(sec,route)).forEach(t=>q.push({si,t}))});return q}
+function ttsBuild(route){const q=[];ttsSecs().forEach((sec,si)=>{q.push({si,t:ttsClean(ttsLab(sec))+".",k:"title",gap:TTSV.title[2]});const ps=[];ttsParas(sec,route).forEach(p=>{const l=ps[ps.length-1];if(l&&l.k==="prayer"&&p.k==="prayer"&&!/[.?!,。]\s*$/.test(l.t.trim()))l.t=l.t.trim()+" "+p.t.trim();else ps.push({...p})});ps.forEach(p=>ttsChunks(p).forEach(c=>q.push({si,...c})));const l=q[q.length-1];if(l&&l.si===si)l.gap+=500});return q}
 function ttsMark(){document.querySelectorAll("#view section.speaking").forEach(x=>x.classList.remove("speaking"));if(!TTS.on)return;const c=TTS.q[TTS.i];if(!c)return;const sec=ttsSecs()[c.si];if(sec)sec.classList.add("speaking");const b=$("ttsbar");if(b){b.querySelector(".ttst").textContent=sec?ttsLab(sec):"";b.querySelector('[data-tts="toggle"]').textContent=TTS.paused?"▶":"❚❚";b.querySelector('[data-tts="toggle"]').setAttribute("aria-label",TTS.paused?"이어 듣기":"잠시 멈춤");b.querySelector('[data-tts="rate"]').textContent=TTS.rate+"×"}}
-function ttsSpeak(){if(!TTS.on||TTS.paused)return;if(TTS.i>=TTS.q.length){ttsStop();return}const c=TTS.q[TTS.i],u=new SpeechSynthesisUtterance(c.t),v=ttsVoice();u.lang="ko-KR";if(v)try{u.voice=v}catch(e){}u.rate=TTS.rate;
-  const go=()=>{if(TTS.u!==u||!TTS.on||TTS.paused)return;const prev=c.si;TTS.i++;const nx=TTS.q[TTS.i];if(nx&&nx.si!==prev){const sec=ttsSecs()[nx.si];if(sec)sec.scrollIntoView({behavior:"smooth",block:"start"})}ttsMark();ttsSpeak()};
+function ttsSpeak(){if(!TTS.on||TTS.paused)return;if(TTS.i>=TTS.q.length){ttsStop();return}const c=TTS.q[TTS.i],u=new SpeechSynthesisUtterance(c.t),v=ttsVoice();u.lang="ko-KR";if(v)try{u.voice=v}catch(e){}const P=TTSV[c.k]||TTSV.text;u.rate=Math.min(2,TTS.rate*P[0]);u.pitch=P[1]+(/[?？]\s*$/.test(c.t)?.04:0);
+  const go=()=>{if(TTS.u!==u||!TTS.on||TTS.paused)return;const prev=c.si;TTS.i++;const nx=TTS.q[TTS.i];if(nx&&nx.si!==prev){const sec=ttsSecs()[nx.si];if(sec)sec.scrollIntoView({behavior:"smooth",block:"start"})}ttsMark();clearTimeout(TTS.tm);TTS.tm=setTimeout(ttsSpeak,Math.round((c.gap||250)/Math.max(.8,TTS.rate)))};
   u.onend=go;u.onerror=e=>{if(e&&(e.error==="interrupted"||e.error==="canceled"))return;go()};TTS.u=u;ttsMark();speechSynthesis.speak(u)}
-function ttsStart(si,route){if(!ttsOk()){alert("이 브라우저는 읽어 주기를 지원하지 않아요.");return}speechSynthesis.cancel();TTS.q=ttsBuild(route);TTS.key=route+":"+cur;TTS.i=Math.max(0,TTS.q.findIndex(x=>x.si===si));TTS.on=true;TTS.paused=false;$("ttsbar").hidden=false;document.body.classList.add("ttson");
+function ttsStart(si,route){clearTimeout(TTS.tm);if(!ttsOk()){alert("이 브라우저는 읽어 주기를 지원하지 않아요.");return}speechSynthesis.cancel();TTS.q=ttsBuild(route);TTS.key=route+":"+cur;TTS.i=Math.max(0,TTS.q.findIndex(x=>x.si===si));TTS.on=true;TTS.paused=false;$("ttsbar").hidden=false;document.body.classList.add("ttson");
   if(!ttsVoice()&&speechSynthesis.getVoices().length)$("ttsbar").querySelector(".ttst").textContent="한국어 음성이 없어 다른 음성으로 읽을 수 있어요";const sec=ttsSecs()[si];if(sec&&si>0)sec.scrollIntoView({behavior:"smooth",block:"start"});ttsSpeak()}
-function ttsStop(){TTS.on=false;TTS.paused=false;TTS.u=null;try{speechSynthesis.cancel()}catch(e){}const b=$("ttsbar");if(b)b.hidden=true;document.body.classList.remove("ttson");ttsMark()}
-function ttsJump(d){const si=(TTS.q[TTS.i]||{}).si||0,n=ttsSecs().length,t=Math.min(n-1,Math.max(0,si+d));TTS.u=null;speechSynthesis.cancel();TTS.i=Math.max(0,TTS.q.findIndex(x=>x.si===t));TTS.paused=false;const sec=ttsSecs()[t];if(sec)sec.scrollIntoView({behavior:"smooth",block:"start"});ttsSpeak()}
+function ttsStop(){clearTimeout(TTS.tm);TTS.on=false;TTS.paused=false;TTS.u=null;try{speechSynthesis.cancel()}catch(e){}const b=$("ttsbar");if(b)b.hidden=true;document.body.classList.remove("ttson");ttsMark()}
+function ttsJump(d){const si=(TTS.q[TTS.i]||{}).si||0,n=ttsSecs().length,t=Math.min(n-1,Math.max(0,si+d));clearTimeout(TTS.tm);TTS.u=null;speechSynthesis.cancel();TTS.i=Math.max(0,TTS.q.findIndex(x=>x.si===t));TTS.paused=false;const sec=ttsSecs()[t];if(sec)sec.scrollIntoView({behavior:"smooth",block:"start"});ttsSpeak()}
 function ttsDecor(route){const key=route+":"+cur;if(TTS.on&&TTS.key!==key)ttsStop();if(route!=="confession"&&route!=="psalm")return;if(!ttsOk())return;
   const first=document.querySelector("#view section.blk");if(first&&!document.querySelector("#view .ttsgo")){const d=document.createElement("div");d.className="ttsgo";d.innerHTML=`<button type="button" data-ttsgo="0" class="pri">🔊 처음부터 듣기</button><span class="small">기기에 들어 있는 음성으로 읽어 드려요. 칸 제목 옆 ▶로 그 칸부터 들을 수 있어요.</span>`;first.parentNode.insertBefore(d,first)}
   ttsSecs().forEach((sec,i)=>{const l=sec.querySelector(".lab");if(l&&!l.querySelector(".ttsb")){const b=document.createElement("button");b.type="button";b.className="ttsb";b.dataset.ttsgo=i;b.setAttribute("aria-label","이 칸부터 듣기");b.textContent="▶";l.appendChild(b)}});ttsMark()}
 document.addEventListener("click",e=>{const g=e.target.closest("[data-ttsgo]");if(g){e.preventDefault();e.stopPropagation();const r=location.hash.slice(1).split("/")[0];ttsStart(+g.dataset.ttsgo,r);return}
   const b=e.target.closest("[data-tts]");if(!b)return;e.preventDefault();const a=b.dataset.tts;
   if(a==="stop")ttsStop();else if(a==="prev")ttsJump(-1);else if(a==="next")ttsJump(1);
-  else if(a==="toggle"){if(TTS.paused){TTS.paused=false;ttsSpeak()}else{TTS.paused=true;TTS.u=null;speechSynthesis.cancel();ttsMark()}}
-  else if(a==="rate"){const R=[0.8,1,1.2,1.5],i=R.indexOf(TTS.rate);TTS.rate=R[(i+1)%R.length];set("ttsRate",String(TTS.rate));if(!TTS.paused){TTS.u=null;speechSynthesis.cancel();ttsSpeak()}else ttsMark()}},true);
+  else if(a==="toggle"){clearTimeout(TTS.tm);if(TTS.paused){TTS.paused=false;ttsSpeak()}else{TTS.paused=true;TTS.u=null;speechSynthesis.cancel();ttsMark()}}
+  else if(a==="rate"){const R=[0.8,1,1.2,1.5],i=R.indexOf(TTS.rate);TTS.rate=R[(i+1)%R.length];set("ttsRate",String(TTS.rate));if(!TTS.paused){clearTimeout(TTS.tm);TTS.u=null;speechSynthesis.cancel();ttsSpeak()}else ttsMark()}},true);
 addEventListener("pagehide",()=>{try{speechSynthesis.cancel()}catch(e){}});
 /* 하이라이트: hl.<id> = {"k":"u|hc:1" 또는 "v|jhn|3|16|16","t":고른 글자,"o":같은 글자 중 몇 번째,"c":y|g|b|p,"b":번역 이름,"at":시각}. 지우면 "" */
 const HLC={y:"노랑",g:"초록",b:"파랑",p:"분홍"},HLX="button,.fav,.refs,.src,.kr,.qa,.vn,.mref,small,.lab";
