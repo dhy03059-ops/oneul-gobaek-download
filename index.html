@@ -51,6 +51,8 @@ mark.hl{color:inherit;border-radius:3px;padding:0 1px;cursor:pointer;-webkit-box
 .hlbar{position:fixed;z-index:60;display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:999px;background:var(--bg);border:1px solid var(--line);box-shadow:0 6px 24px rgba(0,0,0,.18)}
 .hlbar[hidden]{display:none}.hlc{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0}.hlc.c-y{background:#ffd84d}.hlc.c-g{background:#79d08a}.hlc.c-b{background:#7fb2ff}.hlc.c-p{background:#ff8fc0}
 .hlcn{color:var(--soft)}.hlbar .hlrm2{color:var(--red)}.hlt{border:0;background:none;color:var(--blue);font:600 14px 'Noto Sans KR',sans-serif;cursor:pointer;padding:4px 6px;text-decoration:none}.hll{font-size:13px;color:var(--soft);padding-right:4px}
+html[data-font] #view :is(p,li,blockquote,span,div,h1,h2,h3,label,textarea,small,b,em,strong,mark,a):not(.lab):not(.ntk),html[data-font] #pop :is(p,span,div){font-family:var(--rf)!important}
+html[data-font=gbatang]{--rf:"Gowun Batang",serif}html[data-font=nserif]{--rf:"Noto Serif KR",serif}html[data-font=nmj]{--rf:"Nanum Myeongjo",serif}html[data-font=ngothic]{--rf:"Nanum Gothic",sans-serif}html[data-font=nsans]{--rf:"Noto Sans KR",sans-serif}
 .fvo2{display:block;width:100%;text-align:left;border:0;background:none;padding:0;color:inherit;font:inherit;cursor:pointer}
 .hlsw{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px}.hlx{font-size:16px}.hlx.sure{font-size:13px;color:var(--red);min-width:56px}
 .wel{max-width:460px;max-height:88vh;overflow:auto}.welol{margin:10px 0 0;padding-left:20px}.welol li{margin:8px 0;line-height:1.6;font-size:15px}
@@ -383,11 +385,14 @@ try{var m=localStorage.getItem("hcm.v1.theme");if(m==="light"||m==="dark")docume
     <p style="font:500 14px 'Noto Sans KR',sans-serif;margin-top:18px">색 테마</p>
     <div class="row" style="margin-top:8px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px"><button type="button" data-pal="blue"><span class="pdot" style="background:#1f4482"></span>파랑</button><button type="button" data-pal="green"><span class="pdot" style="background:#2f6b3a"></span>초록</button><button type="button" data-pal="orange"><span class="pdot" style="background:#b4531c"></span>주황</button><button type="button" data-pal="yellow"><span class="pdot" style="background:#c9971a"></span>노랑</button><button type="button" data-pal="purple"><span class="pdot" style="background:#5b3a8c"></span>보라</button><button type="button" data-pal="brown"><span class="pdot" style="background:#6b4423"></span>갈색</button><button type="button" data-pal="pink"><span class="pdot" style="background:#b03a72"></span>분홍</button><button type="button" data-pal="gray"><span class="pdot" style="background:#454c57"></span>회색</button><button type="button" data-pal="teal"><span class="pdot" style="background:#1f6f6e"></span>청록</button><button type="button" data-pal="wine"><span class="pdot" style="background:#862a47"></span>와인</button><button type="button" data-pal="sky"><span class="pdot" style="background:#2277b0"></span>하늘</button><button type="button" data-pal="random"><span class="pdot" style="background:conic-gradient(#1f4482,#2f6b3a,#b4531c,#8a6500,#5b3a8c,#b03a72,#2277b0,#1f4482)"></span>매일 랜덤</button></div>
     <p class="small" id="palNote" style="margin-top:6px">‘매일 랜덤’은 매일 아침 6시에 색이 무작위로 바뀝니다(전날과 같은 색은 피함).</p>
+    <p style="font:500 14px 'Noto Sans KR',sans-serif;margin-top:18px">글씨체</p>
+    <div class="row" style="margin-top:8px;display:grid;grid-template-columns:repeat(2,1fr);gap:8px"><button type="button" data-font="base">기본 <small>(IBM 플렉스 산스 + 고운돋움)</small></button><button type="button" data-font="gbatang" style="font-family:'Gowun Batang',serif">고운바탕</button><button type="button" data-font="nserif" style="font-family:'Noto Serif KR',serif">노토 세리프</button><button type="button" data-font="nmj" style="font-family:'Nanum Myeongjo',serif">나눔명조</button><button type="button" data-font="ngothic" style="font-family:'Nanum Gothic',sans-serif">나눔고딕</button><button type="button" data-font="nsans" style="font-family:'Noto Sans KR',sans-serif">노토 산스(본문도)</button></div>
+    <p class="small" style="margin-top:6px">본문·해설·성경·기도에 적용됩니다. 모두 Google Fonts의 무료 글꼴(SIL 오픈 폰트 라이선스)이며, 처음 고를 때 한 번 내려받습니다.</p>
     <p style="font:500 14px 'Noto Sans KR',sans-serif;margin-top:18px">매일 알림</p>
     <div class="row" style="margin-top:8px;align-items:center"><label for="rmTime" class="small" style="margin:0">알림 시간</label><input type="time" id="rmTime" value="07:00" style="width:auto;margin:0"><button type="button" id="rmIcs">캘린더에 매일 알림 넣기</button></div>
     <p class="small" style="margin-top:6px">앱이 꺼져 있어도 울리게 하려면 ‘캘린더에 매일 알림 넣기’를 누르고, 열리는 캘린더에서 ‘추가’를 누르세요. 시간을 바꾸면 예전 일정을 캘린더에서 지우고 다시 넣으세요.</p>
     <label class="small" style="display:flex;gap:8px;align-items:center;margin-top:6px"><input type="checkbox" id="rmOn"> 앱이 열려 있을 때도 그 시간에 알림 띄우기(오늘 묵상을 아직 안 했을 때만)</label>
-    <p class="small nstat" id="rmMsg"></p>
+    <p class="small nstat" id="rmMsg"></p><button type="button" id="rmPerm" hidden style="margin-top:6px">알림 허용하기</button>
     <p style="font:500 14px 'Noto Sans KR',sans-serif;margin-top:18px">듣기 목소리</p>
     <div class="row" style="margin-top:8px"><button type="button" data-tv="vg">버미글리 기도만 남자 목소리</button><button type="button" data-tv="all">모든 본문 남자 목소리</button><button type="button" data-tv="off">기본 목소리</button></div>
     <p class="small" id="tvNote" style="margin-top:6px"></p>
@@ -1393,11 +1398,27 @@ $("rmTime").addEventListener("change",e=>{if(e.target.value){set("remindAt",e.ta
 $("rmIcs").addEventListener("click",rmIcs);
 $("rmOn").addEventListener("change",async e=>{if(!e.target.checked){set("remindOn","0");$("rmMsg").textContent="앱 안 알림을 껐어요.";return}
   if(!("Notification" in window)){e.target.checked=false;$("rmMsg").textContent="이 브라우저는 알림을 지원하지 않아요. 캘린더 알림을 쓰세요.";return}
-  let p=Notification.permission;if(p==="default")try{p=await Notification.requestPermission()}catch(x){}
-  if(p!=="granted"){e.target.checked=false;set("remindOn","0");$("rmMsg").textContent="알림이 허용되지 않았어요. 브라우저(또는 시스템) 설정에서 이 사이트의 알림을 허용해 주세요.";return}
+  if(!(await rmAsk())){e.target.checked=false;set("remindOn","0");return}
   set("remindOn","1");$("rmMsg").textContent=`앱이 열려 있으면 매일 ${rmT()}에 알림을 띄울게요.`});
+/* 글씨체: html[data-font], 필요한 글꼴만 Google Fonts에서 받음 */
+const FONTQ={gbatang:"Gowun+Batang:wght@400;700",nserif:"Noto+Serif+KR:wght@400;600",nmj:"Nanum+Myeongjo:wght@400;700",ngothic:"Nanum+Gothic:wght@400;700",nsans:"Noto+Sans+KR:wght@400;500;700"};
+function fontLoad(list){list.forEach(f=>{if(!FONTQ[f]||document.getElementById("gf-"+f))return;const l=document.createElement("link");l.id="gf-"+f;l.rel="stylesheet";l.href=`https://fonts.googleapis.com/css2?family=${FONTQ[f]}&display=swap`;document.head.appendChild(l)})}
+function applyFont(f){const r=document.documentElement;if(!f||f==="base")r.removeAttribute("data-font");else{fontLoad([f]);r.setAttribute("data-font",f)}document.querySelectorAll("[data-font]").forEach(b=>{if(b.tagName==="BUTTON")b.setAttribute("aria-pressed",String(b.dataset.font===(f||"base")))})}
+applyFont(get("font","base"));
+document.querySelectorAll("button[data-font]").forEach(b=>b.addEventListener("click",()=>{set("font",b.dataset.font);applyFont(b.dataset.font)}));
+/* 알림 허용: 아직 묻지 않았으면 바로 허용 창, 막혀 있으면 기기별 허용 방법 안내(브라우저는 설정 화면을 직접 열 수 없음) */
+function rmPermGuide(){const ua=navigator.userAgent,ios=/iPhone|iPad/.test(ua),mac=/Macintosh/.test(ua)&&!ios,saf=/Safari\//.test(ua)&&!/Chrome|Edg\//.test(ua),edge=/Edg\//.test(ua);
+  return ios?"아이폰: 설정 앱 → 알림 → ‘오늘의 고백’(홈 화면에 추가한 앱)에서 알림 허용을 켜 주세요. 사파리 탭에서는 알림을 받을 수 없고, 홈 화면에 추가한 앱에서만 됩니다."
+   :saf&&mac?"맥 사파리: 사파리 메뉴 → 설정 → 웹사이트 → 알림에서 이 사이트를 ‘허용’으로 바꾸고, 시스템 설정 → 알림 → Safari도 켜 주세요."
+   :edge?"엣지: 주소창 왼쪽 자물쇠(또는 ⓘ) → 이 사이트 권한 → 알림 ‘허용’. 맥이라면 시스템 설정 → 알림 → Microsoft Edge도 켜 주세요."
+   :"크롬: 주소창 왼쪽 아이콘(자물쇠·조절 표시) → 사이트 설정 → 알림 ‘허용’. 맥이라면 시스템 설정 → 알림 → Google Chrome도 켜 주세요."}
+async function rmAsk(){if(!("Notification" in window)){$("rmMsg").textContent="이 브라우저는 알림을 지원하지 않아요. 캘린더 알림을 쓰세요.";return false}
+  let p=Notification.permission;if(p==="default")try{p=await Notification.requestPermission()}catch(x){}
+  rmPermBtn();if(p==="granted")return true;$("rmMsg").textContent="알림이 막혀 있어요. "+rmPermGuide();return false}
+function rmPermBtn(){const b=$("rmPerm");if(!b)return;b.hidden=!("Notification" in window)||Notification.permission==="granted";b.textContent=("Notification" in window)&&Notification.permission==="denied"?"알림 허용 방법 보기":"알림 허용하기"}
+$("rmPerm").addEventListener("click",async()=>{if(await rmAsk()){$("rmMsg").textContent="알림이 허용되었어요 ✓";if(!$("rmOn").checked){$("rmOn").checked=true;set("remindOn","1")}}});
 $("cyKing").addEventListener("change",e=>{set("cyKing",e.target.checked?"1":"0");render()});
-$("setBtn").addEventListener("click",()=>{tvMark();$("rmTime").value=rmT();$("rmOn").checked=get("remindOn","0")==="1";$("rmMsg").textContent="";$("cyKing").checked=get("cyKing","1")!=="0"});
+$("setBtn").addEventListener("click",()=>{tvMark();$("rmTime").value=rmT();$("rmOn").checked=get("remindOn","0")==="1";$("rmMsg").textContent="";rmPermBtn();$("cyKing").checked=get("cyKing","1")!=="0"});
 // 기기 간 동기화(data/sync.js가 씀). claude.ai 안·설치형(Electron·안드로이드)·파일로 열 때는 끔
 let SYU=null;
 {const ok=window.FB_CFG&&!(()=>{try{return window.self!==window.top}catch(e){return true}})()&&!CAP&&!/Electron\//.test(navigator.userAgent)&&(location.protocol==="https:"||location.hostname==="localhost"||location.hostname==="127.0.0.1");
