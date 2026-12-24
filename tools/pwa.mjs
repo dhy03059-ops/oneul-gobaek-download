@@ -2,7 +2,7 @@
 // 사용: node tools/pwa.mjs
 import { readFileSync, writeFileSync } from "node:fs";
 import { createHash } from "node:crypto";
-const files = ["index.html", "manifest.webmanifest", "data/confessions.js", "data/plan.js", "data/vermigli.js", "data/bible-krv.js",
+const files = ["index.html", "manifest.webmanifest", "data/confessions.js", "data/plan.js", "data/vermigli.js", "data/bible-krv.js", "data/topics.js", "data/tags.js", "data/seasons.js", "data/churchyear.js", "data/sync-config.js", "data/sync.js",
   "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png", "icons/favicon-32.png"];
 const h = createHash("sha256"); for (const f of files) h.update(readFileSync(f));
 const ver = h.digest("hex").slice(0, 10);
