@@ -51,6 +51,7 @@ mark.hl{color:inherit;border-radius:3px;padding:0 1px;cursor:pointer;-webkit-box
 .hlbar{position:fixed;z-index:60;display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:999px;background:var(--bg);border:1px solid var(--line);box-shadow:0 6px 24px rgba(0,0,0,.18)}
 .hlbar[hidden]{display:none}.hlc{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0}.hlc.c-y{background:#ffd84d}.hlc.c-g{background:#79d08a}.hlc.c-b{background:#7fb2ff}.hlc.c-p{background:#ff8fc0}
 .hlcn{color:var(--soft)}.hlbar .hlrm2{color:var(--red)}.hlt{border:0;background:none;color:var(--blue);font:600 14px 'Noto Sans KR',sans-serif;cursor:pointer;padding:4px 6px;text-decoration:none}.hll{font-size:13px;color:var(--soft);padding-right:4px}
+.fvo2{display:block;width:100%;text-align:left;border:0;background:none;padding:0;color:inherit;font:inherit;cursor:pointer}
 .hlsw{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px}.hlx{font-size:16px}.hlx.sure{font-size:13px;color:var(--red);min-width:56px}
 .wel{max-width:460px;max-height:88vh;overflow:auto}.welol{margin:10px 0 0;padding-left:20px}.welol li{margin:8px 0;line-height:1.6;font-size:15px}
 .syask{max-width:400px;border:0;border-radius:18px;padding:22px;background:var(--bg);color:var(--ink)}.syask::backdrop{background:rgba(0,0,0,.45)}.syask p{margin:6px 0;line-height:1.6}
@@ -1064,7 +1065,7 @@ function render(){
   const ld=ldOf(),day=DAYS[cur%364]||null,ps=PSALMS[cur%364]||null,info=LD[ld-1];
   if(route==="confession"&&cur%7===6){history.replaceState(null,"","#review");return render()}
   $("view").innerHTML=route==="confession"?viewConf(day,ld,info):route==="psalm"?viewPsalm(ps,day):route==="weeks"?viewWeeks(ld):route==="about"?viewAbout():route==="review"?viewReview():route==="read"?viewRead(hs[1],hs[2]):route==="fav"?viewFav():route==="notes"?viewNotes():route==="topics"?viewTopics(hs[1]):route==="year"?viewYear(hs[1]):viewHome(day,ps,ld,info);
-  try{paintHL($("view"))}catch(e){}
+  try{hlKeys(route,hs);paintHL($("view"))}catch(e){}
   try{ttsDecor(route)}catch(e){}
   $("mToday").className=["","confession","psalm","review"].includes(route)?"on":"";$("mWeeks").className=route==="weeks"||route==="read"?"on":"";$("mAbout").className=route==="about"?"on":"";$("mTopics").className=route==="topics"||route==="year"?"on":"";document.body.classList.toggle("wide",route==="topics"&&!!hs[1]&&!!TOPN[hs[1]]);if(route==="year")bindYear();
   const nk=(route==="psalm"?"p":route==="review"?"r":"c")+cur,nt=$("note");
@@ -1186,7 +1187,7 @@ function fvItem(id){
   const isU=id.startsWith("bm."),k=id.slice(3),M=fvMeta(id),gs=fvGroups().filter(g=>M.g.includes(g));let main,srch;
   if(id.startsWith("hl.")){const o=hlGet(k)||{k:"",t:"",c:"y"},ttl=hlTitle(o.k),[ty,...r]=o.k.split("|");srch=ttl+" "+o.t+" "+(HLC[o.c]||"");
     const tx=`<span class="fvh">${esc(ttl)}${o.b?` <small>· ${esc(o.b)}</small>`:""}</span><span class="fvt"><mark class="hlq c-${esc(o.c)}">${esc(o.t.length>200?o.t.slice(0,200)+"…":o.t)}</mark></span>`;
-    main=`<button type="button" class="fav hlx" data-hldel="${esc(k)}" aria-label="하이라이트 지우기" title="하이라이트 지우기">✕</button>`+(ty==="u"&&units()[r[0]]?`<a href="#read/${r[0].split(":")[0]}/${unitNo(r[0])}">${tx}</a>`:ty==="v"?`<button type="button" class="fvo" data-c="${r[0]}" data-ch="${r[1]}" data-v1="${r[2]}" data-v2="${r[3]}">${tx}</button>`:`<span>${tx}</span>`)}
+    main=`<button type="button" class="fav hlx" data-hldel="${esc(k)}" aria-label="하이라이트 지우기" title="하이라이트 지우기">✕</button>`+(ty==="s"?(r[0]==="read"?`<a href="#read/${r[1]}">${tx}</a>`:`<button type="button" class="fvo2" data-day="${Math.floor(cur/364)*364+(+r[1])}" data-go="${r[0]}">${tx}</button>`):ty==="u"&&units()[r[0]]?`<a href="#read/${r[0].split(":")[0]}/${unitNo(r[0])}">${tx}</a>`:ty==="v"?`<button type="button" class="fvo" data-c="${r[0]}" data-ch="${r[1]}" data-v1="${r[2]}" data-v2="${r[3]}">${tx}</button>`:`<span>${tx}</span>`)}
   else if(isU){const u=units()[k],d=docOf(k.split(":")[0]),t=(u.q||u.a||"").replace(/\s+/g," ");const h=`${d?d.short:""} ${unitLabel(k)}${u.h?" · "+u.h:""}`;srch=h+" "+(u.q||"")+" "+(u.a||"");
     main=`${favU(k)}<a href="#read/${k.split(":")[0]}/${unitNo(k)}"><span class="fvh">${esc(h)}</span><span class="fvt">${esc(t.length>110?t.slice(0,110)+"…":t)}</span></a>`}
   else{const[c,ch,v1,v2]=k.split("|"),xs=+v2>=999?[]:verses(c,+ch,+v1,+v2),t=xs.map(o=>o.t).join(" ").replace(/\s+/g," ");srch=fvTitle(k)+" "+t;
@@ -1209,14 +1210,14 @@ function viewFav(){
   <input type="search" id="fvq" class="fvq" placeholder="찾기: 제목·본문·메모·묶음" aria-label="즐겨찾기에서 찾기">
   <div class="fvseg" role="group" aria-label="보기">${views.map(([v,n])=>`<button type="button" data-fview="${v}" class="${FV.view===v?"on":""}" aria-pressed="${FV.view===v}">${n}</button>`).join("")}</div>
   <div class="fvchips"><button type="button" data-fgrp="" class="${FV.grp?"":"on"}">전체</button>${G.map(g=>{const n=[...favList("bm.").map(k=>"bm."+k),...favList("fv.").map(k=>"fv."+k),...hlList().map(k=>"hl."+k)].filter(id=>fvMeta(id).g.includes(g)).length;return `<button type="button" data-fgrp="${esc(g)}" class="${FV.grp===g?"on":""}">${esc(g)} <span>${n}</span></button>`}).join("")}</div>`;
-  const eU="묵상 화면이나 표준문서 읽기 화면의 고백 카드 오른쪽 위 ☆를 누르세요.",eV="‘오늘의 성경’의 ☆ 즐겨찾기, 또는 구절을 눌러 뜨는 창의 ☆를 누르세요.",eH="고백이나 성경 본문, 근거 성구를 눌러 뜨는 창에서 글자를 길게 눌러(컴퓨터는 끌어서) 고르면 색 단추가 나와요.";
+  const eU="묵상 화면이나 표준문서 읽기 화면의 고백 카드 오른쪽 위 ☆를 누르세요.",eV="‘오늘의 성경’의 ☆ 즐겨찾기, 또는 구절을 눌러 뜨는 창의 ☆를 누르세요.",eH="고백·성경 본문과 해설·질문·기도 등 묵상 화면의 모든 글, 근거 성구를 눌러 뜨는 창에서 글자를 길게 눌러(컴퓨터는 끌어서) 고르면 색 단추가 나와요.";
   if(FV.view==="recent")h+=fvSec("고백",us,eU)+fvSec("말씀",vs,eV)+hlS(hs);
   else if(FV.view==="doc"){
     const D=DORD.map(d=>[d,us.filter(id=>id.slice(3).split(":")[0]===d)]).filter(x=>x[1].length);
     h+=D.length?D.map(([d,ids])=>fvSec(esc((docOf(d)||{}).name||d),ids.sort((a,b)=>unitSort(a.slice(3),b.slice(3))),"")).join(""):fvSec("고백",[],eU);
     const bk=id=>id.slice(3).split("|"),B=[...new Set(vs.map(id=>bk(id)[0]))].sort((a,b)=>BOOKS.indexOf(a)-BOOKS.indexOf(b));
     h+=B.length?B.map(c=>fvSec(esc(BN[c]||c),vs.filter(id=>bk(id)[0]===c).sort((a,b)=>{const x=bk(a),y=bk(b);return x[1]-y[1]||x[2]-y[2]}),"")).join(""):fvSec("말씀",[],eV);
-    const hk=id=>((hlGet(id.slice(3))||{}).k||"").split("|"),ho=id=>{const x=hk(id);return x[0]==="u"?[0,DORD.indexOf(x[1].split(":")[0]),0,0]:[1,BOOKS.indexOf(x[1]),+x[2],+x[3]]};
+    const hk=id=>((hlGet(id.slice(3))||{}).k||"").split("|"),ho=id=>{const x=hk(id);return x[0]==="u"?[0,DORD.indexOf(x[1].split(":")[0]),0,0]:x[0]==="s"?[2,x[1]==="read"?9999:+x[2],0,0]:[1,BOOKS.indexOf(x[1]),+x[2],+x[3]]};
     h+=hlS(hs.slice().sort((a,b)=>{const x=ho(a),y=ho(b);for(let i=0;i<4;i++)if(x[i]!==y[i])return x[i]-y[i];const p=hk(a)[1]||"",q=hk(b)[1]||"";return x[0]?0:unitSort(p,q)}))}
   else{
     const T={};us.forEach(id=>{const ts=(_TAGS[id.slice(3)]||[]).filter(t=>TOPN[t]);(ts.length?ts:["_"]).forEach(t=>(T[t]=T[t]||[]).push(id))});
@@ -1304,7 +1305,7 @@ function hlBar(rect,mode){const b=$("hlbar");b.innerHTML=Object.entries(HLC).map
   if(mode==="undo"||mode==="undel")b.querySelectorAll(".hlc").forEach(x=>x.remove());
   b.hidden=false;const w=b.offsetWidth,h=b.offsetHeight;let top=rect.bottom+10;if(top+h>innerHeight-8)top=Math.max(8,rect.top-h-10);top=Math.max(8,Math.min(top,innerHeight-h-8));b.style.top=top+"px";b.style.left=Math.max(8,Math.min(rect.left+rect.width/2-w/2,innerWidth-w-8))+"px"}
 function hlHide(){HLS=null;HLE="";HLU="";const b=$("hlbar");if(b)b.hidden=true}
-function hlCapture(){const sl=getSelection();if(!sl||sl.isCollapsed||!sl.rangeCount)return null;const r=sl.getRangeAt(0),ca=r.commonAncestorContainer,el=(ca.nodeType===1?ca:ca.parentElement).closest("[data-hk]");if(!el)return null;
+function hlCapture(){const ae=document.activeElement;if(ae&&/^(TEXTAREA|INPUT)$/.test(ae.tagName))return null;const sl=getSelection();if(!sl||sl.isCollapsed||!sl.rangeCount)return null;const r=sl.getRangeAt(0),ca=r.commonAncestorContainer,el=(ca.nodeType===1?ca:ca.parentElement).closest("[data-hk]");if(!el)return null;
   const{ns,s}=hlNodes(el);let st=-1,en=-1;for(const[n,o]of ns){if(!r.intersectsNode(n))continue;const a=n===r.startContainer?r.startOffset:0,b=n===r.endContainer?r.endOffset:n.data.length;if(a>=b)continue;if(st<0)st=o+a;en=o+b}
   if(st<0)return null;let t=s.slice(st,en);const lt=t.length-t.trimStart().length;st+=lt;t=t.trim();if(t.length<2)return null;
   let oc=0,i=-1;while((i=s.indexOf(t,i+1))>=0&&i<st)oc++;
@@ -1323,7 +1324,13 @@ document.addEventListener("click",e=>{if(e.target.closest("#hlbar [data-hlno]"))
   else if(HLS){const id=Date.now().toString(36)+Math.random().toString(36).slice(2,5),c=HLS;set("hl."+id,JSON.stringify({k:c.k,t:c.t,o:c.o,c:b.dataset.hlc,b:c.k[0]==="v"?bibName():"",at:Date.now()}));try{getSelection().removeAllRanges()}catch(e){}
     hlHide();paintHL($("view"));if($("pop").classList.contains("on"))paintHL($("pop"));HLU=id;HLE="undo";HLY=scrollY;hlBar(c.rect,"undo");clearTimeout(hlUT);hlUT=setTimeout(()=>{if(HLE==="undo")hlHide()},5000);return}
   hlHide();paintHL($("view"));if($("pop").classList.contains("on"))paintHL($("pop"));if(location.hash.startsWith("#fav"))fvRer()});
-function hlTitle(k){const[t,...r]=k.split("|");if(t==="u"){const u=units()[r[0]],d=docOf(r[0].split(":")[0]);return `${d?d.short:""} ${unitLabel(r[0])}${u&&u.h?" · "+u.h:""}`}return fvTitle(r.join("|"))}
+/* 해설·질문·기도 등 모든 칸에도 하이라이트: 칸마다 열쇠 s|화면|날(또는 문서/번호)|칸 이름. 안쪽 고백 카드·성경은 자기 열쇠를 그대로 씀 */
+const HLRT={confession:"고백 묵상",psalm:"시편 기도",review:"한 주 복습"};
+function hlKeys(route,hs){if(!HLRT[route]&&!(route==="read"&&hs[2]))return;const part=route==="read"?hs[1]+"/"+hs[2]:String(cur%364);
+  document.querySelectorAll("#view section.blk").forEach((sec,i)=>{if(sec.hasAttribute("data-hk"))return;const l=sec.querySelector(".lab");const lab=(l?l.textContent:"칸"+i).replace(/[|▶]/g,"").replace(/\s+/g," ").trim();sec.setAttribute("data-hk",`s|${route}|${part}|${lab}`)})}
+function hlSTitle(k){const[,r,part,lab]=k.split("|");if(r==="read"){const[id,no]=part.split("/"),uk=id+":"+no,d=docOf(id);return `${d?d.short:""} ${units()[uk]?unitLabel(uk):no} · ${lab}`}
+  const d=+part,ttl=r==="psalm"?(PSALMS[d]||{}).t:r==="review"?(REVIEW[Math.floor(d/7)%52]||{}).t:(DAYS[d]||{}).t;return `${HLRT[r]||""}${ttl?" · "+ttl:""} · ${lab}`}
+function hlTitle(k){const[t,...r]=k.split("|");if(t==="s")return hlSTitle(k);if(t==="u"){const u=units()[r[0]],d=docOf(r[0].split(":")[0]);return `${d?d.short:""} ${unitLabel(r[0])}${u&&u.h?" · "+u.h:""}`}return fvTitle(r.join("|"))}
 function fvAllIds(){const o=[];try{for(let i=0;i<localStorage.length;i++){const f=localStorage.key(i);if(f&&f.startsWith(K+"fm."))o.push(f.slice(K.length+3))}}catch(e){}return o}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-fu],[data-fv]");if(!b)return;e.preventDefault();e.stopPropagation();
   const k=b.dataset.fu?"bm."+b.dataset.fu:"fv."+b.dataset.fv,on=get(k,"")!=="1";set(k,on?"1":"0");
