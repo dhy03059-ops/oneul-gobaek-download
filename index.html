@@ -73,7 +73,12 @@ html[data-font=gbatang]{--rf:"Gowun Batang",serif}html[data-font=nserif]{--rf:"N
 .brdock{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;display:flex;align-items:center;gap:6px;padding:6px;border-radius:999px;background:var(--bg);border:1px solid var(--line);box-shadow:0 6px 24px rgba(0,0,0,.18);max-width:calc(100vw - 16px)}
 .brdock button,.brdock a{min-width:44px;min-height:44px;border:0;border-radius:999px;background:none;color:var(--blue);font:600 15px 'Noto Sans KR',sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;padding:0 8px}.brdock a.dis{opacity:.3;pointer-events:none}
 .brdock .brplay{background:var(--blue);color:var(--bg);min-width:52px}.brdock .brspd{display:flex;align-items:center;gap:0;border-left:1px solid var(--line);border-right:1px solid var(--line);padding:0 2px}.brdock .brspd span{min-width:26px;text-align:center;font:600 14px 'Noto Sans KR',sans-serif;color:var(--ink,inherit)}
-body.hlpad .brdock{display:none}body.brpage{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+body.hlpad .brdock{display:none}
+.brab{display:inline-block;padding:1px 8px;border-radius:999px;border:1px solid var(--line);font-size:12px;font-weight:600;color:var(--blue)}
+.brmiss{color:var(--soft)}.brmiss .brkrv{min-height:36px;margin-left:4px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--blue);font:600 13px 'Noto Sans KR',sans-serif;cursor:pointer}.brmiss.brshown{color:inherit}.brhide{display:none}
+p.hlx{box-shadow:inset 3px 0 0 var(--hlx,#ffd84d);padding-left:8px}p.hlx[data-hlxc=g]{--hlx:#79d08a}p.hlx[data-hlxc=b]{--hlx:#7fb2ff}p.hlx[data-hlxc=p]{--hlx:#ff8fc0}p.hlx .vn::before{content:"●";color:var(--hlx,#ffd84d);font-size:.8em;margin-right:2px}
+.rotrow{display:flex;gap:8px;align-items:flex-start;margin-top:8px}.rotrow.dis{opacity:.5}
+#rotOn,#brNext,#rmOn,#cyKing{width:22px!important;height:22px!important;min-height:0!important;flex:none;padding:0!important;margin-top:1px!important;accent-color:var(--blue)}body.brpage{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 .fvo2{display:block;width:100%;text-align:left;border:0;background:none;padding:0;color:inherit;font:inherit;cursor:pointer}
 .hlsw{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px}.hlx{font-size:16px}.hlx.sure{font-size:13px;color:var(--red);min-width:56px}
 .wel{max-width:460px;max-height:88vh;overflow:auto}.welol{margin:10px 0 0;padding-left:20px}.welol li{margin:8px 0;line-height:1.6;font-size:15px}
@@ -411,6 +416,9 @@ try{var m=localStorage.getItem("hcm.v1.theme");if(m==="light"||m==="dark")docume
     <p class="small" style="margin-top:6px">본문·해설·성경·기도에 적용됩니다. 처음 고를 때 한 번 내려받습니다. 고운바탕·노토·나눔 글꼴은 Google Fonts의 무료 글꼴(SIL 오픈 폰트 라이선스), ‘안동 엄마까투리’는 안동시가 무료로 배포한 글꼴입니다(출처: 안동시, 2019).</p>
     <p style="font:500 14px 'Noto Sans KR',sans-serif;margin-top:18px">성경 읽기</p>
     <label class="small" style="display:flex;gap:8px;align-items:flex-start;margin-top:8px"><input type="checkbox" id="brNext" style="margin-top:3px"> 자동 스크롤이 장 끝에 닿으면 읽음으로 표시하고 다음 장으로 넘어가기 (기본: 꺼짐 — 끝에서 멈춤)</label>
+    <p style="font:500 14px 'Noto Sans KR',sans-serif;margin-top:18px">화면 자동 회전</p>
+    <label class="small rotrow" id="rotRow"><input type="checkbox" id="rotOn" style="margin-top:3px"> 앱 안에서 화면 자동 회전 (끄면 세로로 고정)</label>
+    <p class="small nstat" id="rotMsg"></p>
     <p style="font:500 14px 'Noto Sans KR',sans-serif;margin-top:18px">매일 알림</p>
     <div class="row" style="margin-top:8px;align-items:center"><label for="rmTime" class="small" style="margin:0">알림 시간</label><input type="time" id="rmTime" value="07:00" style="width:auto;margin:0"><button type="button" id="rmIcs">캘린더에 매일 알림 넣기</button></div>
     <p class="small" style="margin-top:6px">앱이 꺼져 있어도 울리게 하려면 ‘캘린더에 매일 알림 넣기’를 누르고, 열리는 캘린더에서 ‘추가’를 누르세요. 시간을 바꾸면 예전 일정을 캘린더에서 지우고 다시 넣으세요.</p>
@@ -666,9 +674,15 @@ function normBible(j,fname){
     else{const ks=Object.keys(j).filter(k=>!["name","translation","version","id","language","meta","info"].includes(k));const flat=ks.filter(k=>/^\s*[가-힣A-Za-z0-9 .]+?\s*\d+\s*:\s*\d+\s*$/.test(k));
       if(flat.length&&flat.length>=ks.length*0.9)flat.forEach(k=>{const m=k.trim().match(/^(.+?)\s*(\d+)\s*:\s*(\d+)$/);put(m[1].trim(),m[2],m[3],j[k])});else fromNested(Object.fromEntries(ks.map(k=>[k,j[k]])))}}
   for(const b of Object.values(books))for(let c=0;c<b.length;c++){if(!b[c])b[c]=[];for(let v=0;v<b[c].length;v++)if(!b[c][v])b[c][v]=""}
-  return{name:String(name).slice(0,40),vid:String(vid),books,count,bad:[...bad].slice(0,6),nbooks:Object.keys(books).length};
+  const abbr=j&&!Array.isArray(j)&&[j.abbr,j.short,V&&V.abbr].find(x=>typeof x==="string"&&x.trim())||"";
+  return{name:String(name).slice(0,40),abbr:String(abbr).trim().slice(0,12),vid:String(vid),books,count,bad:[...bad].slice(0,6),nbooks:Object.keys(books).length};
 }
-function bibMsg(t,kind){const el=$("bibStat");if(!el)return;el.textContent=t;el.className="small nstat"+(kind?" "+kind:"")}
+/* 새 번역본 점검: 개역한글(권별 장 수 BRN, 장별 절 수)과 비교해 차이 목록. 막지 않음 */
+function bibDiff(b){const out=[];BOOKS.forEach(k=>{const bk=b.books[k],nm=BN[k];if(!bk||!bk.some(c=>c&&c.some(Boolean))){out.push(`${nm}: 권이 없음`);return}
+  const n=BRN[k];if(bk.length!==n)out.push(`${nm}: 장 수 ${bk.length} (개역한글 ${n})`);
+  for(let c=1;c<=Math.max(n,bk.length);c++){const a=(bk[c-1]||[]).filter(Boolean).length,kv=BIB.krv&&BIB.krv[k]&&BIB.krv[k][c-1]?BIB.krv[k][c-1].length:null;
+    if(c<=n&&!a){out.push(`${nm} ${c}장: 장이 없음`);continue}if(kv!=null&&a&&a!==kv)out.push(`${nm} ${c}장: 절 ${a} (개역한글 ${kv})`)}});return out}
+function bibMsg(t,kind){const el=$("bibStat");if(!el)return;el.textContent=t;el.style.whiteSpace="pre-line";el.className="small nstat"+(kind?" "+kind:"")}
 // 등록한 번역본: IndexedDB 키 "meta"(목록) · "tr:<id>"(본문). 지금 쓰는 것 하나만 메모리에 올림
 async function loadCustom(){
   try{let list=await IDB.get("meta");if(!Array.isArray(list))list=[];
@@ -702,9 +716,10 @@ async function onBibFiles(files){
     const b=normBible(j,f.name);
     if(!b.count){msgs.push(`✗ ${tag} JSON은 읽었지만 성경 구절을 하나도 찾지 못했어요.${b.bad.length?" 알 수 없는 책 이름: "+b.bad.join(", ")+".":""} 책·장·절 구조가 아래 예시 중 하나와 맞는지 확인해 주세요.`);continue}
     b.id=slug(b.vid||b.name)||("t"+Date.now());if(b.id==="krv")b.id="krv-user";
-    try{await IDB.put("tr:"+b.id,b);BIB.list=BIB.list.filter(x=>x.id!==b.id).concat([{id:b.id,name:b.name,count:b.count,nbooks:b.nbooks}]);await IDB.put("meta",BIB.list)}
+    try{await IDB.put("tr:"+b.id,b);BIB.list=BIB.list.filter(x=>x.id!==b.id).concat([{id:b.id,name:b.name,abbr:b.abbr,count:b.count,nbooks:b.nbooks}]);await IDB.put("meta",BIB.list)}
     catch(e){msgs.push(`✗ ${tag} 이 브라우저에 저장하지 못했어요(IndexedDB 사용 불가 또는 저장 공간 부족). 개인정보 보호 모드라면 일반 창에서 다시 시도해 주세요.`);continue}
-    msgs.push(`✓ ${b.name} · ${b.nbooks}권 ${b.count.toLocaleString()}절${b.count<31000?" (없는 구절은 개역한글로)":""}${b.bad.length?" · 알아보지 못한 책 이름(건너뜀): "+b.bad.join(", "):""}`);
+    const df=bibDiff(b);
+    msgs.push(`✓ ${b.name} · ${b.nbooks}권 ${b.count.toLocaleString()}절${df.length?`\n  개역한글과 다른 곳 ${df.length}가지 (막지 않고 등록했어요. 없는 절은 성경 읽기에서 ‘이 번역본에 없는 부분’으로 알려 드려요):\n  · `+df.slice(0,25).join("\n  · ")+(df.length>25?`\n  · …외 ${df.length-25}가지`:""):" · 개역한글과 권·장·절 수가 같아요"}${b.bad.length?" · 알아보지 못한 책 이름(건너뜀): "+b.bad.join(", "):""}`);
     if(!first)first=b;
   }
   if(first){BIB.custom=first;BIB.use=first.id;set("bible",first.id)}
@@ -1348,7 +1363,10 @@ function hlWrap(el,o,id){const{ns,s}=hlNodes(el);let i=-1;for(let q=0;q<=(o.o||0
   seg.forEach(([n,a,b])=>{if(!n.data.slice(a,b).trim())return;const r=document.createRange();r.setStart(n,a);r.setEnd(n,b);const m=document.createElement("mark");m.className="hl c-"+o.c;m.dataset.hlid=id;try{r.surroundContents(m)}catch(e){}});return true}
 function paintHL(root){if(!root)return;root.querySelectorAll("mark.hl").forEach(m=>{const p=m.parentNode;while(m.firstChild)p.insertBefore(m.firstChild,m);p.removeChild(m);p.normalize()});
   const by={};hlList().forEach(id=>{const o=hlGet(id);(by[o.k]=by[o.k]||[]).push([id,o])});
-  root.querySelectorAll("[data-hk]").forEach(el=>(by[el.dataset.hk]||[]).forEach(([id,o])=>hlWrap(el,o,id)))}
+  root.querySelectorAll(".hlx").forEach(el=>{el.classList.remove("hlx");el.removeAttribute("data-hlxc");el.removeAttribute("title")});
+  root.querySelectorAll("[data-hk]").forEach(el=>(by[el.dataset.hk]||[]).forEach(([id,o])=>{const ok=hlWrap(el,o,id);
+    /* 번역본을 바꾸면 칠한 글자가 없을 수 있음: 글자 위치를 옮기지 않고, 그 절에 '하이라이트 있음' 표시만 */
+    if(ok===false&&el.dataset.hk[0]==="v"&&!el.querySelector("mark.hl")){const p=el.tagName==="P"?el:el.closest("p");if(p&&!p.classList.contains("hlx")){p.classList.add("hlx");p.dataset.hlxc=o.c||"y";p.title=`${o.b||"다른 번역본"}에서 칠한 하이라이트가 있어요: “${o.t}”`}}}))}
 let HLS=null,HLE="",HLU="",hlUT=0,HLR=[];
 function hlBar(rect,mode){const b=$("hlbar");b.innerHTML=Object.entries(HLC).map(([c,n])=>`<button type="button" class="hlc c-${c}" data-hlc="${c}" aria-label="${n}"></button>`).join("")+(mode==="edit"?`<button type="button" class="hlt" data-hlrm="1">지우기</button><a class="hlt" href="#fav">모아 보기</a>`:mode==="undo"||mode==="undel"?`<span class="hll">${mode==="undo"?"칠했어요":"지웠어요"}</span><button type="button" class="hlt" data-hlundo="1">되돌리기</button>`:mode==="over"?`<button type="button" class="hlt hlrm2" data-hloff="1">하이라이트 취소</button>`:`<button type="button" class="hlt hlcn" data-hlno="1">취소</button>`);
   if(mode==="undo"||mode==="undel")b.querySelectorAll(".hlc").forEach(x=>x.remove());
@@ -1445,6 +1463,8 @@ function brNextOf(b,c){if(c<BRN[b])return[b,c+1];const i=BOOKS.indexOf(b);return
 function brPrevOf(b,c){if(c>1)return[b,c-1];const i=BOOKS.indexOf(b);return i>0?[BOOKS[i-1],BRN[BOOKS[i-1]]]:null}
 function brCard(){const L=brLast(),a=brCount(BOOKS);return `<a class="card br" href="#bible${L?`/${L[0]}/${L[1]}`:""}"><span class="k">성경 읽기</span><span class="h">${L?`이어 읽기 · ${esc(BN[L[0]])} ${L[1]}장`:"66권을 장별로 읽고 읽음 표시"}</span><span class="go">${a.n?`${a.n}/${a.t}장`:"읽기 →"}</span></a>`}
 function brTrans(){return BIB.use!=="krv"&&BIB.custom?BIB.custom.name:"개역한글"}
+function brAbbr(){if(!(BIB.use!=="krv"&&BIB.custom))return"개역한글";const m=BIB.list.find(x=>x.id===BIB.use);return(BIB.custom.abbr||m&&m.abbr||BIB.custom.name)}
+function brOwn(code,ch,v){const b=BIB.custom&&BIB.custom.books[code],c=b&&b[ch-1];return c&&c[v-1]||""}
 function brBack(href,label){return `<a class="back" href="${href}">← ${label}</a><span class="kind" style="background:var(--blue)">성경 읽기</span>`}
 function viewBible(b,c){document.body.classList.toggle("brpage",!!(b&&c));
   if(b&&!BRN[b])b="";c=b?parseInt(c,10):0;if(c&&(c<1||c>BRN[b]))c=0;
@@ -1459,12 +1479,16 @@ function viewBible(b,c){document.body.classList.toggle("brpage",!!(b&&c));
     return brBack("#bible","성경 읽기")+`<h1 class="ttl">${esc(BN[b])}</h1><p class="small">${n}/${BRN[b]}장 읽음 · 파란 칸은 읽은 장, 빨간 테두리는 마지막으로 연 장</p>
     <div class="brchs">${Array.from({length:BRN[b]},(_,i)=>i+1).map(i=>`<a class="brch${r[b+"."+i]?" rd":""}${L&&L[0]===b&&L[1]===i?" last":""}" href="#bible/${b}/${i}"${r[b+"."+i]?` title="${brDate(r[b+"."+i])} 읽음"`:""} aria-label="${esc(BN[b])} ${i}장${r[b+"."+i]?" (읽음)":""}">${i}</a>`).join("")}</div>`}
   set("blast",`${b}/${c}`);
-  const tn=brTrans(),ps=[];let fb=0;const n=chapLen(b,c);
-  for(let v=1;v<=n;v++){const o=verse(b,c,v);if(!o)continue;const f=o.from!==tn;if(f)fb++;ps.push(`<p data-hk="v|${b}|${c}|${v}|${v}"${f?' class="fb"':""}><span class="vn">${v}</span><span dir="auto">${esc(o.t)}</span></p>`)}
+  const tn=brTrans(),own=BIB.use!=="krv"&&!!BIB.custom,ps=[];let fb=0;const n=chapLen(b,c);
+  for(let v=1;v<=n;v++){const o=verse(b,c,v);if(!o)continue;
+    if(own&&!brOwn(b,c,v)){fb++;ps.push(`<p class="brmiss" data-v="${v}"><span class="vn">${v}</span><span class="small">이 번역본에 없는 부분이에요.</span> <button type="button" class="brkrv" data-brkrv="${v}">개역한글로 보기</button><span class="brkt" hidden data-hk="v|${b}|${c}|${v}|${v}">${esc(o.t)}</span></p>`);continue}
+    ps.push(`<p data-hk="v|${b}|${c}|${v}|${v}"><span class="vn">${v}</span><span dir="auto">${esc(o.t)}</span></p>`)}
+  const allMiss=own&&n&&fb===n;
   const pv=brPrevOf(b,c),nx=brNextOf(b,c),rd=r[b+"."+c],fs=get("bfs","0");
   return brBack(`#bible/${b}`,`${esc(BN[b])} 장 목록`)+`<div class="brhd"><h1>${esc(BN[b])} ${c}장</h1><button type="button" class="brfs" data-brfs="-1" aria-label="글자 작게">가−</button><button type="button" class="brfs" data-brfs="1" aria-label="글자 크게">가+</button></div>
-  <p class="small">${esc(tn)}${fb?` · <span style="color:var(--red)">*</span> 표시 ${fb}절은 ${esc(tn)}에 없어 개역한글로 보여 줍니다`:""}${rd?` · ${brDate(rd)} 읽음`:""}</p>
-  ${ps.length?`<div class="brtx" data-bfs="${esc(fs)}">${ps.join("")}</div>`:`<div class="empty"><p>성경 본문을 불러오는 중이에요…</p></div>`}
+  <p class="small"><span class="brab" title="${esc(tn)}">${esc(brAbbr())}</span>${fb&&!allMiss?` · ${fb}절은 이 번역본에 없어요`:""}${rd?` · ${brDate(rd)} 읽음`:""}</p>
+  ${allMiss?`<div class="empty"><p><b>이 번역본(${esc(tn)})에 없는 부분이에요.</b></p><p class="small">${esc(BN[b])} ${c}장이 이 번역본 파일에 들어 있지 않아요.</p><button type="button" class="brbtn" data-brkrvall="1">개역한글로 보기</button></div>`:""}
+  ${ps.length?`<div class="brtx${allMiss?" brhide":""}" data-bfs="${esc(fs)}">${ps.join("")}</div>`:`<div class="empty"><p>성경 본문을 불러오는 중이에요…</p></div>`}
   <div class="brend" id="brEnd"><p style="margin:0">${esc(BN[b])} ${c}장 끝</p><div class="row2"><button type="button" class="brbtn${rd?" on":""}" data-brread="1" aria-pressed="${!!rd}">${rd?"✓ 읽음 (다시 누르면 취소)":"읽음"}</button>${nx?`<button type="button" class="brbtn pri" data-brnext="1">읽음 표시하고 다음 장으로 →</button>`:`<span class="small">요한계시록 끝입니다.</span>`}</div>${rd?`<p class="small" style="margin:8px 0 0">${brDate(rd)}에 읽음</p>`:""}</div>
   <div class="brdock" role="toolbar" aria-label="성경 읽기 조작"><a href="${pv?`#bible/${pv[0]}/${pv[1]}`:"#bible"}" class="${pv?"":"dis"}" aria-label="이전 장">◀${pv&&pv[0]!==b?` <small>${esc(BN[pv[0]])}</small>`:""}</a><span class="brspd"><button type="button" data-brspd="-1" aria-label="느리게">−</button><span id="brSpd" aria-label="속도">${brSpd()}</span><button type="button" data-brspd="1" aria-label="빠르게">+</button></span><button type="button" class="brplay" id="brPlay" aria-label="자동 스크롤 시작">▶</button><a href="${nx?`#bible/${nx[0]}/${nx[1]}`:"#bible"}" class="${nx?"":"dis"}" aria-label="다음 장">${nx&&nx[0]!==b?`<small>${esc(BN[nx[0]])}</small> `:""}▶</a></div>`}
 /* 자동 스크롤: 1–5단계(px/초), 손대면 멈춤, 장 끝에서 멈춤, 화면 꺼짐 막기(Screen Wake Lock, 되는 기기만) */
@@ -1488,12 +1512,25 @@ document.addEventListener("click",e=>{const t=e.target;
   const sp=t.closest("[data-brspd]");if(sp){e.preventDefault();const n=Math.max(1,Math.min(5,brSpd()+ +sp.dataset.brspd));set("bspd",String(n));$("brSpd").textContent=n;return}
   const fs=t.closest("[data-brfs]");if(fs){e.preventDefault();const n=Math.max(0,Math.min(2,+get("bfs","0")+ +fs.dataset.brfs));set("bfs",String(n));const x=document.querySelector(".brtx");if(x)x.dataset.bfs=n;return}
   if(t.closest("[data-brread]")){e.preventDefault();brMark();const y=scrollY;render();scrollTo(0,y);return}
-  if(t.closest("[data-brnext]")){e.preventDefault();brGoNext();return}});
+  if(t.closest("[data-brnext]")){e.preventDefault();brGoNext();return}
+  const kv=t.closest("[data-brkrv]");if(kv){e.preventDefault();const p=kv.closest("p.brmiss"),x=p.querySelector(".brkt");x.hidden=false;x.insertAdjacentHTML("afterbegin",'<span class="small">개역한글 · </span>');kv.remove();p.querySelector(".small").remove();p.classList.add("brshown");return}
+  if(t.closest("[data-brkrvall]")){e.preventDefault();document.querySelectorAll("[data-brkrv]").forEach(b=>b.click());const x=document.querySelector(".brtx");if(x)x.classList.remove("brhide");t.closest(".empty").remove();return}});
 ["touchstart","wheel","pointerdown"].forEach(ev=>document.addEventListener(ev,e=>{if(BRA.on&&!(e.target.closest&&e.target.closest(".brdock")))brStop()},{passive:true,capture:true}));
 document.addEventListener("keydown",e=>{if(BRA.on&&/^(Arrow|Page|Home|End| )/.test(e.key))brStop()});
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&BRA.on)brStop()});
 addEventListener("hashchange",()=>{const go=BRA.cont;BRA.cont=false;brStop();if(!location.hash.startsWith("#bible/"))document.body.classList.remove("brpage");else if(go)setTimeout(()=>{scrollTo(0,0);brStart()},900)});
-$("setBtn").addEventListener("click",()=>{$("brNext").checked=get("bnext","0")==="1"});
+$("setBtn").addEventListener("click",()=>{$("brNext").checked=get("bnext","0")==="1";rotPaint()});
+/* 화면 자동 회전: Screen Orientation API lock()이 되는 기기에서만(안드로이드 크롬 등). 아이폰 사파리는 lock() 미지원 → 안내만. CSS로 화면을 돌리지 않음 */
+const ROT={ios:/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1),bad:""};
+function rotCan(){return !!(screen.orientation&&typeof screen.orientation.lock==="function")&&!ROT.ios}
+async function rotApply(){if(get("rotOff","0")!=="1"){try{screen.orientation&&screen.orientation.unlock&&screen.orientation.unlock()}catch(e){}return true}
+  if(!rotCan())return false;try{await screen.orientation.lock("portrait");ROT.bad="";return true}catch(e){ROT.bad=String(e&&e.name||e);return false}}
+function rotPaint(){const on=get("rotOff","0")!=="1",row=$("rotRow"),cb=$("rotOn"),m=$("rotMsg");cb.checked=on;
+  if(ROT.ios){row.classList.add("dis");cb.disabled=true;cb.checked=true;m.textContent="아이폰·아이패드는 웹앱에서 화면 방향을 고정할 수 없어요(사파리 미지원). 제어 센터의 ‘화면 방향 잠금’(자물쇠 모양)을 써 주세요.";return}
+  if(!rotCan()){row.classList.add("dis");cb.disabled=true;cb.checked=true;m.textContent="이 브라우저는 화면 방향 고정을 지원하지 않아요. 기기 설정의 자동 회전을 꺼 주세요.";return}
+  row.classList.remove("dis");cb.disabled=false;m.textContent=ROT.bad?"이 화면에서는 고정이 거절됐어요(브라우저 탭에서는 막히는 경우가 많아요). 홈 화면에 설치한 앱에서 다시 해 보거나, 기기의 자동 회전을 꺼 주세요.":on?"":"세로로 고정했어요."}
+$("rotOn").addEventListener("change",async e=>{set("rotOff",e.target.checked?"0":"1");const ok=await rotApply();if(!ok&&!e.target.checked){set("rotOff","0");e.target.checked=true}rotPaint()});
+if(get("rotOff","0")==="1"){rotApply();document.addEventListener("visibilitychange",()=>{if(!document.hidden&&get("rotOff","0")==="1")rotApply()})}
 $("brNext").addEventListener("change",e=>set("bnext",e.target.checked?"1":"0"));
 /* 글씨체: html[data-font], 필요한 글꼴만 Google Fonts에서 받음 */
 const FONTQ={gbatang:"Gowun+Batang:wght@400;700",nserif:"Noto+Serif+KR:wght@400;600",nmj:"Nanum+Myeongjo:wght@400;700",ngothic:"Nanum+Gothic:wght@400;700",nsans:"Noto+Sans+KR:wght@400;500;700"};
